@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { DevSettings } from 'react-native';
+import { DevSettings, Text } from 'react-native';
 
 // Components
-import { Navigation } from './src/navigation';
+// import { Navigation } from './src/navigation';
 
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
@@ -21,7 +21,7 @@ const App = () => {
     return <StorybookUI />;
   }
 
-  return <Navigation />;
+  return <Text>Hello</Text>;
 };
 
 export default App;
