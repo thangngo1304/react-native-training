@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import Config from 'react-native-config';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 // Components
-import { Button, InputField } from '@/components';
+import { Button, InputField, Text } from '@/components';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -22,6 +22,8 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   return (
     <View style={styles.container}>
       <Text
+        variant="heading"
+        size="lg"
         style={{
           fontFamily: FONTS.regular,
         }}>{`We are running on ${Config.ENVIRONMENT}`}</Text>
