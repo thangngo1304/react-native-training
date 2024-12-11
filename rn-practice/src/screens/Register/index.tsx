@@ -8,6 +8,7 @@ import { SCREENS } from '@/constants';
 
 // Interfaces
 import { AppStackScreenProps } from '@/interfaces';
+import { AppTheme } from '@/themes';
 
 type RegisterScreenProps = AppStackScreenProps<typeof SCREENS.REGISTER>;
 
@@ -24,6 +25,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#33907C',
+    backgroundColor: AppTheme.backgroundBody,
   },
 });

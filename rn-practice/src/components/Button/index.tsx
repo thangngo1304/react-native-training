@@ -1,24 +1,30 @@
 import { PropsWithChildren } from 'react';
-import { Pressable, PressableProps, Text, StyleSheet } from 'react-native';
+import { Pressable, PressableProps, Text } from 'react-native';
+import { buttonBaseStyles, buttonSizes, buttonStyles } from './styles';
+import { ButtonSize, ButtonVariant } from '@/interfaces';
+
+type TButtonProps = PropsWithChildren<PressableProps> & {
+  variant: ButtonVariant;
+  sizes?: ButtonSize;
+};
 
 export const Button = ({
+  variant = 'primary',
+  sizes = 'base',
   children,
   ...rest
-}: PropsWithChildren<PressableProps>) => {
+}: TButtonProps) => {
   return (
-    <Pressable style={styles.button} {...rest}>
-      <Text style={styles.text}>{children}</Text>
+    <Pressable
+      style={[
+        buttonStyles[variant].button,
+        buttonBaseStyles,
+        buttonSizes[sizes].button,
+      ]}
+      {...rest}>
+      <Text style={[buttonStyles[variant].text, buttonSizes[sizes].title]}>
+        {children}
+      </Text>
     </Pressable>
   );
 };
-
-const styles = StyleSheet.create({
-  button: {
-    backgroundColor: 'blue',
-    padding: 10,
-  },
-  text: {
-    color: 'white',
-    textAlign: 'center',
-  },
-});

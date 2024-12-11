@@ -6,10 +6,11 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button, InputField } from '@/components';
 
 // Constants
-import { FONTS, SCREENS } from '@/constants';
+import { SCREENS } from '@/constants';
 
 // Interfaces
 import { AppStackScreenProps } from '@/interfaces';
+import { AppTheme, FONTS } from '@/themes';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
@@ -22,10 +23,12 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
     <View style={styles.container}>
       <Text
         style={{
-          fontFamily: FONTS.montserratRegular,
+          fontFamily: FONTS.regular,
         }}>{`We are running on ${Config.ENVIRONMENT}`}</Text>
-      <InputField />
-      <Button onPress={handleRegister}>Register</Button>
+      <InputField placeHolder="Text place holder" />
+      <Button onPress={handleRegister} variant="primary">
+        Register
+      </Button>
     </View>
   );
 };
@@ -36,9 +39,6 @@ const styles = StyleSheet.create({
     gap: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#33907C',
-  },
-  text: {
-    fontFamily: 'Montserrat',
+    backgroundColor: AppTheme.backgroundBody,
   },
 });
