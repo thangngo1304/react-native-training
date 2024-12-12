@@ -5,6 +5,7 @@ const whitePallet = {
 const blackPallet = {
   black1: '#000',
   black2: '#4F4F4F',
+  black3: '#4A4A4A',
 };
 
 const greenPallet = {
