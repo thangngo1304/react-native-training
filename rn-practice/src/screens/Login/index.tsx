@@ -3,7 +3,7 @@ import Config from 'react-native-config';
 import { StyleSheet, View } from 'react-native';
 
 // Components
-import { Button, InputField, Text } from '@/components';
+import { Button, InputField, ProductCard, Text } from '@/components';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -27,7 +27,11 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
         style={{
           fontFamily: FONTS.regular,
         }}>{`We are running on ${Config.ENVIRONMENT}`}</Text>
-      <InputField placeHolder="Text place holder" />
+      <ProductCard
+        image="https://cdn.britannica.com/22/75922-050-D3982BD0/flowers-fruits-garden-strawberry-plant-species.jpg"
+        title="Straw berry"
+      />
+      <InputField placeHolder="Text placeHolder" />
       <Button onPress={handleRegister} variant="primary">
         Register
       </Button>
