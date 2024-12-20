@@ -1,0 +1,23 @@
+import express from "express";
+import mongoose from "mongoose";
+import AuthRouter from "./routes/auth";
+
+require("dotenv").config();
+
+const main = async () => {
+  const app = express();
+
+  app.use(express.json());
+  app.use("/api/auth", AuthRouter);
+
+  const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
+
+  await mongoose.connect(MG_URL).then(() => {
+    console.log("connect success");
+  });
+
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log("sever started"));
+};
+
+main();
