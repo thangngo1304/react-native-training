@@ -10,9 +10,9 @@ const main = async () => {
   const app = express();
 
   app.use(express.json());
-  app.use("/auth", AuthRouter);
-  app.use("/products", ProductRouter);
-  app.use("/cart", CartRouter);
+  app.use("/api/auth", AuthRouter);
+  app.use("/api/products", ProductRouter);
+  app.use("/api/cart", CartRouter);
 
   const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
