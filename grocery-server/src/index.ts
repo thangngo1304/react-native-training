@@ -1,6 +1,8 @@
 import express from "express";
 import mongoose from "mongoose";
 import AuthRouter from "./routes/auth";
+import ProductRouter from "./routes/product";
+import CartRouter from "./routes/cart";
 
 require("dotenv").config();
 
@@ -8,7 +10,9 @@ const main = async () => {
   const app = express();
 
   app.use(express.json());
-  app.use("/api/auth", AuthRouter);
+  app.use("/auth", AuthRouter);
+  app.use("/products", ProductRouter);
+  app.use("/cart", CartRouter);
 
   const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 

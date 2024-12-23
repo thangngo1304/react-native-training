@@ -33,3 +33,5 @@ const ProductSchema = new Schema({
 });
 
 mongoose.model("product", ProductSchema);
+
+export const Product = mongoose.model("product");

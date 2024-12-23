@@ -46,4 +46,44 @@ router.post("/signup", async (req: Request, res: Response) => {
   }
 });
 
+router.post("/login", async (req: Request, res: Response) => {
+  const { email, password } = req.body;
+
+  // Validate
+  if (!email || !password) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Missing email and/or password" });
+  }
+  try {
+    // Check for existing user
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Incorrect username" });
+    }
+
+    // Email found
+    const passwordValid = await argon2.verify(user.password, password);
+    if (!passwordValid) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Incorrect password" });
+    }
+
+    // Return token
+    const secretKey = process.env.ACCESS_TOKEN_SECRET || "MY_SECRET_KEY";
+    const accessToken = jwt.sign({ userId: user._id }, secretKey);
+
+    res.json({
+      success: true,
+      message: "Logged in successfully",
+      accessToken,
+    });
+  } catch (error) {
+    res.status(422).send(error.message);
+  }
+});
+
 export default router;

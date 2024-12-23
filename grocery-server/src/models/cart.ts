@@ -10,3 +10,4 @@ const CartSchema = new Schema({
 });
 
 mongoose.model("cart", CartSchema);
+export const Cart = mongoose.model("cart");
