@@ -1,0 +1,21 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+// Screens
+import { LoginScreen, SignupScreen } from '@/screens';
+
+// Constants
+import { SCREENS } from '@/constants';
+
+// Interfaces
+import { AuthParamList } from '@/interfaces';
+
+const AuthStack = createNativeStackNavigator<AuthParamList>();
+
+export const AuthNavigation = () => {
+  return (
+    <AuthStack.Navigator>
+      <AuthStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
+      <AuthStack.Screen name={SCREENS.SIGNUP} component={SignupScreen} />
+    </AuthStack.Navigator>
+  );
+};

@@ -4,7 +4,7 @@ import { buttonBaseStyles, buttonSizes, buttonStyles } from './styles';
 import { ButtonSize, ButtonVariant } from '@/interfaces';
 
 type TButtonProps = PropsWithChildren<PressableProps> & {
-  variant: ButtonVariant;
+  variant?: ButtonVariant;
   sizes?: ButtonSize;
 };
 

@@ -1,2 +1,6 @@
 export * from './Login';
-export * from './Register';
+export * from './Signup';
+export * from './Home';
+export * from './Browse';
+export * from './OrderHistory';
+export * from './Profile';

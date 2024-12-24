@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
-import Config from 'react-native-config';
+// import Config from 'react-native-config';
 import { StyleSheet, View } from 'react-native';
 
 // Components
-import { Button, InputField, ProductCard, Text } from '@/components';
+import { Button, InputField, Text } from '@/components';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -15,8 +15,8 @@ import { AppTheme, FONTS } from '@/themes';
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
-  const handleRegister = useCallback(() => {
-    navigation.navigate(SCREENS.REGISTER);
+  const handleSignup = useCallback(() => {
+    navigation.navigate(SCREENS.SIGNUP);
   }, [navigation]);
 
   return (
@@ -26,14 +26,12 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
         size="lg"
         style={{
           fontFamily: FONTS.regular,
-        }}>{`We are running on ${Config.ENVIRONMENT}`}</Text>
-      <ProductCard
-        image="https://cdn.britannica.com/22/75922-050-D3982BD0/flowers-fruits-garden-strawberry-plant-species.jpg"
-        title="Straw berry"
-      />
+        }}>
+        Welcome to tradly
+      </Text>
       <InputField placeHolder="Text placeHolder" />
-      <Button onPress={handleRegister} variant="primary">
-        Register
+      <Button onPress={handleSignup} variant="primary">
+        Signup
       </Button>
     </View>
   );

@@ -1,11 +1,13 @@
 import { NavigationContainer } from '@react-navigation/native';
 
-import { AppStackNavigation } from './AppStackNavigation';
+import { AuthNavigation } from './AuthNavigation';
+// import { BottomTabNavigation } from './BottomTabNavigation';
 
 export const Navigation = () => {
   return (
     <NavigationContainer>
-      <AppStackNavigation />
+      <AuthNavigation />
+      {/* <BottomTabNavigation /> */}
     </NavigationContainer>
   );
 };
