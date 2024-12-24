@@ -10,9 +10,9 @@ import { SCREENS } from '@/constants';
 import { AppStackScreenProps } from '@/interfaces';
 import { AppTheme } from '@/themes';
 
-type RegisterScreenProps = AppStackScreenProps<typeof SCREENS.REGISTER>;
+type SignupScreenProps = AppStackScreenProps<typeof SCREENS.SIGNUP>;
 
-export const RegisterScreen = ({ navigation }: RegisterScreenProps) => {
+export const SignupScreen = ({ navigation }: SignupScreenProps) => {
   return (
     <View style={styles.container}>
       <Button onPress={navigation.goBack}>Back to Login</Button>

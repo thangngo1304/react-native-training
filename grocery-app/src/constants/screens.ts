@@ -1,4 +1,11 @@
 export const SCREENS = {
   LOGIN: 'Login',
-  REGISTER: 'Register',
+  SIGNUP: 'Signup',
+  HOME_TAB: 'Home',
+  BROWSE_TAB: 'Browse',
+  PROFILE_TAB: 'Profile',
+  ORDER_TAB: 'Order history',
+  CART: 'Cart',
+  PRODUCT_DETAIL: 'ProductDetail',
+  PRODUCT_INFO: 'ProductInfo',
 } as const;
