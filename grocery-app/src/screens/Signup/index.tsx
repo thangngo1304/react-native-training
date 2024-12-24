@@ -1,21 +1,15 @@
 import { StyleSheet, View } from 'react-native';
 
 // Components
-import { Button } from '@/components';
+import { SignupForm } from '@/components';
 
-// Constants
-import { SCREENS } from '@/constants';
-
-// Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+// Themes
 import { AppTheme } from '@/themes';
 
-type SignupScreenProps = AppStackScreenProps<typeof SCREENS.SIGNUP>;
-
-export const SignupScreen = ({ navigation }: SignupScreenProps) => {
+export const SignupScreen = () => {
   return (
     <View style={styles.container}>
-      <Button onPress={navigation.goBack}>Back to Login</Button>
+      <SignupForm error="" onSubmit={() => {}} />
     </View>
   );
 };
@@ -23,8 +17,6 @@ export const SignupScreen = ({ navigation }: SignupScreenProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     backgroundColor: AppTheme.backgroundBody,
   },
 });
