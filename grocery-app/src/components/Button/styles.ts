@@ -42,7 +42,7 @@ export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
 
   base: StyleSheet.create({
     button: {
-      width: '80%',
+      width: '100%',
       padding: 15,
     },
     title: {

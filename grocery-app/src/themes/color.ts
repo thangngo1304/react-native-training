@@ -1,5 +1,10 @@
 const whitePallet = {
-  white: '#FFF',
+  white1: '#FFFFFF',
+  white2: '#F6F9FF',
+};
+
+const redPallet = {
+  red1: '#FF7272',
 };
 
 const blackPallet = {
@@ -11,11 +16,17 @@ const blackPallet = {
 const greenPallet = {
   green1: '#33907C',
   green2: '#13B58C',
-  green3: '#e3eff2',
+  green3: '#E3EFF2',
+};
+
+const greyPallet = {
+  grey1: '#D8D8D8',
 };
 
 export const colors = {
   ...whitePallet,
+  ...redPallet,
   ...blackPallet,
   ...greenPallet,
+  ...greyPallet,
 };
