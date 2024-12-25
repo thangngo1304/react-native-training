@@ -42,6 +42,8 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
           placeHolder="Password"
           value={password}
           onChangeText={e => setPassword(e)}
+          autoCorrect={false}
+          secureTextEntry
         />
       </View>
       {error && <Text style={styles.error}>{error}</Text>}

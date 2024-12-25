@@ -41,6 +41,7 @@ class APIHelper {
   }
 
   post<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
+    console.log('url', url);
     return this.request<T>('POST', url, { ...options });
   }
 

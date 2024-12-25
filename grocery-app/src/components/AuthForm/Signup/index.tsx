@@ -1,31 +1,81 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { StyleSheet, View } from 'react-native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 
 // Component
 import Text from '@/components/Text';
 import { InputField } from '@/components/InputFiled';
+import { Button } from '@/components/Button';
+import { NavLink } from '@/components/NavLink';
+import { EyeIcon, EyeOffIcon } from '@/components/icons';
 
 // Interface
 import { AuthParamList, ISignupParam } from '@/interfaces';
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@/components/Button';
+
+// Themes
 import { AppTheme } from '@/themes';
-import { NavLink } from '@/components/NavLink';
-import { SCREENS } from '@/constants';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+
+// Constants
+import { AUTH_SCHEMA, REQUIRED_FIELDS_REGISTER, SCREENS } from '@/constants';
+
+// Utils
+import { isEnableSubmitButton } from '@/utils';
 
 interface SignupFormProps {
-  error: string | null;
   onSubmit: (param: ISignupParam) => void;
 }
 
-export const SignupForm = ({ error, onSubmit }: SignupFormProps) => {
+export const SignupForm = ({ onSubmit }: SignupFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+
+  const {
+    control,
+    formState: { dirtyFields, errors },
+    handleSubmit,
+    clearErrors,
+  } = useForm<ISignupParam>({
+    mode: 'onBlur',
+    reValidateMode: 'onBlur',
+    defaultValues: {
+      email: '',
+      password: '',
+      firstName: '',
+      lastName: '',
+      confirmPassword: '',
+    },
+  });
+
+  const [isShowPassword, onShowPassword] = useState(false);
+  const [isShowConfirmPassword, onShowConfirmPassword] = useState(false);
+
+  const handleClearErrorMessage = useCallback(
+    (
+      field: keyof ISignupParam,
+      isError: boolean,
+      onChange: (value: string) => void,
+    ) =>
+      (data: string) => {
+        isError && clearErrors(field);
+
+        onChange(data);
+      },
+    [clearErrors],
+  );
+
+  const handleSignUp = useCallback(
+    (data: ISignupParam) => onSubmit(data),
+    [onSubmit],
+  );
+
+  const dirtyItems = Object.keys(dirtyFields);
+
+  const enableSubmit: boolean = useMemo(
+    () => isEnableSubmitButton(REQUIRED_FIELDS_REGISTER, dirtyItems, errors),
+    [dirtyItems, errors],
+  );
+  const isDisableSubmit = !enableSubmit;
 
   return (
     <View style={styles.container}>
@@ -36,39 +86,117 @@ export const SignupForm = ({ error, onSubmit }: SignupFormProps) => {
         <Text size="sm">Signup to your account</Text>
       </View>
       <View style={styles.formInput}>
-        <InputField
-          placeHolder="First name"
-          value={firstName}
-          onChangeText={e => setFirstName(e)}
+        <Controller
+          control={control}
+          rules={AUTH_SCHEMA.NAME}
+          name="firstName"
+          render={({ field, fieldState: { error } }) => (
+            <InputField
+              placeHolder="Last name"
+              onChangeText={handleClearErrorMessage(
+                'firstName',
+                !!error,
+                field.onChange,
+              )}
+              isError={!!error}
+              errorMessages={error?.message}
+            />
+          )}
         />
-        <InputField
-          placeHolder="Last name"
-          value={lastName}
-          onChangeText={e => setLastName(e)}
+
+        <Controller
+          control={control}
+          rules={AUTH_SCHEMA.NAME}
+          name="lastName"
+          render={({ field, fieldState: { error } }) => (
+            <InputField
+              placeHolder="Last name"
+              onChangeText={handleClearErrorMessage(
+                'lastName',
+                !!error,
+                field.onChange,
+              )}
+              isError={!!error}
+              errorMessages={error?.message}
+            />
+          )}
         />
-        <InputField
-          placeHolder="Email/Mobile Number"
-          value={email}
-          onChangeText={e => setEmail(e)}
+
+        <Controller
+          control={control}
+          rules={AUTH_SCHEMA.EMAIL}
+          name="email"
+          render={({ field: { value, onChange }, fieldState: { error } }) => {
+            const handleChange = (valueInput: string) => {
+              const sanitizedValue = valueInput.trim();
+
+              !!error && clearErrors('email');
+              onChange(sanitizedValue);
+            };
+
+            return (
+              <InputField
+                placeHolder="Email/Mobile Number"
+                value={value}
+                onChangeText={handleChange}
+                isError={!!error?.message}
+                errorMessages={error?.message}
+              />
+            );
+          }}
         />
-        <InputField
-          placeHolder="Password"
-          value={password}
-          onChangeText={e => setPassword(e)}
+
+        <Controller
+          control={control}
+          rules={AUTH_SCHEMA.PASSWORD}
+          name="password"
+          render={({ field, fieldState: { error } }) => (
+            <InputField
+              placeHolder="Password"
+              rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
+              onPress={() => onShowPassword(prev => !prev)}
+              isError={!!error?.message}
+              errorMessages={error?.message}
+              {...field}
+              onChangeText={handleClearErrorMessage(
+                'password',
+                !!error,
+                field.onChange,
+              )}
+              autoCorrect={false}
+              secureTextEntry={isShowPassword ? false : true}
+            />
+          )}
         />
-        <InputField
-          placeHolder="Confirm password"
-          value={confirmPassword}
-          onChangeText={e => setConfirmPassword(e)}
+
+        <Controller
+          control={control}
+          rules={AUTH_SCHEMA.CONFIRM_PASSWORD}
+          name="confirmPassword"
+          render={({ field, fieldState: { error } }) => (
+            <InputField
+              placeHolder="Confirm password"
+              rightIcon={isShowConfirmPassword ? <EyeOffIcon /> : <EyeIcon />}
+              onPress={() => onShowConfirmPassword(prev => !prev)}
+              isError={!!error?.message}
+              errorMessages={error?.message}
+              {...field}
+              onChangeText={handleClearErrorMessage(
+                'confirmPassword',
+                !!error,
+                field.onChange,
+              )}
+              autoCorrect={false}
+              secureTextEntry={isShowConfirmPassword ? false : true}
+            />
+          )}
         />
       </View>
-      {error && <Text style={styles.error}>{error}</Text>}
       <View style={styles.button}>
         <Button
-          onPress={() =>
-            onSubmit({ email, password, firstName, lastName, confirmPassword })
-          }
-          variant="primary">
+          onPress={handleSubmit(handleSignUp)}
+          variant="primary"
+          disabled={isDisableSubmit}>
           Create
         </Button>
       </View>

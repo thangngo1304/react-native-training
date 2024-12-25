@@ -24,6 +24,14 @@ export const buttonStyles: Record<
       color: AppTheme.textPrimary,
     },
   }),
+  tertiary: StyleSheet.create({
+    button: {
+      backgroundColor: 'transparent',
+    },
+    text: {
+      color: AppTheme.textPrimary,
+    },
+  }),
 };
 
 export const disabledButtonStyle: ViewStyle = {
