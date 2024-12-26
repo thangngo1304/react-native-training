@@ -2,11 +2,27 @@ import { Request, Response, Router } from "express";
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 import { User } from "../models/user";
+import verifyToken from "../middleware/auth";
 
 const router = Router();
 
+router.get("/", verifyToken, async (req, res) => {
+  try {
+    const user = await User.findById((req as any).userId).select("-password");
+    if (!user)
+      return res
+        .status(400)
+        .json({ success: false, message: "User not found" });
+    res.json({ success: true, user });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ success: false, message: "Internal server error" });
+  }
+});
+
 router.post("/signup", async (req: Request, res: Response) => {
-  const { email, password } = req.body;
+  console.log({req})
+  const { email, password, firstName, lastName } = req.body;
 
   // Validate
   if (!email || !password) {
@@ -25,6 +41,8 @@ router.post("/signup", async (req: Request, res: Response) => {
 
     const hashedPassword = await argon2.hash(password);
     const newUser = new User({
+      firstName: firstName,
+      lastName: lastName,
       email: email,
       password: hashedPassword,
     });
@@ -32,9 +50,7 @@ router.post("/signup", async (req: Request, res: Response) => {
 
     // Return token
     const secretKey = process.env.ACCESS_TOKEN_SECRET || "MY_SECRET_KEY";
-    const accessToken = jwt.sign({ userId: newUser._id }, secretKey, {
-      expiresIn: "1h",
-    });
+    const accessToken = jwt.sign({ userId: newUser._id }, secretKey);
 
     res.json({
       success: true,
@@ -61,7 +77,7 @@ router.post("/login", async (req: Request, res: Response) => {
     if (!user) {
       return res
         .status(400)
-        .json({ success: false, message: "Incorrect username" });
+        .json({ success: false, message: "Incorrect email or password" });
     }
 
     // Email found
@@ -69,7 +85,7 @@ router.post("/login", async (req: Request, res: Response) => {
     if (!passwordValid) {
       return res
         .status(400)
-        .json({ success: false, message: "Incorrect password" });
+        .json({ success: false, message: "Incorrect email or password" });
     }
 
     // Return token

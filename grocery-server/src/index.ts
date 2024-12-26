@@ -1,5 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
+import cors from "cors";
 import AuthRouter from "./routes/auth";
 import ProductRouter from "./routes/product";
 import CartRouter from "./routes/cart";
@@ -10,6 +11,7 @@ const main = async () => {
   const app = express();
 
   app.use(express.json());
+  app.use(cors());
   app.use("/api/auth", AuthRouter);
   app.use("/api/products", ProductRouter);
   app.use("/api/cart", CartRouter);

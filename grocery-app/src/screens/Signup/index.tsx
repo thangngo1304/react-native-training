@@ -13,7 +13,6 @@ export const SignupScreen = () => {
   const { signup } = useAuthCtx();
 
   const handleSubmit = useCallback(async (param: ISignupParam) => {
-    console.log(signup(param));
     signup(param);
   }, []);
   return (

@@ -1,3 +1,3 @@
 export enum STORAGE_KEY {
-  TOKEN = 'token',
+  TOKEN = 'accessToken',
 }

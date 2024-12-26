@@ -5,23 +5,23 @@ import { StyleSheet, View } from 'react-native';
 // Components
 import { LoginForm } from '@/components';
 
-// Constants
-import { SCREENS } from '@/constants';
-
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+import { IAuthParam } from '@/interfaces';
+
+// Themes
 import { AppTheme } from '@/themes';
+import { useAuthCtx } from '@/context';
 
-type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
+export const LoginScreen = () => {
+  const { login } = useAuthCtx();
 
-export const LoginScreen = ({ navigation }: LoginScreenProps) => {
-  const handleSignup = useCallback(() => {
-    navigation.navigate(SCREENS.SIGNUP);
-  }, [navigation]);
+  const handleSubmit = useCallback((param: IAuthParam) => {
+    login(param);
+  }, []);
 
   return (
     <View style={styles.container}>
-      <LoginForm onSubmit={handleSignup} error={''} />
+      <LoginForm onSubmit={handleSubmit} error={''} />
     </View>
   );
 };

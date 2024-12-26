@@ -36,7 +36,7 @@ type SignUpAction = {
   };
 };
 
-type SignInAction = {
+type LoginAction = {
   type: AuthActionType.SIGN_IN;
   payload: {
     token: string;
@@ -50,7 +50,7 @@ type SignOutAction = {
 type AuthAction =
   | AddErrorAction
   | SignUpAction
-  | SignInAction
+  | LoginAction
   | ClearErrorAction
   | SignOutAction;
 
@@ -58,7 +58,7 @@ const initState: IState = { token: null, errorMessage: null };
 
 interface IAction {
   signup: (param: ISignupParam) => void;
-  signin: (param: IAuthParam) => void;
+  login: (param: IAuthParam) => void;
   signout: () => void;
   clearError: () => void;
   tryLocalSignIn: () => void;
@@ -100,15 +100,43 @@ const signup =
     try {
       const res = await APIs.post<IAuthResponse>('auth/signup', {
         data: {
-          email,
-          password,
           firstName,
           lastName,
+          email,
+          password,
         },
       });
+      console.log('res', res);
 
-      await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.token);
-      dispatch({ type: AuthActionType.SIGN_UP, payload: { token: res.token } });
+      await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
+      dispatch({
+        type: AuthActionType.SIGN_UP,
+        payload: { token: res.accessToken },
+      });
+    } catch (error) {
+      console.log('err', error);
+      dispatch({
+        type: AuthActionType.ADD_ERROR,
+        payload: { message: error as string },
+      });
+    }
+  };
+
+const login =
+  (dispatch: Dispatch<AuthAction>) =>
+  async ({ email, password }: IAuthParam) => {
+    try {
+      const res = await APIs.post<IAuthResponse>('auth/login', {
+        data: {
+          email,
+          password,
+        },
+      });
+      await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
+      dispatch({
+        type: AuthActionType.SIGN_IN,
+        payload: { token: res.accessToken },
+      });
     } catch (error) {
       dispatch({
         type: AuthActionType.ADD_ERROR,
@@ -117,10 +145,15 @@ const signup =
     }
   };
 
+const signout = (dispatch: Dispatch<AuthAction>) => async () => {
+  await AsyncStorage.removeItem(STORAGE_KEY.TOKEN);
+  dispatch({ type: AuthActionType.SIGN_OUT });
+};
+
 export const { useContext: useAuthCtx, Provider: AuthProvider } =
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useCreateContext<IState, IAction>(
     authReducer,
-    { signup, clearError, tryLocalSignIn },
+    { signup, login, signout, clearError, tryLocalSignIn },
     initState,
   );
