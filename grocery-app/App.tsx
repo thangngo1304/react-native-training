@@ -3,6 +3,7 @@ import { DevSettings } from 'react-native';
 
 // Components
 import { Navigation } from './src/navigation';
+import { AuthProvider } from '@/context';
 
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
@@ -21,7 +22,11 @@ const App = () => {
     return <StorybookUI />;
   }
 
-  return <Navigation />;
+  return (
+    <AuthProvider>
+      <Navigation />
+    </AuthProvider>
+  );
 };
 
 export default App;

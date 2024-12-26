@@ -7,10 +7,13 @@ export const textVariant: Record<TextVariant, TextStyle> = StyleSheet.create({
     fontFamily: FONTS.bold,
     color: AppTheme.textPrimary,
   },
-
   title: {
     fontFamily: FONTS.medium,
     color: AppTheme.textPrimary,
+  },
+  error: {
+    fontFamily: FONTS.regular,
+    color: AppTheme.textError,
   },
   default: {
     fontFamily: FONTS.regular,

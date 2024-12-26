@@ -3,36 +3,25 @@ import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 // Components
-import { Button, InputField, Text } from '@/components';
-
-// Constants
-import { SCREENS } from '@/constants';
+import { LoginForm } from '@/components';
 
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
-import { AppTheme, FONTS } from '@/themes';
+import { IAuthParam } from '@/interfaces';
 
-type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
+// Themes
+import { AppTheme } from '@/themes';
+import { useAuthCtx } from '@/context';
 
-export const LoginScreen = ({ navigation }: LoginScreenProps) => {
-  const handleSignup = useCallback(() => {
-    navigation.navigate(SCREENS.SIGNUP);
-  }, [navigation]);
+export const LoginScreen = () => {
+  const { login } = useAuthCtx();
+
+  const handleSubmit = useCallback((param: IAuthParam) => {
+    login(param);
+  }, []);
 
   return (
     <View style={styles.container}>
-      <Text
-        variant="heading"
-        size="lg"
-        style={{
-          fontFamily: FONTS.regular,
-        }}>
-        Welcome to tradly
-      </Text>
-      <InputField placeHolder="Text placeHolder" />
-      <Button onPress={handleSignup} variant="primary">
-        Signup
-      </Button>
+      <LoginForm onSubmit={handleSubmit} error={''} />
     </View>
   );
 };
@@ -40,9 +29,6 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    gap: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: AppTheme.backgroundBody,
   },
 });

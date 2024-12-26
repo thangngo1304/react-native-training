@@ -24,6 +24,14 @@ export const buttonStyles: Record<
       color: AppTheme.textPrimary,
     },
   }),
+  tertiary: StyleSheet.create({
+    button: {
+      backgroundColor: 'transparent',
+    },
+    text: {
+      color: AppTheme.textPrimary,
+    },
+  }),
 };
 
 export const disabledButtonStyle: ViewStyle = {
@@ -42,7 +50,7 @@ export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
 
   base: StyleSheet.create({
     button: {
-      width: '80%',
+      width: '100%',
       padding: 15,
     },
     title: {

@@ -1,4 +1,5 @@
-import axios, { AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
+import { STATISTICAL_API } from '@/constants';
+import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 
 class APIHelper {
   private axiosClient;
@@ -7,7 +8,7 @@ class APIHelper {
     this.axiosClient = axios.create({
       baseURL: baseUrl,
       headers: {
-        accept: 'application/json',
+        Accept: 'application/json',
       },
     });
   }
@@ -18,6 +19,7 @@ class APIHelper {
     return callback()
       .then(res => res.data)
       .catch((error: AxiosError) => {
+        console.log('error', error);
         if (!error.response) {
           throw new Error('Network error. Please try again later.');
         }
@@ -29,32 +31,38 @@ class APIHelper {
   private request<T>(
     method: string,
     url: string,
-    options: AxiosRequestConfig = {},
+    options?: AxiosRequestConfig,
   ): Promise<T> {
+    console.log('url', url);
     return this.errorHandler<T>(() =>
       this.axiosClient.request<T>({ method, url, ...options }),
     );
   }
 
   get<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
-    return this.request<T>('GET', url, options);
+    const endpoint = `${this.baseUrl}${url}`;
+    return this.request<T>('GET', endpoint, options);
   }
 
   post<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
-    return this.request<T>('POST', url, { ...options });
+    const endpoint = `${this.baseUrl}${url}`;
+    return this.request<T>('POST', endpoint, options);
   }
 
   put<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
-    return this.request<T>('PUT', url, { ...options });
+    const endpoint = `${this.baseUrl}${url}`;
+    return this.request<T>('PUT', endpoint, options);
   }
 
   patch<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
-    return this.request<T>('PATCH', url, { ...options });
+    const endpoint = `${this.baseUrl}${url}`;
+    return this.request<T>('PATCH', endpoint, options);
   }
 
   delete<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
-    return this.request<T>('DELETE', url, options);
+    const endpoint = `${this.baseUrl}${url}`;
+    return this.request<T>('DELETE', endpoint, options);
   }
 }
 
-export const APIs = new APIHelper(process.env.ENVIRONMENT || '');
+export const APIs = new APIHelper(STATISTICAL_API);

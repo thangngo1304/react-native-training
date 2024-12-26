@@ -3,16 +3,17 @@ import { colors } from './color';
 export const AppTheme = {
   // Background
   backgroundBody: colors.green1,
-  backgroundPrimary: colors.white,
+  backgroundPrimary: colors.white1,
 
   // Text
-  textPrimary: colors.white,
+  textPrimary: colors.white1,
   textSecondary: colors.green2,
   textTertiary: colors.black3,
   textQuaternary: colors.green1,
   textQuinary: colors.black2,
+  textError: colors.red1,
 
   // Button
-  buttonPrimary: colors.white,
+  buttonPrimary: colors.white1,
   buttonSecondary: colors.green1,
 };
