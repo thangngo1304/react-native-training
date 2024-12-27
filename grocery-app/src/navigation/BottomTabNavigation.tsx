@@ -21,6 +21,7 @@ export const BottomTabNavigation = () => (
     activeColor={colors.green1}
     inactiveColor={colors.black2}
     barStyle={{ backgroundColor: colors.white1 }}
+    activeIndicatorStyle={{ backgroundColor: 'transparent' }}
   >
     <BottomTab.Screen
       name={SCREENS.HOME_TAB}
@@ -33,17 +34,27 @@ export const BottomTabNavigation = () => (
     <BottomTab.Screen
       name={SCREENS.BROWSE_TAB}
       component={BrowseScreen}
-      options={{ tabBarLabel: 'Browse', tabBarIcon: ({ color }) => <SearchIcon color={color} /> }}
+      options={{
+        tabBarLabel: 'Browse',
+        tabBarIcon: ({ color }) => <SearchIcon color={color} />,
+      }}
     />
     <BottomTab.Screen
       name={SCREENS.ORDER_TAB}
       component={OrderHistoryScreen}
-      options={{ tabBarLabel: 'Order History', tabBarIcon: ({ color }) => <OrderIcon color={color} /> }}
+      options={{
+        tabBarLabel: 'Order History',
+        tabBarIcon: ({ color }) => <OrderIcon color={color} />,
+        tabBarColor: 'transparent',
+      }}
     />
     <BottomTab.Screen
       name={SCREENS.PROFILE_TAB}
       component={ProfileScreen}
-      options={{ tabBarLabel: 'Profile', tabBarIcon: ({ color }) => <ProfileIcon color={color} /> }}
+      options={{
+        tabBarLabel: 'Profile',
+        tabBarIcon: ({ color }) => <ProfileIcon color={color} />,
+      }}
     />
   </BottomTab.Navigator>
 );
