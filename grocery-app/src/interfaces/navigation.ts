@@ -21,5 +21,4 @@ export type NestedParamList = {
 };
 
 // AppStack
-export type AppStackScreenProps<Screen extends keyof AuthParamList> =
-  NativeStackScreenProps<AuthParamList, Screen>;
+export type AppStackScreenProps<Screen extends keyof AuthParamList> = NativeStackScreenProps<AuthParamList, Screen>;
