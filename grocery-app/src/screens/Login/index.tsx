@@ -13,7 +13,7 @@ import { AppTheme } from '@/themes';
 import { useAuthCtx } from '@/context';
 
 export const LoginScreen = () => {
-  const { login } = useAuthCtx();
+  const { login, errorMessage } = useAuthCtx();
 
   const handleSubmit = useCallback((param: IAuthParam) => {
     login(param);
@@ -21,7 +21,7 @@ export const LoginScreen = () => {
 
   return (
     <View style={styles.container}>
-      <LoginForm onSubmit={handleSubmit} error={''} />
+      <LoginForm onSubmit={handleSubmit} error={errorMessage} />
     </View>
   );
 };

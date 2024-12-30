@@ -12,6 +12,7 @@ import { AppTheme } from '@/themes';
 import { NavLink } from '@/components/NavLink';
 import { SCREENS } from '@/constants';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { EyeIcon, EyeOffIcon } from '@/components/icons';
 
 interface AuthFormProps {
   error: string | null;
@@ -19,10 +20,11 @@ interface AuthFormProps {
 }
 
 export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
-  const { navigate } =
-    useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
+  const { navigate } = useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  const [isShowPassword, onShowPassword] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -33,17 +35,15 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
         <Text size="sm">Login to your account</Text>
       </View>
       <View style={styles.formInput}>
-        <InputField
-          placeHolder="Email/Mobile Number"
-          value={email}
-          onChangeText={e => setEmail(e)}
-        />
+        <InputField placeHolder="Email/Mobile Number" value={email} onChangeText={e => setEmail(e)} />
         <InputField
           placeHolder="Password"
           value={password}
           onChangeText={e => setPassword(e)}
           autoCorrect={false}
-          secureTextEntry
+          rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
+          secureTextEntry={isShowPassword ? false : true}
+          onPress={() => onShowPassword(prev => !prev)}
         />
       </View>
       {error && <Text style={styles.error}>{error}</Text>}
@@ -55,11 +55,7 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
       <View style={styles.forgotPassword}>
         <Text size="md">Forgot your password?</Text>
       </View>
-      <NavLink
-        text="Don’t have an account?"
-        link="Sign up"
-        onPress={() => navigate(SCREENS.SIGNUP)}
-      />
+      <NavLink text="Don’t have an account?" link="Sign up" onPress={() => navigate(SCREENS.SIGNUP)} />
     </View>
   );
 };

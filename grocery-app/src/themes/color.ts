@@ -21,6 +21,7 @@ const greenPallet = {
 
 const greyPallet = {
   grey1: '#D8D8D8',
+  grey2: '#DCDCDC',
 };
 
 export const colors = {

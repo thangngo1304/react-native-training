@@ -27,8 +27,7 @@ interface SignupFormProps {
 }
 
 export const SignupForm = ({ onSubmit }: SignupFormProps) => {
-  const { navigate } =
-    useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
+  const { navigate } = useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
 
   const {
     control,
@@ -51,23 +50,15 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
   const [isShowConfirmPassword, onShowConfirmPassword] = useState(false);
 
   const handleClearErrorMessage = useCallback(
-    (
-      field: keyof ISignupParam,
-      isError: boolean,
-      onChange: (value: string) => void,
-    ) =>
-      (data: string) => {
-        isError && clearErrors(field);
+    (field: keyof ISignupParam, isError: boolean, onChange: (value: string) => void) => (data: string) => {
+      isError && clearErrors(field);
 
-        onChange(data);
-      },
+      onChange(data);
+    },
     [clearErrors],
   );
 
-  const handleSignUp = useCallback(
-    (data: ISignupParam) => onSubmit(data),
-    [onSubmit],
-  );
+  const handleSignUp = useCallback((data: ISignupParam) => onSubmit(data), [onSubmit]);
 
   const dirtyItems = Object.keys(dirtyFields);
 
@@ -93,11 +84,7 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
           render={({ field, fieldState: { error } }) => (
             <InputField
               placeHolder="Last name"
-              onChangeText={handleClearErrorMessage(
-                'firstName',
-                !!error,
-                field.onChange,
-              )}
+              onChangeText={handleClearErrorMessage('firstName', !!error, field.onChange)}
               isError={!!error}
               errorMessages={error?.message}
             />
@@ -111,11 +98,7 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
           render={({ field, fieldState: { error } }) => (
             <InputField
               placeHolder="Last name"
-              onChangeText={handleClearErrorMessage(
-                'lastName',
-                !!error,
-                field.onChange,
-              )}
+              onChangeText={handleClearErrorMessage('lastName', !!error, field.onChange)}
               isError={!!error}
               errorMessages={error?.message}
             />
@@ -158,11 +141,7 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
               isError={!!error?.message}
               errorMessages={error?.message}
               {...field}
-              onChangeText={handleClearErrorMessage(
-                'password',
-                !!error,
-                field.onChange,
-              )}
+              onChangeText={handleClearErrorMessage('password', !!error, field.onChange)}
               autoCorrect={false}
               secureTextEntry={isShowPassword ? false : true}
             />
@@ -181,11 +160,7 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
               isError={!!error?.message}
               errorMessages={error?.message}
               {...field}
-              onChangeText={handleClearErrorMessage(
-                'confirmPassword',
-                !!error,
-                field.onChange,
-              )}
+              onChangeText={handleClearErrorMessage('confirmPassword', !!error, field.onChange)}
               autoCorrect={false}
               secureTextEntry={isShowConfirmPassword ? false : true}
             />
@@ -193,19 +168,12 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
         />
       </View>
       <View style={styles.button}>
-        <Button
-          onPress={handleSubmit(handleSignUp)}
-          variant="primary"
-          disabled={isDisableSubmit}>
+        <Button onPress={handleSubmit(handleSignUp)} variant="primary" disabled={isDisableSubmit}>
           Create
         </Button>
       </View>
 
-      <NavLink
-        text="Have an account ?"
-        link="Sign in"
-        onPress={() => navigate(SCREENS.LOGIN)}
-      />
+      <NavLink text="Have an account ?" link="Sign in" onPress={() => navigate(SCREENS.LOGIN)} />
     </View>
   );
 };
