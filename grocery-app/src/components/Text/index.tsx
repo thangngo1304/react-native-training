@@ -1,11 +1,5 @@
 import { memo, PropsWithChildren } from 'react';
-import {
-  Text,
-  TextProps as TextBaseProps,
-  StyleProp,
-  TextStyle,
-  ColorValue,
-} from 'react-native';
+import { Text, TextProps as TextBaseProps, StyleProp, TextStyle, ColorValue } from 'react-native';
 
 // interfaces
 import { TextSize, TextVariant } from '@/interfaces';
@@ -20,23 +14,9 @@ type TextProps = PropsWithChildren<TextBaseProps> & {
   color?: ColorValue;
 };
 
-const StyledText = ({
-  children,
-  style,
-  variant = 'default',
-  size = 'base',
-  color,
-  ...props
-}: TextProps) => {
+const StyledText = ({ children, style, variant = 'default', size = 'base', color, ...props }: TextProps) => {
   return (
-    <Text
-      style={[
-        textVariant[variant],
-        textSizes[size],
-        style,
-        { ...(color && { color }) },
-      ]}
-      {...props}>
+    <Text style={[textVariant[variant], textSizes[size], style, { ...(color && { color }) }]} {...props}>
       {children}
     </Text>
   );

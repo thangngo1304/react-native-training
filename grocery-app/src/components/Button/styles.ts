@@ -2,10 +2,7 @@ import { ButtonSize, ButtonVariant } from '@/interfaces';
 import { AppTheme, FONTS, fontSizes } from '@/themes';
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
 
-export const buttonStyles: Record<
-  ButtonVariant,
-  Record<string, ViewStyle | TextStyle>
-> = {
+export const buttonStyles: Record<ButtonVariant, Record<string, ViewStyle | TextStyle>> = {
   primary: StyleSheet.create({
     button: {
       backgroundColor: AppTheme.buttonPrimary,

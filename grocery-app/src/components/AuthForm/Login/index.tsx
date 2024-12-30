@@ -12,6 +12,7 @@ import { AppTheme } from '@/themes';
 import { NavLink } from '@/components/NavLink';
 import { SCREENS } from '@/constants';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { EyeIcon, EyeOffIcon } from '@/components/icons';
 
 interface AuthFormProps {
   error: string | null;
@@ -22,6 +23,8 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
   const { navigate } = useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
+  const [isShowPassword, onShowPassword] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -38,7 +41,9 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
           value={password}
           onChangeText={e => setPassword(e)}
           autoCorrect={false}
-          secureTextEntry
+          rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
+          secureTextEntry={isShowPassword ? false : true}
+          onPress={() => onShowPassword(prev => !prev)}
         />
       </View>
       {error && <Text style={styles.error}>{error}</Text>}

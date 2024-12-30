@@ -2,12 +2,16 @@ import { AppTheme, colors, FONTS } from '@/themes';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import Text from '../Text';
 import { ReactNode } from 'react';
+import { inputVariant } from './styles';
+import { InputVariant } from '@/interfaces';
 
 type TInputField = {
   placeHolder: string;
+  variant?: InputVariant;
   value?: string;
   errorMessages?: string;
   rightIcon?: ReactNode;
+  leftIcon?: ReactNode;
   autoCorrect?: boolean;
   secureTextEntry?: boolean;
   isError?: boolean;
@@ -17,9 +21,11 @@ type TInputField = {
 
 export const InputField = ({
   placeHolder,
+  variant = 'default',
   value,
   autoCorrect,
   rightIcon,
+  leftIcon,
   secureTextEntry,
   errorMessages,
   isError = false,
@@ -29,14 +35,15 @@ export const InputField = ({
   <View style={styles.formInput}>
     <View style={styles.groupInput}>
       <TextInput
-        style={styles.input}
+        style={[inputVariant[variant]]}
         onChangeText={onChangeText}
         value={value}
         placeholder={placeHolder}
-        placeholderTextColor={colors.white1}
+        placeholderTextColor={variant === 'default' ? colors.white1 : colors.grey2}
         autoCorrect={autoCorrect}
         secureTextEntry={secureTextEntry}
       />
+      {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
       {rightIcon && (
         <TouchableOpacity style={styles.rightIcon} onPress={onPress}>
           {rightIcon}
@@ -52,17 +59,6 @@ export const InputField = ({
 );
 
 const styles = StyleSheet.create({
-  input: {
-    paddingHorizontal: 16,
-    paddingVertical: 13,
-    color: colors.white1,
-    backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: AppTheme.textPrimary,
-    borderRadius: 24,
-    fontFamily: FONTS.regular,
-    fontSize: 18,
-  },
   groupInput: {
     position: 'relative',
   },
@@ -77,5 +73,12 @@ const styles = StyleSheet.create({
     height: 25,
     top: 15,
     right: 15,
+  },
+  leftIcon: {
+    position: 'absolute',
+    width: 24,
+    height: 24,
+    top: 12,
+    left: 24,
   },
 });

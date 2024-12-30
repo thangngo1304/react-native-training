@@ -13,10 +13,7 @@ export const ProductCard = ({ image, title }: TProductCardProps) => (
   <View style={[styles.wrapper]}>
     <Image source={{ uri: image }} style={[styles.productImage]} />
     <View style={[styles.productWrapper]}>
-      <Text
-        variant="title"
-        color={AppTheme.textTertiary}
-        style={[styles.productTitle, textSizes.base]}>
+      <Text variant="title" color={AppTheme.textTertiary} style={[styles.productTitle, textSizes.base]}>
         {title}
       </Text>
       <View style={[styles.productInfo]}>

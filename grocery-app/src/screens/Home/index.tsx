@@ -1,8 +1,8 @@
-import { Text } from '@/components';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
+import { Header, Text } from '@/components';
 
 export const HomeScreen = () => (
   <View>
-    <Text>Home Screen</Text>
+    <Header title="Groceries" />
   </View>
 );

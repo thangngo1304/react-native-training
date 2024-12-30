@@ -47,12 +47,7 @@ type SignOutAction = {
   type: AuthActionType.SIGN_OUT;
 };
 
-type AuthAction =
-  | AddErrorAction
-  | SignUpAction
-  | LoginAction
-  | ClearErrorAction
-  | SignOutAction;
+type AuthAction = AddErrorAction | SignUpAction | LoginAction | ClearErrorAction | SignOutAction;
 
 const initState: IState = { token: null, errorMessage: null };
 
@@ -152,8 +147,4 @@ const signout = (dispatch: Dispatch<AuthAction>) => async () => {
 
 export const { useContext: useAuthCtx, Provider: AuthProvider } =
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  useCreateContext<IState, IAction>(
-    authReducer,
-    { signup, login, signout, clearError, tryLocalSignIn },
-    initState,
-  );
+  useCreateContext<IState, IAction>(authReducer, { signup, login, signout, clearError, tryLocalSignIn }, initState);

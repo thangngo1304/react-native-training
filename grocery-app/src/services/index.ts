@@ -13,9 +13,7 @@ class APIHelper {
     });
   }
 
-  private errorHandler<T>(
-    callback: () => Promise<AxiosResponse<T>>,
-  ): Promise<T> {
+  private errorHandler<T>(callback: () => Promise<AxiosResponse<T>>): Promise<T> {
     return callback()
       .then(res => res.data)
       .catch((error: AxiosError) => {
@@ -28,15 +26,8 @@ class APIHelper {
       });
   }
 
-  private request<T>(
-    method: string,
-    url: string,
-    options?: AxiosRequestConfig,
-  ): Promise<T> {
-    console.log('url', url);
-    return this.errorHandler<T>(() =>
-      this.axiosClient.request<T>({ method, url, ...options }),
-    );
+  private request<T>(method: string, url: string, options?: AxiosRequestConfig): Promise<T> {
+    return this.errorHandler<T>(() => this.axiosClient.request<T>({ method, url, ...options }));
   }
 
   get<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
