@@ -1,8 +1,8 @@
 import { Image, View } from 'react-native';
 import { styles } from './styles';
-import Text from '../Text';
+import Text from '../../Text';
 import { AppTheme } from '@/themes';
-import { textSizes } from '../Text/styles';
+import { textSizes } from '../../Text/styles';
 
 type TProductCardProps = {
   image?: string;

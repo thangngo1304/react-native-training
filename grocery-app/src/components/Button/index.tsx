@@ -8,23 +8,10 @@ type TButtonProps = PropsWithChildren<PressableProps> & {
   sizes?: ButtonSize;
 };
 
-export const Button = ({
-  variant = 'primary',
-  sizes = 'base',
-  children,
-  ...rest
-}: TButtonProps) => {
+export const Button = ({ variant = 'primary', sizes = 'base', children, ...rest }: TButtonProps) => {
   return (
-    <Pressable
-      style={[
-        buttonStyles[variant].button,
-        buttonBaseStyles,
-        buttonSizes[sizes].button,
-      ]}
-      {...rest}>
-      <Text style={[buttonStyles[variant].text, buttonSizes[sizes].title]}>
-        {children}
-      </Text>
+    <Pressable style={[buttonStyles[variant].button, buttonBaseStyles, buttonSizes[sizes].button]} {...rest}>
+      <Text style={[buttonStyles[variant].text, buttonSizes[sizes].title]}>{children}</Text>
     </Pressable>
   );
 };

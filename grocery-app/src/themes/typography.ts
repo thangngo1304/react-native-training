@@ -5,7 +5,7 @@ export const FONTS = {
 };
 
 export const fontSizes = {
-  xs: 11,
+  xs: 12,
   base: 14,
   sm: 16,
   md: 18,

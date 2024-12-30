@@ -2,7 +2,10 @@ import { ButtonSize, ButtonVariant } from '@/interfaces';
 import { AppTheme, FONTS, fontSizes } from '@/themes';
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
 
-export const buttonStyles: Record<ButtonVariant, Record<string, ViewStyle | TextStyle>> = {
+export const buttonStyles: Record<
+  ButtonVariant,
+  Record<string, ViewStyle | TextStyle>
+> = {
   primary: StyleSheet.create({
     button: {
       backgroundColor: AppTheme.buttonPrimary,
@@ -29,6 +32,17 @@ export const buttonStyles: Record<ButtonVariant, Record<string, ViewStyle | Text
       color: AppTheme.textPrimary,
     },
   }),
+  quaternary: StyleSheet.create({
+    button: {
+      alignSelf: 'flex-start',
+      backgroundColor: 'transparent',
+      borderColor: AppTheme.borderPrimary,
+      borderWidth: 1,
+    },
+    text: {
+      color: AppTheme.textPrimary,
+    },
+  }),
 };
 
 export const disabledButtonStyle: ViewStyle = {
@@ -36,6 +50,17 @@ export const disabledButtonStyle: ViewStyle = {
 };
 
 export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
+  xs: StyleSheet.create({
+    button: {
+      paddingHorizontal: 14,
+      paddingVertical: 4,
+    },
+    title: {
+      fontSize: fontSizes.xs,
+      textTransform: 'uppercase',
+    },
+  }),
+
   sm: StyleSheet.create({
     button: {
       padding: 10,
