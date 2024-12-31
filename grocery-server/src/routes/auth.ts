@@ -21,7 +21,6 @@ router.get("/", verifyToken, async (req, res) => {
 });
 
 router.post("/signup", async (req: Request, res: Response) => {
-  console.log({req})
   const { email, password, firstName, lastName } = req.body;
 
   // Validate
@@ -67,25 +66,19 @@ router.post("/login", async (req: Request, res: Response) => {
 
   // Validate
   if (!email || !password) {
-    return res
-      .status(400)
-      .json({ success: false, message: "Missing email and/or password" });
+    return res.status(400).send("Missing email and/or password");
   }
   try {
     // Check for existing user
     const user = await User.findOne({ email });
     if (!user) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Incorrect email or password" });
+      return res.status(400).send("Incorrect email or password");
     }
 
     // Email found
     const passwordValid = await argon2.verify(user.password, password);
     if (!passwordValid) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Incorrect email or password" });
+      return res.status(400).send("Incorrect email or password");
     }
 
     // Return token

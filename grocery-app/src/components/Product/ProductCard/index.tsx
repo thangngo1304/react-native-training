@@ -16,13 +16,14 @@ export const ProductCard = ({ image, title, price }: TProductCardProps) => (
       source={{ uri: image }}
       style={[styles.productImage]}
       resizeMode="cover"
-      defaultSource={require('../../../assets/images/category-item-1.png')}
     />
     <View style={[styles.productWrapper]}>
       <Text
         variant="title"
         color={AppTheme.textTertiary}
-        style={[styles.productTitle, textSizes.base]}>
+        style={[styles.productTitle, textSizes.base]}
+        numberOfLines={1}
+        ellipsizeMode="tail">
         {title}
       </Text>
       <View style={[styles.productInfo]}>

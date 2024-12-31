@@ -1,39 +1,62 @@
 import { Button } from '@/components/Button';
 import Text from '@/components/Text';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { ProductCard } from '../ProductCard';
+import { IProduct } from '@/interfaces';
+import { AppTheme } from '@/themes';
 
 type TProductOverviewProps = {
-  productTitle: string;
-  productPrice: number;
-  productImage: string;
+  title: string;
+  productData: IProduct[];
 };
 
 export const ProductOverview = ({
-  productTitle,
-  productPrice,
-  productImage,
+  title,
+  productData,
 }: TProductOverviewProps) => (
-  <View>
-    <View style={style.productCard}>
-      <ProductCard
-        title={productTitle}
-        price={productPrice}
-        image={productImage}
-      />
+  <View style={style.wrapper}>
+    <View style={style.subHeading}>
+      <Text variant="heading" size="xl" style={style.title}>
+        {title}
+      </Text>
+      <Button variant="secondary" sizes="xs">
+        See all
+      </Button>
     </View>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={style.productCard}>
+      {productData.map(item => (
+        <ProductCard
+          key={item.title}
+          title={item.title}
+          price={item.price}
+          image={item.image}
+        />
+      ))}
+    </ScrollView>
   </View>
 );
 
 const style = StyleSheet.create({
+  wrapper: {
+    paddingTop: 28,
+    paddingLeft: 20,
+    marginBottom: 36,
+  },
   subHeading: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingRight: 20,
+    marginBottom: 16,
   },
   productCard: {
     flexDirection: 'row',
-    overflow: 'scroll',
     gap: 10,
+  },
+  title: {
+    color: AppTheme.textQuinary,
   },
 });

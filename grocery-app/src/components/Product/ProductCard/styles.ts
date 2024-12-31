@@ -4,6 +4,8 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   wrapper: {
     display: 'flex',
+    width: 160,
+    height: 200,
     backgroundColor: AppTheme.backgroundPrimary,
     borderRadius: 10,
     paddingBottom: 15,

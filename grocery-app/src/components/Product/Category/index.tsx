@@ -1,8 +1,15 @@
 import Text from '@/components/Text';
 import { categoryList } from '@/constants';
-import { Dimensions, FlatList, ImageBackground, StyleSheet, TouchableOpacity } from 'react-native';
+import { memo } from 'react';
+import {
+  Dimensions,
+  FlatList,
+  ImageBackground,
+  StyleSheet,
+  TouchableOpacity,
+} from 'react-native';
 
-export const ProductCategory = () => {
+export const ProductCategory = memo(() => {
   const screenWith = Dimensions.get('window').width;
   const calcWidth = screenWith / 4;
 
@@ -11,15 +18,20 @@ export const ProductCategory = () => {
       data={categoryList}
       numColumns={4}
       renderItem={({ item }) => (
-        <TouchableOpacity key={item.id} style={[style.item, { width: calcWidth }]}>
-          <ImageBackground source={item.image} resizeMode="cover" style={style.image}>
+        <TouchableOpacity
+          key={item.id}
+          style={[style.item, { width: calcWidth }]}>
+          <ImageBackground
+            source={item.image}
+            resizeMode="cover"
+            style={style.image}>
             <Text>{item.title}</Text>
           </ImageBackground>
         </TouchableOpacity>
       )}
     />
   );
-};
+});
 
 const style = StyleSheet.create({
   item: {

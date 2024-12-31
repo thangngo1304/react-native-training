@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import {
   Button,
   Header,
@@ -18,28 +18,20 @@ export const HomeScreen = () => {
   }, []);
 
   return (
-    <View>
+    <View style={style.container}>
       <Header title="Groceries" />
       <ScrollView>
         <OverviewCard />
         <ProductCategory />
-        <View>
-          <View>
-            <Text>New product</Text>
-            <Button>See all</Button>
-          </View>
-          {products.map(item => {
-            return (
-              <ProductOverview
-                key={item.title}
-                productTitle={item.title}
-                productPrice={item.price}
-                productImage={item.image}
-              />
-            );
-          })}
-        </View>
+        <ProductOverview title="New product" productData={products} />
+        <ProductOverview title="Popular Product" productData={products} />
       </ScrollView>
     </View>
   );
 };
+
+const style = StyleSheet.create({
+  container: {
+    paddingBottom: 172,
+  },
+});

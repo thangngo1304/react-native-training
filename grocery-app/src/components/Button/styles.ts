@@ -19,6 +19,7 @@ export const buttonStyles: Record<
     button: {
       backgroundColor: AppTheme.buttonSecondary,
       color: AppTheme.textPrimary,
+      alignSelf: 'flex-start',
     },
     text: {
       color: AppTheme.textPrimary,
@@ -52,12 +53,12 @@ export const disabledButtonStyle: ViewStyle = {
 export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
   xs: StyleSheet.create({
     button: {
-      paddingHorizontal: 14,
+      paddingHorizontal: 22,
       paddingVertical: 4,
     },
     title: {
       fontSize: fontSizes.xs,
-      textTransform: 'uppercase',
+      textTransform: 'capitalize',
     },
   }),
 
