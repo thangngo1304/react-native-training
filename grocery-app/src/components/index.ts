@@ -5,5 +5,6 @@ export * from './NavLink';
 export * from './icons';
 export * from './OverviewCard';
 export * from './Product';
+export * from './Dropdown';
 export { default as Header } from './Header';
 export { default as Text } from './Text';

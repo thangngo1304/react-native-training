@@ -1,12 +1,10 @@
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
-  Button,
   Header,
   OverviewCard,
   ProductCategory,
   ProductOverview,
-  Text,
 } from '@/components';
 import { useProductCtx } from '@/context';
 
@@ -19,7 +17,7 @@ export const HomeScreen = () => {
 
   return (
     <View style={style.container}>
-      <Header title="Groceries" />
+      <Header title="Groceries" onChangeText={() => {}} />
       <ScrollView>
         <OverviewCard />
         <ProductCategory />
