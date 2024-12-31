@@ -4,14 +4,17 @@ import { CartIcon, SearchIcon, WishListIcon } from '../icons';
 import { InputField } from '../InputFiled';
 import { memo } from 'react';
 import { AppTheme, colors } from '@/themes';
+import { Dropdown } from '../Dropdown';
 
 type THeaderProps = {
   title: string;
+  isBrowse?: boolean;
+  onChangeText: (value: string) => void;
 };
 
-const HeaderComponent = ({ title }: THeaderProps) => {
+const HeaderComponent = ({ title, isBrowse, onChangeText }: THeaderProps) => {
   return (
-    <View style={style.wrapper}>
+    <View style={[style.wrapper, { height: isBrowse ? 226 : 170 }]}>
       <View style={style.subHeader}>
         <Text variant="heading" size="xl">
           {title}
@@ -25,13 +28,21 @@ const HeaderComponent = ({ title }: THeaderProps) => {
           </TouchableOpacity>
         </View>
       </View>
-      <View>
+      <View style={[style.feature, { gap: isBrowse ? 32 : 0 }]}>
         <InputField
           variant="search"
           leftIcon={<SearchIcon color={AppTheme.textSecondary} />}
           placeHolder="Search Product"
-          onChangeText={() => {}}
+          onChangeText={onChangeText}
         />
+
+        {isBrowse && (
+          <View style={style.groupDropdown}>
+            <Dropdown defaultValue="Sort by" />
+            <Dropdown defaultValue="location" />
+            <Dropdown defaultValue="Category" />
+          </View>
+        )}
       </View>
     </View>
   );
@@ -42,7 +53,6 @@ export default memo(HeaderComponent);
 const style = StyleSheet.create({
   wrapper: {
     backgroundColor: AppTheme.backgroundBody,
-    height: 170,
     paddingHorizontal: 16,
     paddingVertical: 52,
   },
@@ -60,5 +70,13 @@ const style = StyleSheet.create({
   navLink: {
     width: 24,
     height: 24,
+  },
+  groupDropdown: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  },
+  feature: {
+    width: '100%',
   },
 });

@@ -39,7 +39,9 @@ export const InputField = ({
         onChangeText={onChangeText}
         value={value}
         placeholder={placeHolder}
-        placeholderTextColor={variant === 'default' ? colors.white1 : colors.grey2}
+        placeholderTextColor={
+          variant === 'default' ? colors.white1 : colors.grey2
+        }
         autoCorrect={autoCorrect}
         secureTextEntry={secureTextEntry}
       />
