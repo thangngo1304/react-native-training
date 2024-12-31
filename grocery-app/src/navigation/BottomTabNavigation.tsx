@@ -4,7 +4,12 @@ import { createMaterialBottomTabNavigator } from '@react-navigation/material-bot
 import { HomeIcon, OrderIcon, ProfileIcon, SearchIcon } from '@/components';
 
 // Screens
-import { BrowseScreen, HomeScreen, OrderHistoryScreen, ProfileScreen } from '@/screens';
+import {
+  BrowseScreen,
+  HomeScreen,
+  OrderHistoryScreen,
+  ProfileScreen,
+} from '@/screens';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -21,8 +26,7 @@ export const BottomTabNavigation = () => (
     activeColor={colors.green1}
     inactiveColor={colors.black2}
     barStyle={{ backgroundColor: colors.white1 }}
-    activeIndicatorStyle={{ backgroundColor: 'transparent' }}
-  >
+    activeIndicatorStyle={{ backgroundColor: 'transparent' }}>
     <BottomTab.Screen
       name={SCREENS.HOME_TAB}
       component={HomeScreen}

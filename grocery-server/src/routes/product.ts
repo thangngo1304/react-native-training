@@ -6,7 +6,7 @@ const router = Router();
 router.get("/", async (req: Request, res: Response) => {
   try {
     const products = await Product.find();
-    res.json({ success: true, products });
+    res.send(products);
   } catch (error) {}
 });
 

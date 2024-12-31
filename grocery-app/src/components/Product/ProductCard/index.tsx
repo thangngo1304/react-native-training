@@ -5,15 +5,24 @@ import { AppTheme } from '@/themes';
 import { textSizes } from '../../Text/styles';
 
 type TProductCardProps = {
-  image?: string;
   title: string;
+  price: number;
+  image: string;
 };
 
-export const ProductCard = ({ image, title }: TProductCardProps) => (
+export const ProductCard = ({ image, title, price }: TProductCardProps) => (
   <View style={[styles.wrapper]}>
-    <Image source={{ uri: image }} style={[styles.productImage]} />
+    <Image
+      source={{ uri: image }}
+      style={[styles.productImage]}
+      resizeMode="cover"
+      defaultSource={require('../../../assets/images/category-item-1.png')}
+    />
     <View style={[styles.productWrapper]}>
-      <Text variant="title" color={AppTheme.textTertiary} style={[styles.productTitle, textSizes.base]}>
+      <Text
+        variant="title"
+        color={AppTheme.textTertiary}
+        style={[styles.productTitle, textSizes.base]}>
         {title}
       </Text>
       <View style={[styles.productInfo]}>
@@ -21,7 +30,7 @@ export const ProductCard = ({ image, title }: TProductCardProps) => (
           Tradly
         </Text>
         <Text variant="title" color={AppTheme.textQuaternary}>
-          $25
+          ${price}
         </Text>
       </View>
     </View>
