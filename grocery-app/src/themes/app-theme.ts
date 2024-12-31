@@ -4,6 +4,7 @@ export const AppTheme = {
   // Background
   backgroundBody: colors.green1,
   backgroundPrimary: colors.white1,
+  backgroundSecondary: colors.black1,
 
   // Text
   textPrimary: colors.white1,
@@ -16,4 +17,7 @@ export const AppTheme = {
   // Button
   buttonPrimary: colors.white1,
   buttonSecondary: colors.green1,
+
+  // Border
+  borderPrimary: colors.white1,
 };

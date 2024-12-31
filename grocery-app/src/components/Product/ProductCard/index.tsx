@@ -1,19 +1,29 @@
 import { Image, View } from 'react-native';
 import { styles } from './styles';
-import Text from '../Text';
+import Text from '../../Text';
 import { AppTheme } from '@/themes';
-import { textSizes } from '../Text/styles';
+import { textSizes } from '../../Text/styles';
 
 type TProductCardProps = {
-  image?: string;
   title: string;
+  price: number;
+  image: string;
 };
 
-export const ProductCard = ({ image, title }: TProductCardProps) => (
+export const ProductCard = ({ image, title, price }: TProductCardProps) => (
   <View style={[styles.wrapper]}>
-    <Image source={{ uri: image }} style={[styles.productImage]} />
+    <Image
+      source={{ uri: image }}
+      style={[styles.productImage]}
+      resizeMode="cover"
+    />
     <View style={[styles.productWrapper]}>
-      <Text variant="title" color={AppTheme.textTertiary} style={[styles.productTitle, textSizes.base]}>
+      <Text
+        variant="title"
+        color={AppTheme.textTertiary}
+        style={[styles.productTitle, textSizes.base]}
+        numberOfLines={1}
+        ellipsizeMode="tail">
         {title}
       </Text>
       <View style={[styles.productInfo]}>
@@ -21,7 +31,7 @@ export const ProductCard = ({ image, title }: TProductCardProps) => (
           Tradly
         </Text>
         <Text variant="title" color={AppTheme.textQuaternary}>
-          $25
+          ${price}
         </Text>
       </View>
     </View>

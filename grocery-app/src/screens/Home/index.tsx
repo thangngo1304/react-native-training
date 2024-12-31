@@ -1,8 +1,37 @@
-import { SafeAreaView, View } from 'react-native';
-import { Header, Text } from '@/components';
+import { useEffect } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Button,
+  Header,
+  OverviewCard,
+  ProductCategory,
+  ProductOverview,
+  Text,
+} from '@/components';
+import { useProductCtx } from '@/context';
 
-export const HomeScreen = () => (
-  <View>
-    <Header title="Groceries" />
-  </View>
-);
+export const HomeScreen = () => {
+  const { fetchProducts, products } = useProductCtx();
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  return (
+    <View style={style.container}>
+      <Header title="Groceries" />
+      <ScrollView>
+        <OverviewCard />
+        <ProductCategory />
+        <ProductOverview title="New product" productData={products} />
+        <ProductOverview title="Popular Product" productData={products} />
+      </ScrollView>
+    </View>
+  );
+};
+
+const style = StyleSheet.create({
+  container: {
+    paddingBottom: 172,
+  },
+});

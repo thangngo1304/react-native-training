@@ -1,3 +1,3 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'quaternary';
 
-export type ButtonSize = 'sm' | 'base' | 'md' | 'lg';
+export type ButtonSize = 'xs' | 'sm' | 'base' | 'md' | 'lg';

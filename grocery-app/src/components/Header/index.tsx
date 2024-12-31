@@ -1,6 +1,6 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Text from '../Text';
-import { CartIcon, HomeIcon, SearchIcon, WishListIcon } from '../icons';
+import { CartIcon, SearchIcon, WishListIcon } from '../icons';
 import { InputField } from '../InputFiled';
 import { memo } from 'react';
 import { AppTheme, colors } from '@/themes';
@@ -30,7 +30,7 @@ const HeaderComponent = ({ title }: THeaderProps) => {
           variant="search"
           leftIcon={<SearchIcon color={AppTheme.textSecondary} />}
           placeHolder="Search Product"
-          onChangeText={() => { }}
+          onChangeText={() => {}}
         />
       </View>
     </View>
