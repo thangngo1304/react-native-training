@@ -5,3 +5,4 @@ export * from './form';
 export * from './regex';
 export * from './api';
 export * from './category';
+export * from './filter';

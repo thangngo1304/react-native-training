@@ -1,4 +1,5 @@
 import { Header, ProductCard, Text } from '@/components';
+import { productCategory, sortByPrice } from '@/constants';
 import { useProductCtx } from '@/context';
 import { useEffect, useState } from 'react';
 import {
@@ -32,6 +33,8 @@ export const BrowseScreen = () => {
         title="Browse"
         isBrowse
         onChangeText={text => setSearchQuery(text)}
+        optionSort={sortByPrice}
+        optionCategory={productCategory}
       />
       <ScrollView>
         <FlatList

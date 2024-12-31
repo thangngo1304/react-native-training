@@ -5,14 +5,23 @@ import { InputField } from '../InputFiled';
 import { memo } from 'react';
 import { AppTheme, colors } from '@/themes';
 import { Dropdown } from '../Dropdown';
+import { ICategory } from '@/interfaces';
 
 type THeaderProps = {
   title: string;
+  optionSort: ICategory[];
+  optionCategory: ICategory[];
   isBrowse?: boolean;
   onChangeText: (value: string) => void;
 };
 
-const HeaderComponent = ({ title, isBrowse, onChangeText }: THeaderProps) => {
+const HeaderComponent = ({
+  title,
+  isBrowse,
+  optionSort,
+  optionCategory,
+  onChangeText,
+}: THeaderProps) => {
   return (
     <View style={[style.wrapper, { height: isBrowse ? 226 : 170 }]}>
       <View style={style.subHeader}>
@@ -38,9 +47,9 @@ const HeaderComponent = ({ title, isBrowse, onChangeText }: THeaderProps) => {
 
         {isBrowse && (
           <View style={style.groupDropdown}>
-            <Dropdown defaultValue="Sort by" />
+            <Dropdown defaultValue="Sort by" options={optionSort} />
             <Dropdown defaultValue="location" />
-            <Dropdown defaultValue="Category" />
+            <Dropdown defaultValue="Category" options={optionCategory} />
           </View>
         )}
       </View>

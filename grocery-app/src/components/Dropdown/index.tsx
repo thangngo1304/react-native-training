@@ -8,17 +8,21 @@ import {
 import Text from '../Text';
 import { ReactNode, useState } from 'react';
 import { AppTheme } from '@/themes';
+import { FilterProduct, ICategory, Sort } from '@/interfaces';
 
 type TDropdownProps = {
   defaultValue: string;
+  options?: ICategory[];
   rightIcon?: ReactNode;
 };
 
-export const Dropdown = ({ defaultValue, rightIcon }: TDropdownProps) => {
+export const Dropdown = ({
+  defaultValue,
+  options = [],
+  rightIcon,
+}: TDropdownProps) => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-
-  const options = ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
 
   const handleSelect = (value: string) => {
     setSelectedValue(value);
@@ -46,8 +50,8 @@ export const Dropdown = ({ defaultValue, rightIcon }: TDropdownProps) => {
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.dropdownItem}
-                  onPress={() => handleSelect(item)}>
-                  <Text style={styles.dropdownItemText}>{item}</Text>
+                  onPress={() => handleSelect(item.value)}>
+                  <Text style={styles.dropdownItemText}>{item.title}</Text>
                 </TouchableOpacity>
               )}
             />
