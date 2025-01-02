@@ -23,6 +23,9 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     },
     [navigation],
   );
+  const handleNavigateCartScreen = useCallback(() => {
+    navigation.navigate(SCREENS.CART);
+  }, [navigation]);
 
   useEffect(() => {
     fetchProducts();
@@ -30,7 +33,7 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
 
   return (
     <View style={style.container}>
-      <Header title="Groceries" onChangeText={() => { }} />
+      <Header title="Groceries" onNavigate={handleNavigateCartScreen} />
       <ScrollView>
         <OverviewCard />
         <ProductCategory />
