@@ -1,4 +1,7 @@
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
+import { memo } from 'react';
+
+// Components
 import Text from '../Text';
 import {
   CartIcon,
@@ -9,10 +12,16 @@ import {
   WishListIcon,
 } from '../icons';
 import { InputField } from '../InputFiled';
-import { memo } from 'react';
-import { AppTheme, colors } from '@/themes';
 import { Dropdown } from '../Dropdown';
+
+// Themes
+import { AppTheme } from '@/themes';
+
+// Interface
 import { ICategory } from '@/interfaces';
+
+// Style
+import { style } from './style';
 
 type THeaderProps = {
   title: string;
@@ -83,34 +92,3 @@ const HeaderComponent = ({
 };
 
 export default memo(HeaderComponent);
-
-const style = StyleSheet.create({
-  wrapper: {
-    backgroundColor: AppTheme.backgroundBody,
-    paddingHorizontal: 16,
-    paddingVertical: 52,
-  },
-  subHeader: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 23,
-  },
-  groupNav: {
-    display: 'flex',
-    flexDirection: 'row',
-    gap: 19,
-  },
-  navLink: {
-    width: 24,
-    height: 24,
-  },
-  groupDropdown: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  feature: {
-    width: '100%',
-  },
-});

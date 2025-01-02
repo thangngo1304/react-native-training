@@ -6,5 +6,7 @@ export * from './icons';
 export * from './OverviewCard';
 export * from './Product';
 export * from './Dropdown';
+export * from './HeaderNested';
+export * from './Avatar';
 export { default as Header } from './Header';
 export { default as Text } from './Text';

@@ -4,3 +4,4 @@ export * from './Home';
 export * from './Browse';
 export * from './OrderHistory';
 export * from './Profile';
+export * from './ProductDetail';

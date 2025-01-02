@@ -9,3 +9,7 @@ export * from './Cart';
 export * from './Sort';
 export * from './Map';
 export * from './Category';
+export * from './Arrow';
+export * from './Heart';
+export * from './Share';
+export * from './More';

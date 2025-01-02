@@ -1,41 +1,46 @@
 export const productCategory = [
   {
     id: 1,
+    title: 'Default',
+    value: '',
+  },
+  {
+    id: 2,
     title: 'Beverages',
     value: 'beverages',
   },
   {
-    id: 2,
+    id: 3,
     title: 'Bread & bakery',
     value: 'bread & bakery',
   },
   {
-    id: 1,
+    id: 4,
     title: 'Vegetables',
     value: 'vegetables',
   },
   {
-    id: 1,
+    id: 5,
     title: 'Fruit',
     value: 'fruit',
   },
   {
-    id: 1,
+    id: 6,
     title: 'Egg',
     value: 'egg',
   },
   {
-    id: 1,
+    id: 7,
     title: 'Frozen veg',
     value: 'frozen veg',
   },
   {
-    id: 1,
+    id: 8,
     title: 'Homecare',
     value: 'homecare',
   },
   {
-    id: 1,
+    id: 9,
     title: 'Pet care',
     value: 'pet care',
   },
@@ -44,11 +49,16 @@ export const productCategory = [
 export const sortByPrice = [
   {
     id: 1,
+    title: 'Default',
+    value: '',
+  },
+  {
+    id: 2,
     title: 'Desc',
     value: 'desc',
   },
   {
-    id: 2,
+    id: 3,
     title: 'Asc',
     value: 'asc',
   },

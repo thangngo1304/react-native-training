@@ -41,7 +41,9 @@ export const Dropdown = ({
         onPress={() => setIsDropdownOpen(true)}
         disabled={isDisabled}>
         {rightIcon && <View>{rightIcon}</View>}
-        <Text>{selectedValue}</Text>
+        <Text style={{ textTransform: 'capitalize' }}>
+          {selectedValue === '' ? defaultValue : selectedValue}
+        </Text>
       </TouchableOpacity>
 
       {/* Dropdown Modal */}

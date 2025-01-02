@@ -13,7 +13,7 @@ const AuthStack = createNativeStackNavigator<AuthParamList>();
 
 export const AuthNavigation = () => {
   return (
-    <AuthStack.Navigator>
+    <AuthStack.Navigator screenOptions={{ headerShown: false }}>
       <AuthStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
       <AuthStack.Screen name={SCREENS.SIGNUP} component={SignupScreen} />
     </AuthStack.Navigator>

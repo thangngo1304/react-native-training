@@ -5,14 +5,22 @@ import { AppTheme } from '@/themes';
 import { textSizes } from '../../Text/styles';
 
 type TProductCardProps = {
+  id: string;
   title: string;
   price: number;
   image: string;
+  onNavigation: (id: string) => void;
 };
 
-export const ProductCard = ({ image, title, price }: TProductCardProps) => (
+export const ProductCard = ({
+  id,
+  image,
+  title,
+  price,
+  onNavigation,
+}: TProductCardProps) => (
   <View style={[styles.wrapper]}>
-    <TouchableOpacity key={title}>
+    <TouchableOpacity key={title} onPress={() => onNavigation(id)}>
       <Image
         source={{ uri: image }}
         style={[styles.productImage]}

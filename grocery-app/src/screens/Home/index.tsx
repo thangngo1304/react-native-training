@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
   Header,
@@ -7,9 +7,22 @@ import {
   ProductOverview,
 } from '@/components';
 import { useProductCtx } from '@/context';
+import { AppTheme } from '@/themes';
+import { SCREENS } from '@/constants';
+import { NestedScreenNavigationProps } from '@/interfaces';
 
-export const HomeScreen = () => {
+type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
+
+export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { fetchProducts, products } = useProductCtx();
+
+
+  const handleNavigateProductDetail = useCallback(
+    (id: string) => {
+      navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
+    },
+    [navigation],
+  );
 
   useEffect(() => {
     fetchProducts();
@@ -17,12 +30,20 @@ export const HomeScreen = () => {
 
   return (
     <View style={style.container}>
-      <Header title="Groceries" onChangeText={() => {}} />
+      <Header title="Groceries" onChangeText={() => { }} />
       <ScrollView>
         <OverviewCard />
         <ProductCategory />
-        <ProductOverview title="New product" productData={products} />
-        <ProductOverview title="Popular Product" productData={products} />
+        <ProductOverview
+          title="New product"
+          productData={products}
+          onNavigation={handleNavigateProductDetail}
+        />
+        <ProductOverview
+          title="Popular Product"
+          productData={products}
+          onNavigation={handleNavigateProductDetail}
+        />
       </ScrollView>
     </View>
   );
@@ -31,5 +52,6 @@ export const HomeScreen = () => {
 const style = StyleSheet.create({
   container: {
     paddingBottom: 172,
+    backgroundColor: AppTheme.backgroundTertiary,
   },
 });

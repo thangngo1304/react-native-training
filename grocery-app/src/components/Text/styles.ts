@@ -34,7 +34,7 @@ export const textSizes: Record<TextSize, TextStyle> = StyleSheet.create({
 
   sm: {
     fontSize: fontSizes.sm,
-    lineHeight: lineHeights.sm,
+    lineHeight: lineHeights.md,
   },
 
   md: {

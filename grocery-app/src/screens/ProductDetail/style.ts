@@ -1,0 +1,87 @@
+import { AppTheme } from '@/themes';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  wrapper: {
+    position: 'relative',
+    height: '100%',
+    backgroundColor: AppTheme.backgroundTertiary,
+  },
+  navigation: {
+    width: '100%',
+    position: 'absolute',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    top: 20,
+    zIndex: 100,
+  },
+  groupNav: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+  },
+  productImage: {
+    width: 'auto',
+    height: 226,
+  },
+  buttonNav: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 32,
+    height: 32,
+    backgroundColor: 'rgba(255,255,255, .4)',
+    borderRadius: 150,
+  },
+  subHeading: {
+    padding: 16,
+    paddingBottom: 25,
+    marginBottom: 6,
+    backgroundColor: AppTheme.backgroundPrimary,
+    flexDirection: 'column',
+    gap: 10,
+  },
+  price: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 4,
+  },
+  store: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 20,
+    marginBottom: 6,
+    backgroundColor: AppTheme.backgroundPrimary,
+  },
+  description: {
+    backgroundColor: AppTheme.backgroundPrimary,
+    padding: 30,
+    borderRadius: 8,
+    marginBottom: 6,
+  },
+  detail: {
+    flexDirection: 'column',
+    gap: 20,
+    backgroundColor: AppTheme.backgroundPrimary,
+    borderRadius: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 30,
+    marginBottom: 6,
+  },
+  buttonAddToCart: {
+    width: '100%',
+    position: 'absolute',
+    bottom: 0,
+    backgroundColor: AppTheme.backgroundPrimary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 32,
+  },
+});

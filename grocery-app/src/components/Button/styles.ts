@@ -19,7 +19,6 @@ export const buttonStyles: Record<
     button: {
       backgroundColor: AppTheme.buttonSecondary,
       color: AppTheme.textPrimary,
-      alignSelf: 'flex-start',
     },
     text: {
       color: AppTheme.textPrimary,
@@ -44,6 +43,14 @@ export const buttonStyles: Record<
       color: AppTheme.textPrimary,
     },
   }),
+  quinary: {
+    button: {
+      alignSelf: 'flex-start',
+      backgroundColor: 'rgba(255,255,255, 40%)',
+      borderRadius: 150,
+    },
+    text: {},
+  },
 };
 
 export const disabledButtonStyle: ViewStyle = {
