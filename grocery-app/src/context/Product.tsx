@@ -13,10 +13,12 @@ import { IProduct } from '@/interfaces';
 
 enum ProductActionType {
   FETCH_PRODUCTS,
+  FETCH_PRODUCT_BY_ID,
 }
 
 interface IState {
   products: IProduct[];
+  product?: IProduct;
 }
 
 type FetchProductAction = {
@@ -26,10 +28,18 @@ type FetchProductAction = {
   };
 };
 
-type ProductAction = FetchProductAction;
+type FetchProductByIdAction = {
+  type: ProductActionType.FETCH_PRODUCT_BY_ID;
+  payload: {
+    product: IProduct;
+  };
+};
+
+type ProductAction = FetchProductAction | FetchProductByIdAction;
 
 interface IAction {
   fetchProducts: () => void;
+  fetchProductId: (id: string) => void;
 }
 
 const initState: IState = {
@@ -40,6 +50,8 @@ const reducer = (state: IState, action: ProductAction): IState => {
   switch (action.type) {
     case ProductActionType.FETCH_PRODUCTS:
       return { ...state, products: action.payload.products };
+    case ProductActionType.FETCH_PRODUCT_BY_ID:
+      return { ...state, product: action.payload.product };
     default:
       return state;
   }
@@ -51,6 +63,19 @@ const fetchProducts = (dispatch: Dispatch<ProductAction>) => async () => {
   dispatch({ type: ProductActionType.FETCH_PRODUCTS, payload: { products } });
 };
 
+const fetchProductId =
+  (dispatch: Dispatch<ProductAction>) => async (id: string) => {
+    const product = await APIs.getById<IProduct>('products', id);
+    dispatch({
+      type: ProductActionType.FETCH_PRODUCT_BY_ID,
+      payload: { product },
+    });
+  };
+
 export const { useContext: useProductCtx, Provider: ProductProvider } =
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  useCreateContext<IState, IAction>(reducer, { fetchProducts }, initState);
+  useCreateContext<IState, IAction>(
+    reducer,
+    { fetchProducts, fetchProductId },
+    initState,
+  );

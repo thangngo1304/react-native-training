@@ -8,19 +8,28 @@ import {
 import Text from '../Text';
 import { ReactNode, useState } from 'react';
 import { AppTheme } from '@/themes';
+import { ICategory } from '@/interfaces';
 
 type TDropdownProps = {
   defaultValue: string;
+  options?: ICategory[];
   rightIcon?: ReactNode;
+  isDisabled?: boolean;
+  onSelect?: (value: string) => void;
 };
 
-export const Dropdown = ({ defaultValue, rightIcon }: TDropdownProps) => {
+export const Dropdown = ({
+  defaultValue,
+  options = [],
+  rightIcon,
+  isDisabled,
+  onSelect,
+}: TDropdownProps) => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const options = ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
-
   const handleSelect = (value: string) => {
+    onSelect && onSelect(value);
     setSelectedValue(value);
     setIsDropdownOpen(false);
   };
@@ -29,9 +38,12 @@ export const Dropdown = ({ defaultValue, rightIcon }: TDropdownProps) => {
     <View>
       <TouchableOpacity
         style={styles.dropdownButton}
-        onPress={() => setIsDropdownOpen(true)}>
+        onPress={() => setIsDropdownOpen(true)}
+        disabled={isDisabled}>
         {rightIcon && <View>{rightIcon}</View>}
-        <Text>{selectedValue}</Text>
+        <Text style={{ textTransform: 'capitalize' }}>
+          {selectedValue === '' ? defaultValue : selectedValue}
+        </Text>
       </TouchableOpacity>
 
       {/* Dropdown Modal */}
@@ -46,8 +58,13 @@ export const Dropdown = ({ defaultValue, rightIcon }: TDropdownProps) => {
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.dropdownItem}
-                  onPress={() => handleSelect(item)}>
-                  <Text style={styles.dropdownItemText}>{item}</Text>
+                  onPress={() => handleSelect(item.value)}>
+                  <Text
+                    variant="title"
+                    size="md"
+                    style={styles.dropdownItemText}>
+                    {item.title}
+                  </Text>
                 </TouchableOpacity>
               )}
             />
@@ -60,6 +77,9 @@ export const Dropdown = ({ defaultValue, rightIcon }: TDropdownProps) => {
 
 const styles = StyleSheet.create({
   dropdownButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     paddingHorizontal: 20,
     paddingVertical: 6,
     borderWidth: 1,
@@ -68,7 +88,7 @@ const styles = StyleSheet.create({
   },
   dropdownButtonText: {
     fontSize: 16,
-    color: '#333',
+    color: AppTheme.textQuinary,
   },
   overlay: {
     flex: 1,
@@ -85,7 +105,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   dropdownItem: {
-    padding: 15,
+    padding: 10,
   },
   dropdownItemText: {
     fontSize: 16,

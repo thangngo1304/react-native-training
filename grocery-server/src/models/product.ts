@@ -28,6 +28,15 @@ const ProductSchema = new Schema({
   image: {
     type: String,
   },
+  condition: {
+    type: String,
+  },
+  priceType: {
+    type: String,
+  },
+  location: {
+    type: String,
+  },
 });
 
 mongoose.model("product", ProductSchema);

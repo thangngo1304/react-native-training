@@ -18,8 +18,7 @@ export const HomeIcon = ({ color }: THomeIconProps) => (
         maskUnits="userSpaceOnUse"
         style={{
           maskType: 'luminance',
-        }}
-      >
+        }}>
         <Path fill="#fff" d="M0 0h24v24H0z" />
       </Mask>
       <G mask="url(#a)">
@@ -32,8 +31,7 @@ export const HomeIcon = ({ color }: THomeIconProps) => (
           maskUnits="userSpaceOnUse"
           style={{
             maskType: 'luminance',
-          }}
-        >
+          }}>
           <Path fill="#fff" d="M0 0h24v24H0z" />
         </Mask>
         <G mask="url(#b)">

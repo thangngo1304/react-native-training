@@ -1,14 +1,17 @@
 import { NavigationContainer } from '@react-navigation/native';
 
+// navigation
 import { AuthNavigation } from './AuthNavigation';
+import { NestedNavigation } from './NestedNavigation';
+
+// Context
 import { useAuthCtx } from '@/context';
-import { BottomTabNavigation } from './BottomTabNavigation';
 
 export const Navigation = () => {
   const { token } = useAuthCtx();
   return (
     <NavigationContainer>
-      {token ? <BottomTabNavigation /> : <AuthNavigation />}
+      {token ? <NestedNavigation /> : <AuthNavigation />}
     </NavigationContainer>
   );
 };

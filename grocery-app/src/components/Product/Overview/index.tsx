@@ -8,11 +8,13 @@ import { AppTheme } from '@/themes';
 type TProductOverviewProps = {
   title: string;
   productData: IProduct[];
+  onNavigation: (id: string) => void;
 };
 
 export const ProductOverview = ({
   title,
   productData,
+  onNavigation,
 }: TProductOverviewProps) => (
   <View style={style.wrapper}>
     <View style={style.subHeading}>
@@ -33,6 +35,8 @@ export const ProductOverview = ({
           title={item.title}
           price={item.price}
           image={item.image}
+          id={item._id}
+          onNavigation={() => onNavigation(item._id)}
         />
       ))}
     </ScrollView>

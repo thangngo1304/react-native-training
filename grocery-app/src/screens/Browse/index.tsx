@@ -1,66 +1,88 @@
 import { Header, ProductCard, Text } from '@/components';
+import { productCategory, SCREENS, sortByPrice } from '@/constants';
 import { useProductCtx } from '@/context';
-import { useEffect, useState } from 'react';
-import {
-  FlatList,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { NestedScreenNavigationProps } from '@/interfaces';
+import { AppTheme } from '@/themes';
+import { sortProducts } from '@/utils';
+import { useCallback, useEffect, useState } from 'react';
+import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
+import { styles } from './style';
 
-export const BrowseScreen = () => {
+type TBrowseScreenProps = NestedScreenNavigationProps<
+  typeof SCREENS.BROWSE_TAB
+>;
+
+export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
   const { fetchProducts, products } = useProductCtx();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState(products);
+  const [filter, setFilter] = useState({
+    sort: '',
+    category: '',
+  });
+
+  const handleNavigateProductDetail = useCallback(
+    (id: string) => {
+      navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
+    },
+    [navigation],
+  );
 
   useEffect(() => {
     fetchProducts();
   }, []);
 
   useEffect(() => {
-    const results = products.filter(product =>
+    let results = products.filter(product =>
       product.title.toLowerCase().includes(searchQuery.toLowerCase()),
     );
-    setFilteredProducts(results);
-  }, [searchQuery, products]);
+
+    if (filter.category) {
+      results = results.filter(
+        product =>
+          product.category.toLowerCase() === filter.category.toLowerCase(),
+      );
+    }
+
+    const sortedResults = sortProducts(results, filter.sort);
+    setFilteredProducts(sortedResults);
+  }, [searchQuery, products, filter]);
 
   return (
-    <View>
+    <View style={styles.wrapper}>
       <Header
         title="Browse"
         isBrowse
         onChangeText={text => setSearchQuery(text)}
+        optionSort={sortByPrice}
+        optionCategory={productCategory}
+        onSelect={option => setFilter(prev => ({ ...prev, sort: option }))}
+        onCategorySelect={category =>
+          setFilter(prev => ({ ...prev, category }))
+        }
       />
       <ScrollView>
-        <FlatList
-          data={filteredProducts}
-          contentContainerStyle={styles.productList}
-          renderItem={({ item }) => (
-            <TouchableOpacity key={item.title}>
+        {filteredProducts.length > 0 ? (
+          <FlatList
+            data={filteredProducts}
+            contentContainerStyle={styles.productList}
+            renderItem={({ item }) => (
               <ProductCard
+                id={item._id}
                 title={item.title}
                 price={item.price}
                 image={item.image}
+                onNavigation={handleNavigateProductDetail}
               />
-            </TouchableOpacity>
-          )}
-        />
+            )}
+          />
+        ) : (
+          <Text variant="title" size="lg" style={styles.textWarning}>
+            Sorry, there is no product matching the above name.
+          </Text>
+        )}
       </ScrollView>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  productList: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    columnGap: 10,
-    rowGap: 10,
-    paddingTop: 30,
-    paddingBottom: 256,
-  },
-});
