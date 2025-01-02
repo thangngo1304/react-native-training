@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
 
   productWrapper: {
     display: 'flex',
+    width: '100%',
     flexDirection: 'column',
     paddingHorizontal: 12,
   },
@@ -32,5 +33,6 @@ export const styles = StyleSheet.create({
 
   productTitle: {
     marginBottom: 20,
+    maxWidth: 120,
   },
 });

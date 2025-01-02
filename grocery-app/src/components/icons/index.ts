@@ -6,3 +6,6 @@ export * from './Profile';
 export * from './Search';
 export * from './Wishlist';
 export * from './Cart';
+export * from './Sort';
+export * from './Map';
+export * from './Category';

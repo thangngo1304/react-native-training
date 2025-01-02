@@ -6,8 +6,8 @@ export const productCategory = [
   },
   {
     id: 2,
-    title: 'Read & bakery',
-    value: 'read & bakery',
+    title: 'Bread & bakery',
+    value: 'bread & bakery',
   },
   {
     id: 1,

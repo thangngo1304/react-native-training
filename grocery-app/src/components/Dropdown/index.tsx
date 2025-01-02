@@ -8,23 +8,28 @@ import {
 import Text from '../Text';
 import { ReactNode, useState } from 'react';
 import { AppTheme } from '@/themes';
-import { FilterProduct, ICategory, Sort } from '@/interfaces';
+import { ICategory } from '@/interfaces';
 
 type TDropdownProps = {
   defaultValue: string;
   options?: ICategory[];
   rightIcon?: ReactNode;
+  isDisabled?: boolean;
+  onSelect?: (value: string) => void;
 };
 
 export const Dropdown = ({
   defaultValue,
   options = [],
   rightIcon,
+  isDisabled,
+  onSelect,
 }: TDropdownProps) => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const handleSelect = (value: string) => {
+    onSelect && onSelect(value);
     setSelectedValue(value);
     setIsDropdownOpen(false);
   };
@@ -33,7 +38,8 @@ export const Dropdown = ({
     <View>
       <TouchableOpacity
         style={styles.dropdownButton}
-        onPress={() => setIsDropdownOpen(true)}>
+        onPress={() => setIsDropdownOpen(true)}
+        disabled={isDisabled}>
         {rightIcon && <View>{rightIcon}</View>}
         <Text>{selectedValue}</Text>
       </TouchableOpacity>
@@ -51,7 +57,12 @@ export const Dropdown = ({
                 <TouchableOpacity
                   style={styles.dropdownItem}
                   onPress={() => handleSelect(item.value)}>
-                  <Text style={styles.dropdownItemText}>{item.title}</Text>
+                  <Text
+                    variant="title"
+                    size="md"
+                    style={styles.dropdownItemText}>
+                    {item.title}
+                  </Text>
                 </TouchableOpacity>
               )}
             />
@@ -64,6 +75,9 @@ export const Dropdown = ({
 
 const styles = StyleSheet.create({
   dropdownButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     paddingHorizontal: 20,
     paddingVertical: 6,
     borderWidth: 1,
@@ -72,7 +86,7 @@ const styles = StyleSheet.create({
   },
   dropdownButtonText: {
     fontSize: 16,
-    color: '#333',
+    color: AppTheme.textQuinary,
   },
   overlay: {
     flex: 1,
@@ -89,7 +103,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   dropdownItem: {
-    padding: 15,
+    padding: 10,
   },
   dropdownItemText: {
     fontSize: 16,

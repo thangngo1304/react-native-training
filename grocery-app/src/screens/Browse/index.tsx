@@ -1,7 +1,8 @@
 import { Header, ProductCard, Text } from '@/components';
 import { productCategory, sortByPrice } from '@/constants';
 import { useProductCtx } from '@/context';
-import { useEffect, useState } from 'react';
+import { sortProducts } from '@/utils';
+import { useCallback, useEffect, useState } from 'react';
 import {
   FlatList,
   ScrollView,
@@ -15,17 +16,28 @@ export const BrowseScreen = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredProducts, setFilteredProducts] = useState(products);
+  const [filter, setFilter] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   useEffect(() => {
     fetchProducts();
   }, []);
 
   useEffect(() => {
-    const results = products.filter(product =>
+    let results = products.filter(product =>
       product.title.toLowerCase().includes(searchQuery.toLowerCase()),
     );
-    setFilteredProducts(results);
-  }, [searchQuery, products]);
+
+    if (selectedCategory) {
+      results = results.filter(
+        product =>
+          product.category.toLowerCase() === selectedCategory.toLowerCase(),
+      );
+    }
+
+    const sortedResults = sortProducts(results, filter);
+    setFilteredProducts(sortedResults);
+  }, [searchQuery, products, filter, selectedCategory]);
 
   return (
     <View>
@@ -35,19 +47,19 @@ export const BrowseScreen = () => {
         onChangeText={text => setSearchQuery(text)}
         optionSort={sortByPrice}
         optionCategory={productCategory}
+        onSelect={option => setFilter(option)}
+        onCategorySelect={category => setSelectedCategory(category)}
       />
       <ScrollView>
         <FlatList
           data={filteredProducts}
           contentContainerStyle={styles.productList}
           renderItem={({ item }) => (
-            <TouchableOpacity key={item.title}>
-              <ProductCard
-                title={item.title}
-                price={item.price}
-                image={item.image}
-              />
-            </TouchableOpacity>
+            <ProductCard
+              title={item.title}
+              price={item.price}
+              image={item.image}
+            />
           )}
         />
       </ScrollView>

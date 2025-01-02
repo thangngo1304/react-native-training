@@ -1,6 +1,13 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Text from '../Text';
-import { CartIcon, SearchIcon, WishListIcon } from '../icons';
+import {
+  CartIcon,
+  CategoryIcon,
+  MapIcon,
+  SearchIcon,
+  SortIcon,
+  WishListIcon,
+} from '../icons';
 import { InputField } from '../InputFiled';
 import { memo } from 'react';
 import { AppTheme, colors } from '@/themes';
@@ -9,10 +16,12 @@ import { ICategory } from '@/interfaces';
 
 type THeaderProps = {
   title: string;
-  optionSort: ICategory[];
-  optionCategory: ICategory[];
+  optionSort?: ICategory[];
+  optionCategory?: ICategory[];
   isBrowse?: boolean;
   onChangeText: (value: string) => void;
+  onSelect?: (value: string) => void;
+  onCategorySelect?: (value: string) => void;
 };
 
 const HeaderComponent = ({
@@ -21,6 +30,8 @@ const HeaderComponent = ({
   optionSort,
   optionCategory,
   onChangeText,
+  onSelect,
+  onCategorySelect,
 }: THeaderProps) => {
   return (
     <View style={[style.wrapper, { height: isBrowse ? 226 : 170 }]}>
@@ -47,9 +58,23 @@ const HeaderComponent = ({
 
         {isBrowse && (
           <View style={style.groupDropdown}>
-            <Dropdown defaultValue="Sort by" options={optionSort} />
-            <Dropdown defaultValue="location" />
-            <Dropdown defaultValue="Category" options={optionCategory} />
+            <Dropdown
+              defaultValue="Sort by"
+              options={optionSort}
+              onSelect={onSelect}
+              rightIcon={<SortIcon />}
+            />
+            <Dropdown
+              defaultValue="location"
+              isDisabled
+              rightIcon={<MapIcon />}
+            />
+            <Dropdown
+              defaultValue="Category"
+              options={optionCategory}
+              onSelect={onCategorySelect}
+              rightIcon={<CategoryIcon />}
+            />
           </View>
         )}
       </View>
