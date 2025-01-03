@@ -37,13 +37,12 @@ export const ProductDetailScreen = ({
   navigation,
 }: ProductDetailSCreenProps) => {
   const { fetchProductId, product } = useProductCtx();
-  const { fetchCart, patchCarts, cart } = useCartCtx();
+  const { fetchCart, patchCarts, carts } = useCartCtx();
 
-  const { _id: cartId, cartItems } = cart || {};
+  const { _id: cartId, cartItems } = carts || {};
   const { _id: productId } = product || {};
 
   const { id: ProductId } = route.params;
-
   const handleNavigateBack = () => {
     navigation.goBack();
   };
@@ -63,7 +62,6 @@ export const ProductDetailScreen = ({
     } else {
       newCartItems.push({ product, quantity: 1 });
     }
-    console.log('cartId', cartId);
     patchCarts(cartId, newCartItems);
   }, [cartId, cartItems, patchCarts, product, productId]);
 

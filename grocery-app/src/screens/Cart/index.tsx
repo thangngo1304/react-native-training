@@ -8,9 +8,9 @@ import { View } from 'react-native';
 type ProductCartScreenProps = NestedScreenNavigationProps<typeof SCREENS.CART>;
 
 export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
-  const { fetchCart, cart } = useCartCtx();
+  const { fetchCart, carts } = useCartCtx();
 
-  const { id: cartId, cartItems } = cart || {};
+  const { _id: cartId, cartItems } = carts || {};
 
   useEffect(() => {
     fetchCart();
@@ -31,7 +31,7 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
             price={price}
             image={image}
             quantity={quantity}
-            onRemove={() => {}}
+            onRemove={() => { }}
           />
         );
       })}

@@ -51,9 +51,17 @@ router.post("/signup", async (req: Request, res: Response) => {
     const secretKey = process.env.ACCESS_TOKEN_SECRET || "MY_SECRET_KEY";
     const accessToken = jwt.sign({ userId: newUser._id }, secretKey);
 
-    res.json({
+    const userResponse = {
+      id: newUser._id,
+      firstName: newUser.firstName,
+      lastName: newUser.lastName,
+      email: newUser.email,
+    };
+
+    res.status(201).json({
       success: true,
       message: "User created successfully",
+      user: userResponse,
       accessToken,
     });
   } catch (error) {

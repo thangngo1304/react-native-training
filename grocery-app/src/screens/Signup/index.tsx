@@ -5,20 +5,30 @@ import { SignupForm } from '@/components';
 
 // Themes
 import { AppTheme } from '@/themes';
-import { useAuthCtx } from '@/context';
+import { useAuthCtx, useCartCtx } from '@/context';
 import { useCallback } from 'react';
 import { ISignupParam } from '@/interfaces';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { STORAGE_KEY } from '@/constants';
 
 export const SignupScreen = () => {
   const { signup } = useAuthCtx();
-  // const { postCart } = useCartCtx();
+  const { postCart } = useCartCtx();
 
   const handleSubmit = useCallback(async (param: ISignupParam) => {
-    // const userId = await AsyncStorage.getItem(STORAGE_KEY.USERID);
-    // console.log('userId', userId);
     signup(param);
-    // postCart([], userId);
+    AsyncStorage.getItem(STORAGE_KEY.USER)
+      .then(user => {
+        const parsedUser = user != null ? JSON.parse(user) : null;
+
+        const userId = parsedUser.id;
+        postCart([], userId);
+      })
+      .catch(error => {
+        console.error('Error fetching user data:', error);
+      });
   }, []);
+
   return (
     <View style={styles.container}>
       <SignupForm onSubmit={handleSubmit} />

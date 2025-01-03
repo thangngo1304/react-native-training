@@ -21,7 +21,7 @@ enum CartActionType {
 }
 
 interface IState {
-  cart: ICart;
+  carts: ICart;
   cartsItem: ICartItem[];
 }
 
@@ -35,7 +35,7 @@ type PostCartAction = {
 type FetchCartAction = {
   type: CartActionType.FETCH_CART;
   payload: {
-    cart: ICart;
+    cartData: ICart;
   };
 };
 
@@ -68,7 +68,7 @@ interface IAction {
 
 const initState: IState = {
   cartsItem: [],
-  cart: {
+  carts: {
     _id: '',
     userId: '',
     cartItems: [],
@@ -78,9 +78,9 @@ const initState: IState = {
 const reducer = (state: IState, action: CartAction): IState => {
   switch (action.type) {
     case CartActionType.POST_CART:
-      return { ...state, cart: action.payload.cart };
+      return { ...state, carts: action.payload.cart };
     case CartActionType.FETCH_CART:
-      return { ...state, cart: action.payload.cart };
+      return { ...state, carts: action.payload.cartData };
     case CartActionType.FETCH_CART_ITEM:
       return { ...state, cartsItem: action.payload.cartsItem };
     case CartActionType.PATCH_CART:
@@ -92,16 +92,18 @@ const reducer = (state: IState, action: CartAction): IState => {
 
 const fetchCart = (dispatch: Dispatch<CartAction>) => async () => {
   const token = await AsyncStorage.getItem(STORAGE_KEY.TOKEN);
-  const cart = await APIs.get<ICart>('cart', {
+  const cart = await APIs.get<ICart[]>('carts', {
     headers: { Authorization: token },
   });
 
-  dispatch({ type: CartActionType.FETCH_CART, payload: { cart } });
+  const cartData = cart[0];
+
+  dispatch({ type: CartActionType.FETCH_CART, payload: { cartData } });
 };
 
 const fetchCartItem = (dispatch: Dispatch<CartAction>) => async () => {
   const token = await AsyncStorage.getItem(STORAGE_KEY.TOKEN);
-  const cartsItem = await APIs.get<ICartItem[]>('cart', {
+  const cartsItem = await APIs.get<ICartItem[]>('carts', {
     headers: { Authorization: token },
   });
 
@@ -112,7 +114,7 @@ const postCart =
   (dispatch: Dispatch<CartAction>) =>
   async (cartItems: ICartItem[], userId: string) => {
     const token = await AsyncStorage.getItem(STORAGE_KEY.TOKEN);
-    const cart = await APIs.post<ICart>('cart', {
+    const cart = await APIs.post<ICart>('carts', {
       headers: { Authorization: token },
       data: { userId, cartItems },
     });
@@ -124,7 +126,7 @@ const patchCarts =
   (dispatch: Dispatch<CartAction>) =>
   async (cartId: string, cartItems: ICartItem[]) => {
     const token = await AsyncStorage.getItem(STORAGE_KEY.TOKEN);
-    const cartsItem = await APIs.patch<ICartItem[]>(`cart/${cartId}`, {
+    const cartsItem = await APIs.patch<ICartItem[]>(`carts/${cartId}`, {
       headers: { Authorization: token },
       data: {
         cartItems: cartItems,
