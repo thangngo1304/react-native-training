@@ -16,7 +16,6 @@ type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
 export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { fetchProducts, products } = useProductCtx();
 
-
   const handleNavigateProductDetail = useCallback(
     (id: string) => {
       navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });

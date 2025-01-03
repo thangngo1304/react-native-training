@@ -2,7 +2,6 @@ import { Header, ProductCard, Text } from '@/components';
 import { productCategory, SCREENS, sortByPrice } from '@/constants';
 import { useProductCtx } from '@/context';
 import { NestedScreenNavigationProps } from '@/interfaces';
-import { AppTheme } from '@/themes';
 import { sortProducts } from '@/utils';
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
@@ -28,6 +27,10 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
     },
     [navigation],
   );
+
+  const handleNavigateCartScreen = useCallback(() => {
+    navigation.navigate(SCREENS.CART);
+  }, [navigation]);
 
   useEffect(() => {
     fetchProducts();
@@ -61,6 +64,7 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         onCategorySelect={category =>
           setFilter(prev => ({ ...prev, category }))
         }
+        onNavigate={handleNavigateCartScreen}
       />
       <ScrollView>
         {filteredProducts.length > 0 ? (

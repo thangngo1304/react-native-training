@@ -3,7 +3,7 @@ import { DevSettings } from 'react-native';
 
 // Components
 import { Navigation } from './src/navigation';
-import { AuthProvider, ProductProvider } from '@/context';
+import { AuthProvider, CartProvider, ProductProvider } from '@/context';
 
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
@@ -25,7 +25,9 @@ const App = () => {
   return (
     <AuthProvider>
       <ProductProvider>
-        <Navigation />
+        <CartProvider>
+          <Navigation />
+        </CartProvider>
       </ProductProvider>
     </AuthProvider>
   );
