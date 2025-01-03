@@ -106,7 +106,6 @@ const signup =
           password,
         },
       });
-      console.log('res', res);
 
       await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
       dispatch({
@@ -114,7 +113,6 @@ const signup =
         payload: { token: res.accessToken },
       });
     } catch (error) {
-      console.log('err', error);
       dispatch({
         type: AuthActionType.ADD_ERROR,
         payload: { message: error as string },

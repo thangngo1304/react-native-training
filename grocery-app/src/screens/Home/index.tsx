@@ -1,14 +1,24 @@
 import { useCallback, useEffect } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+
+// Components
 import {
   Header,
   OverviewCard,
   ProductCategory,
   ProductOverview,
 } from '@/components';
+
+// Context
 import { useProductCtx } from '@/context';
+
+// Themes
 import { AppTheme } from '@/themes';
+
+// Constants
 import { SCREENS } from '@/constants';
+
+// Interface
 import { NestedScreenNavigationProps } from '@/interfaces';
 
 type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
@@ -32,7 +42,11 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
 
   return (
     <View style={style.container}>
-      <Header title="Groceries" onNavigate={handleNavigateCartScreen} />
+      <Header
+        title="Groceries"
+        onNavigate={handleNavigateCartScreen}
+        isSearch
+      />
       <ScrollView>
         <OverviewCard />
         <ProductCategory />

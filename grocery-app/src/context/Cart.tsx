@@ -60,7 +60,7 @@ type CartAction =
   | PatchCartAction;
 
 interface IAction {
-  postCart: (cartItems: ICartItem[], userId: string) => void;
+  postCart: (cartItems: ICartItem[], userId: string | null) => void;
   fetchCart: () => void;
   fetchCartItem: () => void;
   patchCarts: (cartId: string, cartItems: ICartItem[]) => void;

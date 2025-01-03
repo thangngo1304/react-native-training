@@ -4,7 +4,7 @@ import { useProductCtx } from '@/context';
 import { NestedScreenNavigationProps } from '@/interfaces';
 import { sortProducts } from '@/utils';
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { styles } from './style';
 
 type TBrowseScreenProps = NestedScreenNavigationProps<
@@ -57,6 +57,7 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
       <Header
         title="Browse"
         isBrowse
+        isSearch
         onChangeText={text => setSearchQuery(text)}
         optionSort={sortByPrice}
         optionCategory={productCategory}
