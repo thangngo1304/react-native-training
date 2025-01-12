@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 // Components
@@ -12,14 +12,14 @@ import {
 // Context
 import { useProductCtx } from '@/context';
 
-// Themes
-import { AppTheme } from '@/themes';
-
 // Constants
 import { SCREENS } from '@/constants';
 
 // Interface
 import { NestedScreenNavigationProps } from '@/interfaces';
+
+// Style
+import { style } from './style';
 
 type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
 
@@ -36,6 +36,13 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     navigation.navigate(SCREENS.CART);
   }, [navigation]);
 
+  const handleNavigateCategoryScreen = useCallback(
+    (selectCategory: string) => {
+      navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
+    },
+    [navigation],
+  );
+
   useEffect(() => {
     fetchProducts();
   }, []);
@@ -47,9 +54,9 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
         onNavigate={handleNavigateCartScreen}
         isSearch
       />
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <OverviewCard />
-        <ProductCategory />
+        <ProductCategory onCategory={handleNavigateCategoryScreen} />
         <ProductOverview
           title="New product"
           productData={products}
@@ -64,10 +71,3 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     </View>
   );
 };
-
-const style = StyleSheet.create({
-  container: {
-    paddingBottom: 172,
-    backgroundColor: AppTheme.backgroundTertiary,
-  },
-});

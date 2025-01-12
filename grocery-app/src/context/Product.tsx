@@ -13,11 +13,13 @@ import { IProduct } from '@/interfaces';
 
 enum ProductActionType {
   FETCH_PRODUCTS,
+  FETCH_PRODUCTS_CATEGORY,
   FETCH_PRODUCT_BY_ID,
 }
 
 interface IState {
   products: IProduct[];
+  productsCategory?: IProduct[];
   product?: IProduct;
 }
 
@@ -28,6 +30,13 @@ type FetchProductAction = {
   };
 };
 
+type FetchProductCategoryAction = {
+  type: ProductActionType.FETCH_PRODUCTS_CATEGORY;
+  payload: {
+    productsCategory: IProduct[];
+  };
+};
+
 type FetchProductByIdAction = {
   type: ProductActionType.FETCH_PRODUCT_BY_ID;
   payload: {
@@ -35,10 +44,14 @@ type FetchProductByIdAction = {
   };
 };
 
-type ProductAction = FetchProductAction | FetchProductByIdAction;
+type ProductAction =
+  | FetchProductAction
+  | FetchProductCategoryAction
+  | FetchProductByIdAction;
 
 interface IAction {
   fetchProducts: () => void;
+  fetchProductsCategory: (param?: string) => void;
   fetchProductId: (id: string) => void;
 }
 
@@ -50,6 +63,8 @@ const reducer = (state: IState, action: ProductAction): IState => {
   switch (action.type) {
     case ProductActionType.FETCH_PRODUCTS:
       return { ...state, products: action.payload.products };
+    case ProductActionType.FETCH_PRODUCTS_CATEGORY:
+      return { ...state, productsCategory: action.payload.productsCategory };
     case ProductActionType.FETCH_PRODUCT_BY_ID:
       return { ...state, product: action.payload.product };
     default:
@@ -62,6 +77,18 @@ const fetchProducts = (dispatch: Dispatch<ProductAction>) => async () => {
 
   dispatch({ type: ProductActionType.FETCH_PRODUCTS, payload: { products } });
 };
+
+const fetchProductsCategory =
+  (dispatch: Dispatch<ProductAction>) => async (param?: string) => {
+    const productsCategory = await APIs.get<IProduct[]>(
+      `products?category=${param}`,
+    );
+
+    dispatch({
+      type: ProductActionType.FETCH_PRODUCTS_CATEGORY,
+      payload: { productsCategory },
+    });
+  };
 
 const fetchProductId =
   (dispatch: Dispatch<ProductAction>) => async (id: string) => {
@@ -76,6 +103,6 @@ export const { useContext: useProductCtx, Provider: ProductProvider } =
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useCreateContext<IState, IAction>(
     reducer,
-    { fetchProducts, fetchProductId },
+    { fetchProducts, fetchProductId, fetchProductsCategory },
     initState,
   );

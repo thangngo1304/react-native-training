@@ -63,7 +63,8 @@ export const ProductDetailScreen = ({
       newCartItems.push({ product, quantity: 1 });
     }
     patchCarts(cartId, newCartItems);
-  }, [cartId, cartItems, patchCarts, product, productId]);
+    navigation.navigate(SCREENS.CART);
+  }, [cartId, cartItems, navigation, patchCarts, product, productId]);
 
   useEffect(() => {
     fetchProductId(ProductId);
@@ -100,7 +101,7 @@ export const ProductDetailScreen = ({
         </View>
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{ flexDirection: 'column' }}>
+        <View style={styles.productInfo}>
           <Image
             source={{ uri: image }}
             style={[styles.productImage]}

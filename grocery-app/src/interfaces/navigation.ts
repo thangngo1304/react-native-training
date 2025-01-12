@@ -28,6 +28,7 @@ export type NestedParamList = {
   [SCREENS.CART]: undefined;
   [SCREENS.PRODUCT_DETAIL]: { id: string };
   [SCREENS.PRODUCT_INFO]: undefined;
+  [SCREENS.CATEGORY]: { category: string };
 };
 
 // AppStack

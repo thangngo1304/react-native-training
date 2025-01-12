@@ -22,4 +22,5 @@ export const AppTheme = {
 
   // Border
   borderPrimary: colors.white1,
+  borderSecondary: colors.grey2,
 };

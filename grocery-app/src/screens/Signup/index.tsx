@@ -10,6 +10,7 @@ import { useCallback } from 'react';
 import { ISignupParam } from '@/interfaces';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { STORAGE_KEY } from '@/constants';
+import { styles } from './style';
 
 export const SignupScreen = () => {
   const { signup } = useAuthCtx();
@@ -35,10 +36,3 @@ export const SignupScreen = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: AppTheme.backgroundBody,
-  },
-});

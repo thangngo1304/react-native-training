@@ -9,4 +9,5 @@ export const SCREENS = {
   PRODUCT_DETAIL: 'ProductDetail',
   PRODUCT_INFO: 'ProductInfo',
   BOTTOM_TAB: 'Bottom Tab',
+  CATEGORY: 'Category',
 } as const;
