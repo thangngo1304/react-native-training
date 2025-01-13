@@ -1,9 +1,9 @@
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
-import AuthRouter from "./routes/auth";
-import ProductRouter from "./routes/product";
-import CartRouter from "./routes/cart";
+import AuthRouter from "./src/routes/auth";
+import ProductRouter from "./src/routes/product";
+import CartRouter from "./src/routes/cart";
 
 require("dotenv").config();
 
