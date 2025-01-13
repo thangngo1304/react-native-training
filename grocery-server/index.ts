@@ -10,15 +10,10 @@ require("dotenv").config();
 const main = async () => {
   const app = express();
 
-  app.use(
-    cors({
-      origin: ["https://react-native-api-pied.vercel.app/"],
-      methods: ["POST", "GET", "PATCH"],
-      credentials: true,
-    })
-  );
+  app.get('/', (req, res) => {
+    res.send('products api running new deploy');
+});
 
-  app.use(express.json());
   app.use(cors());
   app.use("/api/auth", AuthRouter);
   app.use("/api/products", ProductRouter);
