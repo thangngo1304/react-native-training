@@ -1,6 +1,5 @@
 import express from "express";
 import mongoose from "mongoose";
-import cors from "cors";
 import AuthRouter from "./src/routes/auth";
 import ProductRouter from "./src/routes/product";
 import CartRouter from "./src/routes/cart";
