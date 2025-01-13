@@ -11,6 +11,7 @@ import { IAuthParam } from '@/interfaces';
 // Themes
 import { AppTheme } from '@/themes';
 import { useAuthCtx } from '@/context';
+import { styles } from './style';
 
 export const LoginScreen = () => {
   const { login, errorMessage } = useAuthCtx();
@@ -25,10 +26,3 @@ export const LoginScreen = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: AppTheme.backgroundBody,
-  },
-});

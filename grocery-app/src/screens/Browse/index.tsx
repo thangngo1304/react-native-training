@@ -2,10 +2,9 @@ import { Header, ProductCard, Text } from '@/components';
 import { productCategory, SCREENS, sortByPrice } from '@/constants';
 import { useProductCtx } from '@/context';
 import { NestedScreenNavigationProps } from '@/interfaces';
-import { AppTheme } from '@/themes';
 import { sortProducts } from '@/utils';
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { styles } from './style';
 
 type TBrowseScreenProps = NestedScreenNavigationProps<
@@ -28,6 +27,10 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
     },
     [navigation],
   );
+
+  const handleNavigateCartScreen = useCallback(() => {
+    navigation.navigate(SCREENS.CART);
+  }, [navigation]);
 
   useEffect(() => {
     fetchProducts();
@@ -54,6 +57,7 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
       <Header
         title="Browse"
         isBrowse
+        isSearch
         onChangeText={text => setSearchQuery(text)}
         optionSort={sortByPrice}
         optionCategory={productCategory}
@@ -61,28 +65,29 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         onCategorySelect={category =>
           setFilter(prev => ({ ...prev, category }))
         }
+        onNavigate={handleNavigateCartScreen}
       />
-      <ScrollView>
-        {filteredProducts.length > 0 ? (
-          <FlatList
-            data={filteredProducts}
-            contentContainerStyle={styles.productList}
-            renderItem={({ item }) => (
-              <ProductCard
-                id={item._id}
-                title={item.title}
-                price={item.price}
-                image={item.image}
-                onNavigation={handleNavigateProductDetail}
-              />
-            )}
+      <FlatList
+        data={filteredProducts}
+        contentContainerStyle={styles.productList}
+        columnWrapperStyle={styles.columnWrapper}
+        keyExtractor={item => item._id}
+        numColumns={2}
+        renderItem={({ item }) => (
+          <ProductCard
+            id={item._id}
+            title={item.title}
+            price={item.price}
+            image={item.image}
+            onNavigation={handleNavigateProductDetail}
           />
-        ) : (
+        )}
+        ListEmptyComponent={
           <Text variant="title" size="lg" style={styles.textWarning}>
             Sorry, there is no product matching the above name.
           </Text>
-        )}
-      </ScrollView>
+        }
+      />
     </View>
   );
 };

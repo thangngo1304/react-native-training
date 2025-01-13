@@ -5,3 +5,5 @@ export * from './Browse';
 export * from './OrderHistory';
 export * from './Profile';
 export * from './ProductDetail';
+export * from './Cart';
+export * from './Category';

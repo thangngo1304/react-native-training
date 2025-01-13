@@ -14,7 +14,7 @@ const main = async () => {
   app.use(cors());
   app.use("/api/auth", AuthRouter);
   app.use("/api/products", ProductRouter);
-  app.use("/api/cart", CartRouter);
+  app.use("/api/carts", CartRouter);
 
   const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 

@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Screens
-import { ProductDetailScreen } from '@/screens';
+import { CartScreen, CategoryScreen, ProductDetailScreen } from '@/screens';
 
 // Interface
 import { NestedParamList } from '@/interfaces';
@@ -22,5 +22,7 @@ export const NestedNavigation = () => (
       name={SCREENS.PRODUCT_DETAIL}
       component={ProductDetailScreen}
     />
+    <NestedStack.Screen name={SCREENS.CART} component={CartScreen} />
+    <NestedStack.Screen name={SCREENS.CATEGORY} component={CategoryScreen} />
   </NestedStack.Navigator>
 );

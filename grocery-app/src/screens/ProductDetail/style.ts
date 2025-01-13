@@ -37,6 +37,10 @@ export const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255, .4)',
     borderRadius: 150,
   },
+  productInfo: {
+    flexDirection: 'column',
+    paddingBottom: 100,
+  },
   subHeading: {
     padding: 16,
     paddingBottom: 25,

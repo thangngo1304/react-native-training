@@ -28,20 +28,29 @@ type THeaderProps = {
   optionSort?: ICategory[];
   optionCategory?: ICategory[];
   isBrowse?: boolean;
-  onChangeText: (value: string) => void;
+  isSearch?: boolean;
+  onChangeText?: (value: string) => void;
   onSelect?: (value: string) => void;
   onCategorySelect?: (value: string) => void;
+  onNavigate?: () => void;
 };
 
 const HeaderComponent = ({
   title,
   isBrowse,
+  isSearch,
   optionSort,
   optionCategory,
   onChangeText,
   onSelect,
   onCategorySelect,
+  onNavigate,
 }: THeaderProps) => {
+
+  const handleSearch = (value: string) => {
+    onChangeText && onChangeText(value);
+  };
+
   return (
     <View style={[style.wrapper, { height: isBrowse ? 226 : 170 }]}>
       <View style={style.subHeader}>
@@ -52,18 +61,22 @@ const HeaderComponent = ({
           <TouchableOpacity style={style.navLink}>
             <WishListIcon />
           </TouchableOpacity>
-          <TouchableOpacity style={style.navLink}>
+          <TouchableOpacity
+            style={style.navLink}
+            onPress={() => onNavigate && onNavigate()}>
             <CartIcon />
           </TouchableOpacity>
         </View>
       </View>
       <View style={[style.feature, { gap: isBrowse ? 32 : 0 }]}>
-        <InputField
-          variant="search"
-          leftIcon={<SearchIcon color={AppTheme.textSecondary} />}
-          placeHolder="Search Product"
-          onChangeText={onChangeText}
-        />
+        {isSearch && (
+          <InputField
+            variant="search"
+            leftIcon={<SearchIcon color={AppTheme.textSecondary} />}
+            placeHolder="Search Product"
+            onChangeText={handleSearch}
+          />
+        )}
 
         {isBrowse && (
           <View style={style.groupDropdown}>

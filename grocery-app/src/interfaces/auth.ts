@@ -10,6 +10,14 @@ export interface ISignupParam {
   confirmPassword: string;
 }
 
+export interface IUser {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+}
+
 export interface IAuthResponse {
   accessToken: string;
+  user: IUser;
 }

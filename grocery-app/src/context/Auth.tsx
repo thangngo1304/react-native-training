@@ -1,6 +1,6 @@
 import { STORAGE_KEY } from '@/constants';
 import { useCreateContext } from '@/hooks';
-import { IAuthParam, IAuthResponse, ISignupParam } from '@/interfaces';
+import { IAuthParam, IAuthResponse, ISignupParam, IUser } from '@/interfaces';
 import { APIs } from '@/services';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Dispatch } from 'react';
@@ -16,6 +16,7 @@ enum AuthActionType {
 interface IState {
   token: string | null;
   errorMessage: string | null;
+  user?: IUser;
 }
 
 type AddErrorAction = {
@@ -33,6 +34,7 @@ type SignUpAction = {
   type: AuthActionType.SIGN_UP;
   payload: {
     token: string;
+    user: IUser;
   };
 };
 
@@ -54,7 +56,11 @@ type AuthAction =
   | ClearErrorAction
   | SignOutAction;
 
-const initState: IState = { token: null, errorMessage: null };
+const initState: IState = {
+  token: null,
+  errorMessage: null,
+  user: undefined,
+};
 
 interface IAction {
   signup: (param: ISignupParam) => void;
@@ -73,11 +79,23 @@ const authReducer = (state: IState, action: AuthAction): IState => {
       return { ...state, errorMessage: null };
 
     case AuthActionType.SIGN_UP:
+      return {
+        ...state,
+        token: action.payload.token,
+        user: action.payload.user,
+        errorMessage: null,
+      };
+
     case AuthActionType.SIGN_IN:
-      return { ...state, token: action.payload.token, errorMessage: null };
+      return {
+        ...state,
+        token: action.payload.token,
+        errorMessage: null,
+      };
 
     case AuthActionType.SIGN_OUT:
-      return { ...state, token: null, errorMessage: null };
+      return { ...state, token: null, user: undefined, errorMessage: null };
+
     default:
       return state;
   }
@@ -106,15 +124,32 @@ const signup =
           password,
         },
       });
-      console.log('res', res);
 
       await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
+
+      await AsyncStorage.setItem(
+        STORAGE_KEY.USER,
+        JSON.stringify({
+          id: res.user.id,
+          firstName: res.user.firstName,
+          lastName: res.user.lastName,
+          email: res.user.email,
+        }),
+      );
+
       dispatch({
         type: AuthActionType.SIGN_UP,
-        payload: { token: res.accessToken },
+        payload: {
+          token: res.accessToken,
+          user: {
+            id: res.user.id,
+            firstName: res.user.firstName,
+            lastName: res.user.lastName,
+            email: res.user.email,
+          },
+        },
       });
     } catch (error) {
-      console.log('err', error);
       dispatch({
         type: AuthActionType.ADD_ERROR,
         payload: { message: error as string },
@@ -133,6 +168,7 @@ const login =
         },
       });
       await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
+
       dispatch({
         type: AuthActionType.SIGN_IN,
         payload: { token: res.accessToken },
