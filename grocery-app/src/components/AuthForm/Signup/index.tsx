@@ -21,13 +21,15 @@ import { AUTH_SCHEMA, REQUIRED_FIELDS_REGISTER, SCREENS } from '@/constants';
 
 // Utils
 import { isEnableSubmitButton } from '@/utils';
+import { styles } from './style';
 
 interface SignupFormProps {
   onSubmit: (param: ISignupParam) => void;
 }
 
 export const SignupForm = ({ onSubmit }: SignupFormProps) => {
-  const { navigate } = useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
+  const { navigate } =
+    useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
 
   const {
     control,
@@ -50,15 +52,23 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
   const [isShowConfirmPassword, onShowConfirmPassword] = useState(false);
 
   const handleClearErrorMessage = useCallback(
-    (field: keyof ISignupParam, isError: boolean, onChange: (value: string) => void) => (data: string) => {
-      isError && clearErrors(field);
+    (
+      field: keyof ISignupParam,
+      isError: boolean,
+      onChange: (value: string) => void,
+    ) =>
+      (data: string) => {
+        isError && clearErrors(field);
 
-      onChange(data);
-    },
+        onChange(data);
+      },
     [clearErrors],
   );
 
-  const handleSignUp = useCallback((data: ISignupParam) => onSubmit(data), [onSubmit]);
+  const handleSignUp = useCallback(
+    (data: ISignupParam) => onSubmit(data),
+    [onSubmit],
+  );
 
   const dirtyItems = Object.keys(dirtyFields);
 
@@ -84,7 +94,11 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
           render={({ field, fieldState: { error } }) => (
             <InputField
               placeHolder="Last name"
-              onChangeText={handleClearErrorMessage('firstName', !!error, field.onChange)}
+              onChangeText={handleClearErrorMessage(
+                'firstName',
+                !!error,
+                field.onChange,
+              )}
               isError={!!error}
               errorMessages={error?.message}
             />
@@ -98,7 +112,11 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
           render={({ field, fieldState: { error } }) => (
             <InputField
               placeHolder="Last name"
-              onChangeText={handleClearErrorMessage('lastName', !!error, field.onChange)}
+              onChangeText={handleClearErrorMessage(
+                'lastName',
+                !!error,
+                field.onChange,
+              )}
               isError={!!error}
               errorMessages={error?.message}
             />
@@ -120,7 +138,7 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
             return (
               <InputField
                 placeHolder="Email/Mobile Number"
-                value={value}
+                value={value.toLowerCase()}
                 onChangeText={handleChange}
                 isError={!!error?.message}
                 errorMessages={error?.message}
@@ -141,7 +159,11 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
               isError={!!error?.message}
               errorMessages={error?.message}
               {...field}
-              onChangeText={handleClearErrorMessage('password', !!error, field.onChange)}
+              onChangeText={handleClearErrorMessage(
+                'password',
+                !!error,
+                field.onChange,
+              )}
               autoCorrect={false}
               secureTextEntry={isShowPassword ? false : true}
             />
@@ -160,7 +182,11 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
               isError={!!error?.message}
               errorMessages={error?.message}
               {...field}
-              onChangeText={handleClearErrorMessage('confirmPassword', !!error, field.onChange)}
+              onChangeText={handleClearErrorMessage(
+                'confirmPassword',
+                !!error,
+                field.onChange,
+              )}
               autoCorrect={false}
               secureTextEntry={isShowConfirmPassword ? false : true}
             />
@@ -168,44 +194,19 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
         />
       </View>
       <View style={styles.button}>
-        <Button onPress={handleSubmit(handleSignUp)} variant="primary" disabled={isDisableSubmit}>
+        <Button
+          onPress={handleSubmit(handleSignUp)}
+          variant="primary"
+          disabled={isDisableSubmit}>
           Create
         </Button>
       </View>
 
-      <NavLink text="Have an account ?" link="Sign in" onPress={() => navigate(SCREENS.LOGIN)} />
+      <NavLink
+        text="Have an account ?"
+        link="Sign in"
+        onPress={() => navigate(SCREENS.LOGIN)}
+      />
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 16,
-  },
-  headerText: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 66,
-    marginBottom: 45,
-  },
-  formInput: {
-    width: '100%',
-    paddingHorizontal: 32,
-    gap: 16,
-    marginBottom: 38,
-  },
-  button: {
-    width: '100%',
-    paddingHorizontal: 32,
-    marginBottom: 32,
-  },
-  error: {
-    fontSize: 16,
-    color: AppTheme.textError,
-    marginLeft: 15,
-  },
-});

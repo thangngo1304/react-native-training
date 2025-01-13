@@ -1,8 +1,8 @@
 import React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
 
-export const EyeIcon = React.forwardRef((props, ref) => (
-  <Svg ref={ref} width="25" height="25" viewBox="0 0 576 512" {...props}>
+export const EyeIcon = () => (
+  <Svg width="25" height="25" viewBox="0 0 576 512">
     <G opacity="0.6">
       <Path
         opacity="1"
@@ -11,4 +11,4 @@ export const EyeIcon = React.forwardRef((props, ref) => (
       />
     </G>
   </Svg>
-));
+);
