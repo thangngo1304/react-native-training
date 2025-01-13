@@ -10,6 +10,7 @@ const main = async () => {
   const app = express();
 
   app.use(express.json());
+
   app.use("/api/auth", AuthRouter);
   app.use("/api/products", ProductRouter);
   app.use("/api/carts", CartRouter);
