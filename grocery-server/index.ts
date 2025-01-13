@@ -15,7 +15,7 @@ app.use("/carts", CartRouter);
 const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
 mongoose
-  .connect(MG_URL)
+  .connect(MG_URL, { serverSelectionTimeoutMS: 5000 })
   .then(() => {
     console.log("MongoDB connected successfully.");
   })
