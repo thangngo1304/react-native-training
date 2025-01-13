@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { ProductCard } from '../ProductCard';
 import { IProduct } from '@/interfaces';
 import { AppTheme } from '@/themes';
+import { style } from './style';
 
 type TProductOverviewProps = {
   title: string;
@@ -42,25 +43,3 @@ export const ProductOverview = ({
     </ScrollView>
   </View>
 );
-
-const style = StyleSheet.create({
-  wrapper: {
-    paddingTop: 28,
-    paddingLeft: 20,
-    marginBottom: 36,
-  },
-  subHeading: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingRight: 20,
-    marginBottom: 16,
-  },
-  productCard: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  title: {
-    color: AppTheme.textQuinary,
-  },
-});

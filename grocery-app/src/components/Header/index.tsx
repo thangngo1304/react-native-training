@@ -28,6 +28,7 @@ type THeaderProps = {
   optionSort?: ICategory[];
   optionCategory?: ICategory[];
   isBrowse?: boolean;
+  isSearch?: boolean;
   onChangeText?: (value: string) => void;
   onSelect?: (value: string) => void;
   onCategorySelect?: (value: string) => void;
@@ -37,6 +38,7 @@ type THeaderProps = {
 const HeaderComponent = ({
   title,
   isBrowse,
+  isSearch,
   optionSort,
   optionCategory,
   onChangeText,
@@ -67,12 +69,14 @@ const HeaderComponent = ({
         </View>
       </View>
       <View style={[style.feature, { gap: isBrowse ? 32 : 0 }]}>
-        <InputField
-          variant="search"
-          leftIcon={<SearchIcon color={AppTheme.textSecondary} />}
-          placeHolder="Search Product"
-          onChangeText={handleSearch}
-        />
+        {isSearch && (
+          <InputField
+            variant="search"
+            leftIcon={<SearchIcon color={AppTheme.textSecondary} />}
+            placeHolder="Search Product"
+            onChangeText={handleSearch}
+          />
+        )}
 
         {isBrowse && (
           <View style={style.groupDropdown}>

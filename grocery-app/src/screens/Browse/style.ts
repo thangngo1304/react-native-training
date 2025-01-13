@@ -6,14 +6,14 @@ export const styles = StyleSheet.create({
     backgroundColor: AppTheme.backgroundTertiary,
   },
   productList: {
-    justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    columnGap: 10,
-    rowGap: 10,
+    gap: 10,
     paddingTop: 30,
     paddingBottom: 256,
+  },
+  columnWrapper: {
+    justifyContent: 'space-between',
+    gap: 10,
   },
   textWarning: {
     color: AppTheme.textQuinary,

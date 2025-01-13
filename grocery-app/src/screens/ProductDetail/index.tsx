@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 
 // Components
@@ -17,7 +17,7 @@ import {
 import { SCREENS } from '@/constants';
 
 // Context
-import { useProductCtx } from '@/context';
+import { useCartCtx, useProductCtx } from '@/context';
 
 // Interface
 import { NestedScreenNavigationProps } from '@/interfaces';
@@ -37,14 +37,38 @@ export const ProductDetailScreen = ({
   navigation,
 }: ProductDetailSCreenProps) => {
   const { fetchProductId, product } = useProductCtx();
-  const { id: ProductId } = route.params;
+  const { fetchCart, patchCarts, carts } = useCartCtx();
 
+  const { _id: cartId, cartItems } = carts || {};
+  const { _id: productId } = product || {};
+
+  const { id: ProductId } = route.params;
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
+  const handleAddToCart = useCallback(async () => {
+    const newCartItems = [...cartItems];
+
+    const itemExist = newCartItems.find(cartItem => {
+      const { product: productItem } = cartItem || {};
+      const { _id } = productItem || {};
+
+      return _id === productId;
+    });
+
+    if (itemExist) {
+      itemExist.quantity = itemExist.quantity + 1;
+    } else {
+      newCartItems.push({ product, quantity: 1 });
+    }
+    patchCarts(cartId, newCartItems);
+    navigation.navigate(SCREENS.CART);
+  }, [cartId, cartItems, navigation, patchCarts, product, productId]);
+
   useEffect(() => {
     fetchProductId(ProductId);
+    fetchCart();
   }, []);
 
   const {
@@ -77,7 +101,7 @@ export const ProductDetailScreen = ({
         </View>
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{ flexDirection: 'column' }}>
+        <View style={styles.productInfo}>
           <Image
             source={{ uri: image }}
             style={[styles.productImage]}
@@ -96,7 +120,7 @@ export const ProductDetailScreen = ({
                   color={AppTheme.textQuinary}
                   style={{ textDecorationLine: 'line-through' }}>
                   $50
-                </Text>{' '}
+                </Text>
                 50% off
               </Text>
             </View>
@@ -139,7 +163,7 @@ export const ProductDetailScreen = ({
         </View>
       </ScrollView>
       <View style={styles.buttonAddToCart}>
-        <Button variant="secondary" onPress={() => { }}>
+        <Button variant="secondary" onPress={handleAddToCart}>
           Add to cart
         </Button>
       </View>
