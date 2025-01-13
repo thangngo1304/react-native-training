@@ -14,7 +14,6 @@ const main = async () => {
     res.send('products api running new deploy');
 });
 
-  app.use(cors());
   app.use("/api/auth", AuthRouter);
   app.use("/api/products", ProductRouter);
   app.use("/api/carts", CartRouter);
