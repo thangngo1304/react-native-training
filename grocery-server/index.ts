@@ -6,25 +6,25 @@ import CartRouter from "./src/routes/cart";
 
 require("dotenv").config();
 
-const main = async () => {
-  const app = express();
+const app = express();
 
-  app.get('/', (req, res) => {
-    res.send('products api running new deploy');
+app.get("/", (req, res) => {
+  res.send("Products API running successfully.");
 });
 
-  app.use("/api/auth", AuthRouter);
-  app.use("/api/products", ProductRouter);
-  app.use("/api/carts", CartRouter);
+app.use("/api/auth", AuthRouter);
+app.use("/api/products", ProductRouter);
+app.use("/api/carts", CartRouter);
 
-  const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
+const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
-  await mongoose.connect(MG_URL).then(() => {
-    console.log("connect success");
+mongoose
+  .connect(MG_URL)
+  .then(() => {
+    console.log("MongoDB connected successfully.");
+  })
+  .catch((error) => {
+    console.error("MongoDB connection failed:", error);
   });
 
-  // const PORT = process.env.PORT || 5000;
-  // app.listen(PORT, () => console.log("sever started"));
-};
-
-main();
+export default app;
