@@ -54,20 +54,13 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
         onNavigate={handleNavigateCartScreen}
         isSearch
       />
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <OverviewCard />
-        <ProductCategory onCategory={handleNavigateCategoryScreen} />
-        <ProductOverview
-          title="New product"
-          productData={products}
-          onNavigation={handleNavigateProductDetail}
-        />
-        <ProductOverview
-          title="Popular Product"
-          productData={products}
-          onNavigation={handleNavigateProductDetail}
-        />
-      </ScrollView>
+      <OverviewCard />
+      <ProductCategory onCategory={handleNavigateCategoryScreen} />
+      <ProductOverview
+        title="New product"
+        productData={products}
+        onNavigation={handleNavigateProductDetail}
+      />
     </View>
   );
 };

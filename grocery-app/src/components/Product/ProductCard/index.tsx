@@ -22,7 +22,11 @@ export const ProductCard = ({
   <View style={[styles.wrapper]}>
     <TouchableOpacity key={title} onPress={() => onNavigation(id)}>
       <Image
-        source={{ uri: image }}
+        source={
+          image
+            ? { uri: image }
+            : require('../../../assets/images/default-thumbnail.jpg')
+        }
         style={[styles.productImage]}
         resizeMode="cover"
       />

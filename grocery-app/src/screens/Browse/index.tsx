@@ -67,27 +67,27 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         }
         onNavigate={handleNavigateCartScreen}
       />
-      <ScrollView>
-        {filteredProducts.length > 0 ? (
-          <FlatList
-            data={filteredProducts}
-            contentContainerStyle={styles.productList}
-            renderItem={({ item }) => (
-              <ProductCard
-                id={item._id}
-                title={item.title}
-                price={item.price}
-                image={item.image}
-                onNavigation={handleNavigateProductDetail}
-              />
-            )}
+      <FlatList
+        data={filteredProducts}
+        contentContainerStyle={styles.productList}
+        columnWrapperStyle={styles.columnWrapper}
+        keyExtractor={item => item._id}
+        numColumns={2}
+        renderItem={({ item }) => (
+          <ProductCard
+            id={item._id}
+            title={item.title}
+            price={item.price}
+            image={item.image}
+            onNavigation={handleNavigateProductDetail}
           />
-        ) : (
+        )}
+        ListEmptyComponent={
           <Text variant="title" size="lg" style={styles.textWarning}>
             Sorry, there is no product matching the above name.
           </Text>
-        )}
-      </ScrollView>
+        }
+      />
     </View>
   );
 };

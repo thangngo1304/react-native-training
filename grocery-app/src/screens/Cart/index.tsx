@@ -65,14 +65,16 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
           const { product, quantity } = cartList || {};
           const { _id, title, price, image } = product || {};
           return (
-            <CartItem
-              id={_id}
-              title={title}
-              price={price}
-              image={image}
-              quantity={quantity}
-              onRemove={handleRemoveItem}
-            />
+            <View key={title}>
+              <CartItem
+                id={_id}
+                title={title}
+                price={price}
+                image={image}
+                quantity={quantity}
+                onRemove={handleRemoveItem}
+              />
+            </View>
           );
         })}
         <TotalCart totalPrice={totalPrice} totalQuantity={totalQuantity} />

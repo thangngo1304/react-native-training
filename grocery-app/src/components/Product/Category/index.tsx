@@ -3,6 +3,7 @@ import {
   FlatList,
   ImageBackground,
   TouchableOpacity,
+  View,
 } from 'react-native';
 import { memo } from 'react';
 
@@ -31,6 +32,7 @@ export const ProductCategory = memo(({ onCategory }: TtProductCategory) => {
     <FlatList
       data={categoryList}
       numColumns={4}
+      nestedScrollEnabled={true}
       renderItem={({ item }) => (
         <TouchableOpacity
           key={item.id}

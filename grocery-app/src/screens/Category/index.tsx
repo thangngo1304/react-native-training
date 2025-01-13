@@ -42,34 +42,34 @@ export const CategoryScreen = ({
   return (
     <View>
       <HeaderNested title={category} onNavigateBack={handleNavigateBack} />
-      <ScrollView>
-        <FlatList
-          data={productsCategory}
-          contentContainerStyle={styles.productList}
-          renderItem={({ item }) => (
-            <ProductCard
-              id={item._id}
-              title={item.title}
-              price={item.price}
-              image={item.image}
-              onNavigation={handleNavigateProductDetail}
-            />
-          )}
-        />
-      </ScrollView>
+      <FlatList
+        data={productsCategory}
+        contentContainerStyle={styles.productList}
+        columnWrapperStyle={styles.columnWrapper}
+        numColumns={2}
+        renderItem={({ item }) => (
+          <ProductCard
+            id={item._id}
+            title={item.title}
+            price={item.price}
+            image={item.image}
+            onNavigation={handleNavigateProductDetail}
+          />
+        )}
+      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   productList: {
-    justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    columnGap: 10,
-    rowGap: 10,
+    gap: 10,
     paddingTop: 30,
     paddingBottom: 256,
+  },
+  columnWrapper: {
+    justifyContent: 'space-between',
+    gap: 10,
   },
 });
