@@ -9,12 +9,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "index.ts"
+      "dest": "/"
     }
-  ],
-  "functions": {
-    "app/api/**/*": {
-      "maxDuration": 10
-    }
-  }
+  ]
 }
