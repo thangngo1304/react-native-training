@@ -12,9 +12,9 @@ app.get("/", (req, res) => {
   res.send("Products API running successfully.");
 });
 
-app.use("/api/auth", AuthRouter);
-app.use("/api/products", ProductRouter);
-app.use("/api/carts", CartRouter);
+app.use("/auth", AuthRouter);
+app.use("/products", ProductRouter);
+app.use("/carts", CartRouter);
 
 const MG_URL = `mongodb+srv://${process.env.DB_USERNAME}:${process.env.DB_PASSWORD}@cluster0.2dajj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`;
 
