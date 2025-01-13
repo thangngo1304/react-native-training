@@ -8,10 +8,6 @@ require("dotenv").config();
 
 const app = express();
 
-app.get("/", (req, res) => {
-  res.send("Products API running successfully.");
-});
-
 app.use("/auth", AuthRouter);
 app.use("/products", ProductRouter);
 app.use("/carts", CartRouter);
