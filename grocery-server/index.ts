@@ -23,4 +23,7 @@ mongoose
     console.error("MongoDB connection failed:", error);
   });
 
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log("sever started"));
+
 export default app;
