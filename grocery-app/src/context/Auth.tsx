@@ -116,7 +116,7 @@ const signup =
   (dispatch: Dispatch<AuthAction>) =>
   async ({ email, password, firstName, lastName }: ISignupParam) => {
     try {
-      const res = await APIs.post<IAuthResponse>('auth/signup', {
+      const res = await APIs.post<IAuthResponse>('user', {
         data: {
           firstName,
           lastName,
@@ -161,7 +161,7 @@ const login =
   (dispatch: Dispatch<AuthAction>) =>
   async ({ email, password }: IAuthParam) => {
     try {
-      const res = await APIs.post<IAuthResponse>('auth/login', {
+      const res = await APIs.post<IAuthResponse>('user', {
         data: {
           email,
           password,

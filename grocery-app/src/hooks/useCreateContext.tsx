@@ -4,11 +4,10 @@ import {
   createContext,
   useContext,
   useReducer,
+  PropsWithChildren,
 } from 'react';
 
-interface IProviderProps {
-  children: ReactNode;
-}
+interface IProviderProps extends PropsWithChildren {}
 
 export const useCreateContext = <IState, IAction>(
   reducer: any,
