@@ -1,7 +1,11 @@
-const jsonServer = require('json-server');
-const jsonServerAuth = require('json-server-auth');
+const jsonServer = require("json-server");
+const jsonServerAuth = require("json-server-auth");
+const fs = require("fs");
+const path = require("path");
+
 const server = jsonServer.create();
-const router = jsonServer.router('db.json');
+const db = JSON.parse(fs.readFileSync(path.join(__dirname, "../db.json")));
+const router = jsonServer.router(db);
 const middlewares = jsonServer.defaults();
 const port = process.env.PORT || 3000;
 
