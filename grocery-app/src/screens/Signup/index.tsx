@@ -4,35 +4,22 @@ import { StyleSheet, View } from 'react-native';
 import { SignupForm } from '@/components';
 
 // Themes
-import { AppTheme } from '@/themes';
-import { useAuthCtx, useCartCtx } from '@/context';
-import { useCallback } from 'react';
-import { ISignupParam } from '@/interfaces';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { STORAGE_KEY } from '@/constants';
 import { styles } from './style';
+import { useAuthSignup } from '@/apis';
+import { ISignupParam } from '@/interfaces';
 
 export const SignupScreen = () => {
-  const { signup } = useAuthCtx();
-  const { postCart } = useCartCtx();
+  const { mutate, isPending } = useAuthSignup();
 
-  const handleSubmit = useCallback(async (param: ISignupParam) => {
-    signup(param);
-    AsyncStorage.getItem(STORAGE_KEY.USER)
-      .then(user => {
-        const parsedUser = user != null ? JSON.parse(user) : null;
-
-        const userId = parsedUser.id;
-        postCart([], userId);
-      })
-      .catch(error => {
-        console.error('Error fetching user data:', error);
-      });
-  }, []);
+  const handleSubmit = (value: ISignupParam) => {
+    mutate(value, {
+      onError: err => console.error('Signup faild', err),
+    });
+  };
 
   return (
     <View style={styles.container}>
-      <SignupForm onSubmit={handleSubmit} />
+      <SignupForm onSubmit={handleSubmit} isLoading={isPending} />
     </View>
   );
 };

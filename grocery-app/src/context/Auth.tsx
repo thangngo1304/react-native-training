@@ -112,50 +112,50 @@ const tryLocalSignIn = (dispatch: Dispatch<AuthAction>) => async () => {
   }
 };
 
-const signup =
-  (dispatch: Dispatch<AuthAction>) =>
-  async ({ email, password, firstName, lastName }: ISignupParam) => {
-    try {
-      const res = await APIs.post<IAuthResponse>('user', {
-        data: {
-          firstName,
-          lastName,
-          email,
-          password,
-        },
-      });
+// const signup =
+//   (dispatch: Dispatch<AuthAction>) =>
+//   async ({ email, password, firstName, lastName }: ISignupParam) => {
+//     try {
+//       const res = await APIs.post<IAuthResponse>('user', {
+//         data: {
+//           firstName,
+//           lastName,
+//           email,
+//           password,
+//         },
+//       });
 
-      await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
+//       await AsyncStorage.setItem(STORAGE_KEY.TOKEN, res.accessToken);
 
-      await AsyncStorage.setItem(
-        STORAGE_KEY.USER,
-        JSON.stringify({
-          id: res.user.id,
-          firstName: res.user.firstName,
-          lastName: res.user.lastName,
-          email: res.user.email,
-        }),
-      );
+//       await AsyncStorage.setItem(
+//         STORAGE_KEY.USER,
+//         JSON.stringify({
+//           id: res.user.id,
+//           firstName: res.user.firstName,
+//           lastName: res.user.lastName,
+//           email: res.user.email,
+//         }),
+//       );
 
-      dispatch({
-        type: AuthActionType.SIGN_UP,
-        payload: {
-          token: res.accessToken,
-          user: {
-            id: res.user.id,
-            firstName: res.user.firstName,
-            lastName: res.user.lastName,
-            email: res.user.email,
-          },
-        },
-      });
-    } catch (error) {
-      dispatch({
-        type: AuthActionType.ADD_ERROR,
-        payload: { message: error as string },
-      });
-    }
-  };
+//       dispatch({
+//         type: AuthActionType.SIGN_UP,
+//         payload: {
+//           token: res.accessToken,
+//           user: {
+//             id: res.user.id,
+//             firstName: res.user.firstName,
+//             lastName: res.user.lastName,
+//             email: res.user.email,
+//           },
+//         },
+//       });
+//     } catch (error) {
+//       dispatch({
+//         type: AuthActionType.ADD_ERROR,
+//         payload: { message: error as string },
+//       });
+//     }
+//   };
 
 const login =
   (dispatch: Dispatch<AuthAction>) =>
@@ -190,6 +190,6 @@ export const { useContext: useAuthCtx, Provider: AuthProvider } =
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useCreateContext<IState, IAction>(
     authReducer,
-    { signup, login, signout, clearError, tryLocalSignIn },
+    { login, signout, clearError, tryLocalSignIn },
     initState,
   );
