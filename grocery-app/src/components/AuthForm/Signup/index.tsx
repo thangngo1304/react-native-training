@@ -24,10 +24,11 @@ import { isEnableSubmitButton } from '@/utils';
 import { styles } from './style';
 
 interface SignupFormProps {
+  isLoading?: boolean;
   onSubmit: (param: ISignupParam) => void;
 }
 
-export const SignupForm = ({ onSubmit }: SignupFormProps) => {
+export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
 
@@ -197,7 +198,8 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
         <Button
           onPress={handleSubmit(handleSignUp)}
           variant="primary"
-          disabled={isDisableSubmit}>
+          disabled={isDisableSubmit}
+          isLoading={isLoading}>
           Create
         </Button>
       </View>

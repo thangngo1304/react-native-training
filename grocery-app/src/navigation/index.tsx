@@ -5,13 +5,14 @@ import { AuthNavigation } from './AuthNavigation';
 import { NestedNavigation } from './NestedNavigation';
 
 // Context
-import { useAuthCtx } from '@/context';
+import { authStore } from '@/store';
 
 export const Navigation = () => {
-  const { token } = useAuthCtx();
+  const isToken = authStore(state => state.accessToken);
+
   return (
     <NavigationContainer>
-      {token ? <NestedNavigation /> : <AuthNavigation />}
+      {isToken ? <NestedNavigation /> : <AuthNavigation />}
     </NavigationContainer>
   );
 };

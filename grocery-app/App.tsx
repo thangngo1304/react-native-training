@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { DevSettings } from 'react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // Components
 import { Navigation } from './src/navigation';
-import { AuthProvider, CartProvider, ProductProvider } from '@/context';
+
+export const queryClient = new QueryClient({
+  defaultOptions: {},
+});
 
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
@@ -23,13 +27,9 @@ const App = () => {
   }
 
   return (
-    <AuthProvider>
-      <ProductProvider>
-        <CartProvider>
-          <Navigation />
-        </CartProvider>
-      </ProductProvider>
-    </AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <Navigation />
+    </QueryClientProvider>
   );
 };
 
