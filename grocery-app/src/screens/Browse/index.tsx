@@ -1,24 +1,26 @@
 import { Header, ProductCard, Text } from '@/components';
 import { productCategory, SCREENS, sortByPrice } from '@/constants';
-import { useProductCtx } from '@/context';
 import { NestedScreenNavigationProps } from '@/interfaces';
-import { sortProducts } from '@/utils';
-import { useCallback, useEffect, useState } from 'react';
-import { FlatList, ScrollView, View } from 'react-native';
+// import { sortProducts } from '@/utils';
+import { useCallback, useState } from 'react';
+import { ActivityIndicator, FlatList, View } from 'react-native';
 import { styles } from './style';
+import { useGetProducts } from '@/apis';
 
 type TBrowseScreenProps = NestedScreenNavigationProps<
   typeof SCREENS.BROWSE_TAB
 >;
 
 export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
-  const { fetchProducts, products } = useProductCtx();
-
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredProducts, setFilteredProducts] = useState(products);
   const [filter, setFilter] = useState({
-    sort: '',
+    order: '',
     category: '',
+  });
+  const { productData, isPending } = useGetProducts({
+    searchProducts: searchQuery,
+    category: filter.category,
+    order: filter.order,
   });
 
   const handleNavigateProductDetail = useCallback(
@@ -32,26 +34,6 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
     navigation.navigate(SCREENS.CART);
   }, [navigation]);
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
-
-  useEffect(() => {
-    let results = products.filter(product =>
-      product.title.toLowerCase().includes(searchQuery.toLowerCase()),
-    );
-
-    if (filter.category) {
-      results = results.filter(
-        product =>
-          product.category.toLowerCase() === filter.category.toLowerCase(),
-      );
-    }
-
-    const sortedResults = sortProducts(results, filter.sort);
-    setFilteredProducts(sortedResults);
-  }, [searchQuery, products, filter]);
-
   return (
     <View style={styles.wrapper}>
       <Header
@@ -61,21 +43,22 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         onChangeText={text => setSearchQuery(text)}
         optionSort={sortByPrice}
         optionCategory={productCategory}
-        onSelect={option => setFilter(prev => ({ ...prev, sort: option }))}
+        onSelect={option => setFilter(prev => ({ ...prev, order: option }))}
         onCategorySelect={category =>
           setFilter(prev => ({ ...prev, category }))
         }
         onNavigate={handleNavigateCartScreen}
       />
       <FlatList
-        data={filteredProducts}
+        data={productData}
         contentContainerStyle={styles.productList}
         columnWrapperStyle={styles.columnWrapper}
-        keyExtractor={item => item._id}
+        keyExtractor={item => item.id}
         numColumns={2}
+        showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
           <ProductCard
-            id={item._id}
+            id={item.id}
             title={item.title}
             price={item.price}
             image={item.image}
@@ -83,9 +66,13 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
           />
         )}
         ListEmptyComponent={
-          <Text variant="title" size="lg" style={styles.textWarning}>
-            Sorry, there is no product matching the above name.
-          </Text>
+          !isPending ? (
+            <Text variant="title" size="lg" style={styles.textWarning}>
+              Sorry, there is no product matching the above name.
+            </Text>
+          ) : (
+            <ActivityIndicator />
+          )
         }
       />
     </View>

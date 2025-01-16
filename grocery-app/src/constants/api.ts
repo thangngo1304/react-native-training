@@ -4,6 +4,8 @@ export const BASE_API = '';
 export const STATISTICAL_API = Config.ENVIRONMENT || BASE_API;
 
 export const API_PATH = {
+  LOGIN: 'login',
+  SIGNUP: 'signup',
   USER: 'users',
   PRODUCT: 'products',
   CART: 'carts',

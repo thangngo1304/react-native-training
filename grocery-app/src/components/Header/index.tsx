@@ -46,7 +46,6 @@ const HeaderComponent = ({
   onCategorySelect,
   onNavigate,
 }: THeaderProps) => {
-
   const handleSearch = (value: string) => {
     onChangeText && onChangeText(value);
   };
@@ -81,7 +80,7 @@ const HeaderComponent = ({
         {isBrowse && (
           <View style={style.groupDropdown}>
             <Dropdown
-              defaultValue="Sort by"
+              defaultValue="Sort by price"
               options={optionSort}
               onSelect={onSelect}
               rightIcon={<SortIcon />}

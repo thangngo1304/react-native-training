@@ -6,7 +6,7 @@ export type ICartItem = {
 };
 
 export type ICart = {
-  _id: string;
+  id: string;
   userId: string;
   cartItems: ICartItem[];
 };

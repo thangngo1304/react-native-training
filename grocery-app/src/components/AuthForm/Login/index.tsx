@@ -20,10 +20,11 @@ import { styles } from './style';
 
 interface AuthFormProps {
   error: string | null;
+  isLoading?: boolean;
   onSubmit: (param: IAuthParam) => void;
 }
 
-export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
+export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
   const [email, setEmail] = useState('');
@@ -55,9 +56,16 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
           onPress={() => onShowPassword(prev => !prev)}
         />
       </View>
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && (
+        <Text size="sm" style={styles.error}>
+          {error}
+        </Text>
+      )}
       <View style={styles.button}>
-        <Button onPress={() => onSubmit({ email, password })} variant="primary">
+        <Button
+          variant="primary"
+          isLoading={isLoading}
+          onPress={() => onSubmit({ email, password })}>
           Login
         </Button>
       </View>

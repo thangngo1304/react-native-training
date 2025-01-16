@@ -1,7 +1,7 @@
 export const productCategory = [
   {
     id: 1,
-    title: 'Default',
+    title: 'All',
     value: '',
   },
   {
@@ -49,7 +49,7 @@ export const productCategory = [
 export const sortByPrice = [
   {
     id: 1,
-    title: 'Default',
+    title: 'Sort by Price',
     value: '',
   },
   {
@@ -58,7 +58,7 @@ export const sortByPrice = [
     value: 'desc',
   },
   {
-    id: 3,
+    id: 2,
     title: 'Asc',
     value: 'asc',
   },

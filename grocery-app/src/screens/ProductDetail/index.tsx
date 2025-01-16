@@ -27,6 +27,7 @@ import { AppTheme } from '@/themes';
 
 // Style
 import { styles } from './style';
+import { useGetProductDetails } from '@/apis';
 
 type ProductDetailSCreenProps = NestedScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
@@ -36,40 +37,37 @@ export const ProductDetailScreen = ({
   route,
   navigation,
 }: ProductDetailSCreenProps) => {
-  const { fetchProductId, product } = useProductCtx();
-  const { fetchCart, patchCarts, carts } = useCartCtx();
+  const { id } = route.params;
 
-  const { _id: cartId, cartItems } = carts || {};
-  const { _id: productId } = product || {};
+  const { productDetails } = useGetProductDetails(id);
 
-  const { id: ProductId } = route.params;
+  // const { fetchCart, patchCarts, carts } = useCartCtx();
+
+  // const { _id: cartId, cartItems } = carts || {};
+  // const { id } = productId || {};
+
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
-  const handleAddToCart = useCallback(async () => {
-    const newCartItems = [...cartItems];
+  // const handleAddToCart = useCallback(async () => {
+  //   const newCartItems = [...cartItems];
 
-    const itemExist = newCartItems.find(cartItem => {
-      const { product: productItem } = cartItem || {};
-      const { _id } = productItem || {};
+  //   const itemExist = newCartItems.find(cartItem => {
+  //     const { product: productItem } = cartItem || {};
+  //     const { _id } = productItem || {};
 
-      return _id === productId;
-    });
+  //     return _id === productId;
+  //   });
 
-    if (itemExist) {
-      itemExist.quantity = itemExist.quantity + 1;
-    } else {
-      newCartItems.push({ product, quantity: 1 });
-    }
-    patchCarts(cartId, newCartItems);
-    navigation.navigate(SCREENS.CART);
-  }, [cartId, cartItems, navigation, patchCarts, product, productId]);
-
-  useEffect(() => {
-    fetchProductId(ProductId);
-    fetchCart();
-  }, []);
+  //   if (itemExist) {
+  //     itemExist.quantity = itemExist.quantity + 1;
+  //   } else {
+  //     newCartItems.push({ product, quantity: 1 });
+  //   }
+  //   patchCarts(cartId, newCartItems);
+  //   navigation.navigate(SCREENS.CART);
+  // }, [cartId, cartItems, navigation, patchCarts, product, productId]);
 
   const {
     title,
@@ -80,7 +78,7 @@ export const ProductDetailScreen = ({
     condition,
     priceType,
     location,
-  } = product || {};
+  } = productDetails || {};
 
   return (
     <View style={styles.wrapper}>
@@ -120,7 +118,7 @@ export const ProductDetailScreen = ({
                   color={AppTheme.textQuinary}
                   style={{ textDecorationLine: 'line-through' }}>
                   $50
-                </Text>
+                </Text>{' '}
                 50% off
               </Text>
             </View>
@@ -163,9 +161,7 @@ export const ProductDetailScreen = ({
         </View>
       </ScrollView>
       <View style={styles.buttonAddToCart}>
-        <Button variant="secondary" onPress={handleAddToCart}>
-          Add to cart
-        </Button>
+        <Button variant="secondary">Add to cart</Button>
       </View>
     </View>
   );
