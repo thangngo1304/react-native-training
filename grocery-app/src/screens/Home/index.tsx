@@ -20,12 +20,16 @@ import { NestedScreenNavigationProps } from '@/interfaces';
 
 // Style
 import { style } from './style';
-import { useGetProducts } from '@/apis';
+import { useCreateCart, useGetCart, useGetProducts } from '@/apis';
+import { userStore } from '@/store';
 
 type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
 
 export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { productData } = useGetProducts();
+  const { mutate: createCart } = useCreateCart();
+  const { getProduct } = useGetCart();
+  const userId = userStore.getState().id;
 
   const handleNavigateProductDetail = useCallback(
     (id: string) => {
@@ -34,8 +38,14 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     [navigation],
   );
   const handleNavigateCartScreen = useCallback(() => {
+    const cart = getProduct;
+
+    if (!cart) {
+      createCart({ cartItems: [], userId });
+    }
+
     navigation.navigate(SCREENS.CART);
-  }, [navigation]);
+  }, [createCart, getProduct, navigation, userId]);
 
   const handleNavigateCategoryScreen = useCallback(
     (selectCategory: string) => {

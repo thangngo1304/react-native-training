@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 // Service
 import { APIs } from '@/services';
@@ -41,4 +41,18 @@ export const useCreateCart = () => {
       },
     },
   );
+};
+
+export const useGetCart = () => {
+  const token = authStore.getState().accessToken;
+
+  const { data } = useQuery<ICart[]>({
+    queryKey: [API_PATH.CART],
+    queryFn: async () =>
+      await APIs.get(API_PATH.CART, { headers: { Authorization: token } }),
+  });
+
+  return {
+    getProduct: data || [],
+  };
 };
