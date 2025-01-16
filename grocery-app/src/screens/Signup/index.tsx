@@ -5,14 +5,24 @@ import { SignupForm } from '@/components';
 
 // Themes
 import { styles } from './style';
-import { useAuthSignup } from '@/apis';
+import { useAuthSignup, useCreateCart } from '@/apis';
 import { ISignupParam } from '@/interfaces';
+import { userStore } from '@/store';
 
 export const SignupScreen = () => {
   const { mutate, isPending } = useAuthSignup();
+  const { mutate: createCart } = useCreateCart();
 
   const handleSubmit = (value: ISignupParam) => {
-    mutate(value);
+    mutate(value, {
+      onSuccess: () => {
+        const userId = userStore.getState().id;
+        createCart({ cartItems: [], userId });
+      },
+      onError: err => {
+        console.error('Signup failed:', err);
+      },
+    });
   };
 
   return (

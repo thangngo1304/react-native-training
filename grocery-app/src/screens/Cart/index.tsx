@@ -22,7 +22,7 @@ type ProductCartScreenProps = NestedScreenNavigationProps<typeof SCREENS.CART>;
 export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
   const { fetchCart, patchCarts, carts } = useCartCtx();
 
-  const { _id: cartId, cartItems } = carts || {};
+  const { id: cartId, cartItems } = carts || {};
 
   const totalPrice = useMemo(() => calculateTotalPrice(cartItems), [cartItems]);
   const totalQuantity = useMemo(
@@ -52,10 +52,6 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
   const handleNavigateBack = () => {
     navigation.goBack();
   };
-
-  useEffect(() => {
-    fetchCart();
-  }, [fetchCart]);
 
   return (
     <View style={style.container}>

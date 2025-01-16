@@ -1,13 +1,11 @@
 import { Header, Text } from '@/components';
 import { AppTheme } from '@/themes';
 import { TouchableOpacity, View } from 'react-native';
-import { style } from './style';
-import { useAuthCtx } from '@/context';
 import { useCallback } from 'react';
+import { styles } from './styles';
+import { signout } from '@/apis';
 
 export const ProfileScreen = () => {
-  const { signout } = useAuthCtx();
-
   const handleSignout = useCallback(() => {
     signout();
   }, []);
@@ -15,14 +13,14 @@ export const ProfileScreen = () => {
   return (
     <View>
       <Header title="Profile" />
-      <View style={style.wrapper}>
-        <View style={style.subHeader}>
-          <View style={style.avatar}>
+      <View style={styles.wrapper}>
+        <View style={styles.subHeader}>
+          <View style={styles.avatar}>
             <Text variant="heading" size="xl">
               T
             </Text>
           </View>
-          <View style={style.infoUser}>
+          <View style={styles.infoUser}>
             <Text variant="heading">Tradly Team</Text>
             <Text variant="title" size="xs">
               +1 9998887776
@@ -32,7 +30,7 @@ export const ProfileScreen = () => {
             </Text>
           </View>
         </View>
-        <View style={style.card}>
+        <View style={styles.card}>
           <TouchableOpacity onPress={handleSignout}>
             <Text variant="title" color={AppTheme.textQuaternary}>
               Logout
