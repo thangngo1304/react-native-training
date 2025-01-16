@@ -69,7 +69,7 @@ interface IAction {
 const initState: IState = {
   cartsItem: [],
   carts: {
-    _id: '',
+    id: '',
     userId: '',
     cartItems: [],
   },

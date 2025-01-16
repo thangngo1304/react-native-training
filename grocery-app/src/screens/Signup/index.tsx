@@ -12,9 +12,7 @@ export const SignupScreen = () => {
   const { mutate, isPending } = useAuthSignup();
 
   const handleSubmit = (value: ISignupParam) => {
-    mutate(value, {
-      onError: err => console.error('Signup faild', err),
-    });
+    mutate(value);
   };
 
   return (

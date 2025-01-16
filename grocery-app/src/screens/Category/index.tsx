@@ -25,8 +25,8 @@ export const CategoryScreen = ({
   const { category } = route.params;
 
   const handleNavigateProductDetail = useCallback(
-    (id: string) => {
-      navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
+    (_id: string) => {
+      navigation.navigate(SCREENS.PRODUCT_DETAIL, { _id });
     },
     [navigation],
   );

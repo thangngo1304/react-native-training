@@ -20,11 +20,12 @@ import { NestedScreenNavigationProps } from '@/interfaces';
 
 // Style
 import { style } from './style';
+import { useGetProducts } from '@/apis';
 
 type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
 
 export const HomeScreen = ({ navigation }: THomeScreenProps) => {
-  const { fetchProducts, products } = useProductCtx();
+  const { productData } = useGetProducts();
 
   const handleNavigateProductDetail = useCallback(
     (id: string) => {
@@ -43,10 +44,6 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     [navigation],
   );
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
-
   return (
     <View style={style.container}>
       <Header
@@ -58,7 +55,7 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
       <ProductCategory onCategory={handleNavigateCategoryScreen} />
       <ProductOverview
         title="New product"
-        productData={products}
+        productData={productData}
         onNavigation={handleNavigateProductDetail}
       />
     </View>
