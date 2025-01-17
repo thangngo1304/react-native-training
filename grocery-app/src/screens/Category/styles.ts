@@ -1,0 +1,19 @@
+import { AppTheme } from '@/themes';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  productList: {
+    alignItems: 'center',
+    gap: 10,
+    paddingTop: 30,
+    paddingBottom: 256,
+  },
+  columnWrapper: {
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  textWarning: {
+    color: AppTheme.textQuinary,
+    textAlign: 'center',
+  },
+});
