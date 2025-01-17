@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback } from 'react';
+import { View } from 'react-native';
 
 // Components
 import {
@@ -28,7 +28,7 @@ type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
 export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { productData } = useGetProducts();
   const { mutate: createCart } = useCreateCart();
-  const { getProduct } = useGetCart();
+  const { getCart } = useGetCart();
   const userId = userStore.getState().id;
 
   const handleNavigateProductDetail = useCallback(
@@ -37,22 +37,21 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     },
     [navigation],
   );
-  const handleNavigateCartScreen = useCallback(() => {
-    const cart = getProduct;
+
+  const handleNavigateCartScreen = () => {
+    const cart = getCart;
+    console.log('cart', cart);
 
     if (!cart) {
       createCart({ cartItems: [], userId });
     }
 
     navigation.navigate(SCREENS.CART);
-  }, [createCart, getProduct, navigation, userId]);
+  };
 
-  const handleNavigateCategoryScreen = useCallback(
-    (selectCategory: string) => {
-      navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
-    },
-    [navigation],
-  );
+  const handleNavigateCategoryScreen = (selectCategory: string) => {
+    navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
+  };
 
   return (
     <View style={style.container}>

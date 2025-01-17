@@ -1,12 +1,12 @@
-import { IProduct } from './product';
+import { Product } from './product';
 
 export type ICartItem = {
-  product?: IProduct;
+  product?: Product;
   quantity: number;
 };
 
 export type ICart = {
   id: string;
-  userId: string;
+  userId?: string;
   cartItems: ICartItem[];
 };
