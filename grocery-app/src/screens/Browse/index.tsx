@@ -1,11 +1,23 @@
-import { Header, ProductCard, Text } from '@/components';
-import { productCategory, SCREENS, sortByPrice } from '@/constants';
-import { NestedScreenNavigationProps } from '@/interfaces';
-// import { sortProducts } from '@/utils';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, View } from 'react-native';
+
+// Components
+import { Header, ProductCard, Text } from '@/components';
+
+// Constants
+import { productCategory, SCREENS, sortByPrice } from '@/constants';
+
+// Interface
+import { NestedScreenNavigationProps } from '@/interfaces';
+
+// Apis
+import { useGetCart, useGetProducts } from '@/apis';
+
+// Utils
+import { calculateTotalQuantity } from '@/utils';
+
+// style
 import { styles } from './style';
-import { useGetProducts } from '@/apis';
 
 type TBrowseScreenProps = NestedScreenNavigationProps<
   typeof SCREENS.BROWSE_TAB
@@ -13,6 +25,7 @@ type TBrowseScreenProps = NestedScreenNavigationProps<
 
 export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const { getCart } = useGetCart();
   const [filter, setFilter] = useState({
     order: '',
     category: '',
@@ -22,6 +35,13 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
     category: filter.category,
     order: filter.order,
   });
+
+  const { cartItems } = getCart || {};
+
+  const totalQuantity = useMemo(
+    () => calculateTotalQuantity(cartItems),
+    [cartItems],
+  );
 
   const handleNavigateProductDetail = useCallback(
     (id: string) => {
@@ -43,6 +63,7 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         onChangeText={text => setSearchQuery(text)}
         optionSort={sortByPrice}
         optionCategory={productCategory}
+        totalQuantity={totalQuantity}
         onSelect={option => setFilter(prev => ({ ...prev, order: option }))}
         onCategorySelect={category =>
           setFilter(prev => ({ ...prev, category }))

@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 
 // Components
@@ -22,6 +22,7 @@ import { NestedScreenNavigationProps } from '@/interfaces';
 import { style } from './style';
 import { useCreateCart, useGetCart, useGetProducts } from '@/apis';
 import { userStore } from '@/store';
+import { calculateTotalQuantity } from '@/utils';
 
 type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
 
@@ -30,6 +31,13 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();
   const userId = userStore.getState().id;
+
+  const { cartItems } = getCart || {};
+
+  const totalQuantity = useMemo(
+    () => calculateTotalQuantity(cartItems),
+    [cartItems],
+  );
 
   const handleNavigateProductDetail = useCallback(
     (id: string) => {
@@ -40,7 +48,6 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
 
   const handleNavigateCartScreen = () => {
     const cart = getCart;
-    console.log('cart', cart);
 
     if (!cart) {
       createCart({ cartItems: [], userId });
@@ -57,6 +64,7 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     <View style={style.container}>
       <Header
         title="Groceries"
+        totalQuantity={totalQuantity}
         onNavigate={handleNavigateCartScreen}
         isSearch
       />

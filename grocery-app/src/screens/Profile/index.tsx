@@ -1,18 +1,64 @@
-import { Header, Text } from '@/components';
-import { AppTheme } from '@/themes';
 import { TouchableOpacity, View } from 'react-native';
-import { useCallback } from 'react';
-import { styles } from './styles';
-import { signout } from '@/apis';
+import { useCallback, useMemo } from 'react';
 
-export const ProfileScreen = () => {
+// Components
+import { Header, Text } from '@/components';
+
+// Apis
+import { signout, useCreateCart, useGetCart } from '@/apis';
+
+// Store
+import { userStore } from '@/store';
+
+// Constants
+import { SCREENS } from '@/constants';
+
+// Interface
+import { NestedScreenNavigationProps } from '@/interfaces';
+
+// themes
+import { AppTheme } from '@/themes';
+
+// Styles
+import { styles } from './styles';
+import { calculateTotalQuantity } from '@/utils';
+
+type ProfileScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
+
+export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
+  const { mutate: createCart } = useCreateCart();
+  const { getCart } = useGetCart();
+  const userId = userStore.getState().id;
+
+  const { cartItems } = getCart || {};
+
+  const totalQuantity = useMemo(
+    () => calculateTotalQuantity(cartItems),
+    [cartItems],
+  );
+
   const handleSignout = useCallback(() => {
     signout();
   }, []);
 
+  const handleNavigateCartScreen = () => {
+    const cart = getCart;
+    console.log('cart', cart);
+
+    if (!cart) {
+      createCart({ cartItems: [], userId });
+    }
+
+    navigation.navigate(SCREENS.CART);
+  };
+
   return (
     <View>
-      <Header title="Profile" />
+      <Header
+        title="Profile"
+        totalQuantity={totalQuantity}
+        onNavigate={handleNavigateCartScreen}
+      />
       <View style={styles.wrapper}>
         <View style={styles.subHeader}>
           <View style={styles.avatar}>
