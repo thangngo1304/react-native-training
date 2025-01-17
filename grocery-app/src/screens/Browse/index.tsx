@@ -17,7 +17,7 @@ import { useGetCart, useGetProducts } from '@/apis';
 import { calculateTotalQuantity } from '@/utils';
 
 // style
-import { styles } from './style';
+import { styles } from './styles';
 
 type TBrowseScreenProps = NestedScreenNavigationProps<
   typeof SCREENS.BROWSE_TAB
