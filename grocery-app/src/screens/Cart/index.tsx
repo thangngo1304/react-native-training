@@ -16,13 +16,15 @@ import { NestedScreenNavigationProps } from '@/interfaces';
 // Style
 import { style } from './style';
 import { calculateTotalPrice, calculateTotalQuantity } from '@/utils';
+import { useGetCart, usePatchCart } from '@/apis';
 
 type ProductCartScreenProps = NestedScreenNavigationProps<typeof SCREENS.CART>;
 
 export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
-  const { fetchCart, patchCarts, carts } = useCartCtx();
+  const { getCart } = useGetCart();
+  const { mutate } = usePatchCart();
 
-  const { _id: cartId, cartItems } = carts || {};
+  const { id: cartId, cartItems } = getCart || {};
 
   const totalPrice = useMemo(() => calculateTotalPrice(cartItems), [cartItems]);
   const totalQuantity = useMemo(
@@ -32,30 +34,27 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
 
   const handleRemoveItem = useCallback(
     async (productId: string) => {
-      const newCartItems = cartItems.filter(Item => {
+      const newCartItems = cartItems?.filter(Item => {
         const { product } = Item || {};
-        const { _id: id } = product || {};
+        const { id } = product || {};
 
         return id !== productId;
       });
-      patchCarts(cartId, newCartItems);
+
+      mutate({ cardId: cartId!, cartItems: newCartItems! });
     },
-    [cartId, cartItems, patchCarts],
+    [cartId, cartItems, mutate],
   );
 
   const handleCheckout = useCallback(async () => {
-    patchCarts(cartId, []);
+    mutate({ cardId: cartId!, cartItems: [] });
 
     navigation.navigate(SCREENS.HOME_TAB);
-  }, [patchCarts, cartId, navigation]);
+  }, [mutate, cartId, navigation]);
 
   const handleNavigateBack = () => {
     navigation.goBack();
   };
-
-  useEffect(() => {
-    fetchCart();
-  }, [fetchCart]);
 
   return (
     <View style={style.container}>
@@ -63,11 +62,11 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
       <ScrollView showsVerticalScrollIndicator={false}>
         {cartItems?.map(cartList => {
           const { product, quantity } = cartList || {};
-          const { _id, title, price, image } = product || {};
+          const { id, title, price, image } = product || {};
           return (
             <View key={title}>
               <CartItem
-                id={_id}
+                id={id}
                 title={title}
                 price={price}
                 image={image}

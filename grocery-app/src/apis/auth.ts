@@ -7,11 +7,12 @@ import {
   ResponseData,
 } from '@/interfaces';
 import { APIs } from '@/services';
-import { authStore } from '@/store';
+import { authStore, userStore } from '@/store';
 import { useMutation } from '@tanstack/react-query';
 
 export const useAuthSignup = () => {
-  const setAccessToken = authStore(state => state.setAccessToken);
+  const setAccessToken = authStore.getState().setAccessToken;
+  const setUserInfo = userStore.getState().setUserInfo;
 
   return useMutation<
     ResponseData<AuthRegisterResponse>,
@@ -32,13 +33,14 @@ export const useAuthSignup = () => {
     },
     onSuccess: async data => {
       setAccessToken(data.accessToken);
+      setUserInfo(data.user);
     },
-    onError: err => console.error('Signup failed', err),
   });
 };
 
 export const useAuthLogin = () => {
-  const setAccessToken = authStore(state => state.setAccessToken);
+  const setAccessToken = authStore.getState().setAccessToken;
+  const setUserInfo = userStore.getState().setUserInfo;
 
   return useMutation<ResponseData<AuthLoginResponse>, string, AuthLoginPayload>(
     {
@@ -47,7 +49,16 @@ export const useAuthLogin = () => {
       },
       onSuccess: async data => {
         setAccessToken(data.accessToken);
+        setUserInfo(data.user);
       },
     },
   );
+};
+
+export const signout = () => {
+  const resetAccessToken = authStore.getState().clearAccessToken;
+  const resetUserInfo = userStore.getState().clearUserInfo;
+
+  resetAccessToken();
+  resetUserInfo();
 };

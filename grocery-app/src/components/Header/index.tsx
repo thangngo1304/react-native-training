@@ -21,10 +21,11 @@ import { AppTheme } from '@/themes';
 import { ICategory } from '@/interfaces';
 
 // Style
-import { style } from './style';
+import { styles } from './styles';
 
 type THeaderProps = {
   title: string;
+  totalQuantity: number;
   optionSort?: ICategory[];
   optionCategory?: ICategory[];
   isBrowse?: boolean;
@@ -40,6 +41,7 @@ const HeaderComponent = ({
   isBrowse,
   isSearch,
   optionSort,
+  totalQuantity,
   optionCategory,
   onChangeText,
   onSelect,
@@ -51,23 +53,28 @@ const HeaderComponent = ({
   };
 
   return (
-    <View style={[style.wrapper, { height: isBrowse ? 226 : 170 }]}>
-      <View style={style.subHeader}>
+    <View style={[styles.wrapper, { height: isBrowse ? 226 : 170 }]}>
+      <View style={styles.subHeader}>
         <Text variant="heading" size="xl">
           {title}
         </Text>
-        <View style={style.groupNav}>
-          <TouchableOpacity style={style.navLink}>
+        <View style={styles.groupNav}>
+          <TouchableOpacity style={styles.navLink}>
             <WishListIcon />
           </TouchableOpacity>
           <TouchableOpacity
-            style={style.navLink}
+            style={styles.navLink}
             onPress={() => onNavigate && onNavigate()}>
+            <View style={styles.totalQuantity}>
+              <Text size="xs" color={AppTheme.textPrimary}>
+                {totalQuantity}
+              </Text>
+            </View>
             <CartIcon />
           </TouchableOpacity>
         </View>
       </View>
-      <View style={[style.feature, { gap: isBrowse ? 32 : 0 }]}>
+      <View style={[styles.feature, { gap: isBrowse ? 32 : 0 }]}>
         {isSearch && (
           <InputField
             variant="search"
@@ -78,7 +85,7 @@ const HeaderComponent = ({
         )}
 
         {isBrowse && (
-          <View style={style.groupDropdown}>
+          <View style={styles.groupDropdown}>
             <Dropdown
               defaultValue="Sort by price"
               options={optionSort}

@@ -27,7 +27,7 @@ import { AppTheme } from '@/themes';
 
 // Style
 import { styles } from './style';
-import { useGetProductDetails } from '@/apis';
+import { useGetCart, useGetProductDetails, usePatchCart } from '@/apis';
 
 type ProductDetailSCreenProps = NestedScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
@@ -38,36 +38,40 @@ export const ProductDetailScreen = ({
   navigation,
 }: ProductDetailSCreenProps) => {
   const { id } = route.params;
+  const { getCart } = useGetCart();
+  const { mutate } = usePatchCart();
 
   const { productDetails } = useGetProductDetails(id);
 
-  // const { fetchCart, patchCarts, carts } = useCartCtx();
-
-  // const { _id: cartId, cartItems } = carts || {};
-  // const { id } = productId || {};
+  const { id: cartId, cartItems } = getCart || {};
 
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
-  // const handleAddToCart = useCallback(async () => {
-  //   const newCartItems = [...cartItems];
+  const handleAddToCart = useCallback(async () => {
+    const newCartItems = [...(cartItems || [])];
 
-  //   const itemExist = newCartItems.find(cartItem => {
-  //     const { product: productItem } = cartItem || {};
-  //     const { _id } = productItem || {};
+    const itemExist = newCartItems.find(cartItem => {
+      const { product: productItem } = cartItem || {};
+      const { id: _id } = productItem || {};
 
-  //     return _id === productId;
-  //   });
+      return _id === id;
+    });
 
-  //   if (itemExist) {
-  //     itemExist.quantity = itemExist.quantity + 1;
-  //   } else {
-  //     newCartItems.push({ product, quantity: 1 });
-  //   }
-  //   patchCarts(cartId, newCartItems);
-  //   navigation.navigate(SCREENS.CART);
-  // }, [cartId, cartItems, navigation, patchCarts, product, productId]);
+    if (itemExist) {
+      itemExist.quantity = itemExist.quantity + 1;
+    } else {
+      newCartItems.push({ product: productDetails, quantity: 1 });
+    }
+
+    console.log('cartId1', cartId);
+    console.log('newCartItems', newCartItems);
+
+    mutate({ cardId: cartId!, cartItems: newCartItems! });
+
+    navigation.navigate(SCREENS.CART);
+  }, [cartItems, mutate, cartId, navigation, id, productDetails]);
 
   const {
     title,
@@ -161,7 +165,9 @@ export const ProductDetailScreen = ({
         </View>
       </ScrollView>
       <View style={styles.buttonAddToCart}>
-        <Button variant="secondary">Add to cart</Button>
+        <Button variant="secondary" onPress={handleAddToCart}>
+          Add to cart
+        </Button>
       </View>
     </View>
   );

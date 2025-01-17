@@ -6,6 +6,7 @@ export const AppTheme = {
   backgroundPrimary: colors.white1,
   backgroundSecondary: colors.black1,
   backgroundTertiary: colors.white2,
+  backgroundQuaternary: colors.red1,
 
   // Text
   textPrimary: colors.white1,

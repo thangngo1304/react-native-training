@@ -1,11 +1,15 @@
 import { StyleSheet, View } from 'react-native';
 
+// Apis
+import { useAuthSignup } from '@/apis';
+
 // Components
 import { SignupForm } from '@/components';
 
 // Themes
 import { styles } from './style';
-import { useAuthSignup } from '@/apis';
+
+// Interface
 import { ISignupParam } from '@/interfaces';
 
 export const SignupScreen = () => {
