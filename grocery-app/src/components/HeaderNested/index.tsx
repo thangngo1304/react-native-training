@@ -1,7 +1,11 @@
-import { AppTheme } from '@/themes';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+
+// Components
 import { ArrowIcon } from '../icons';
 import Text from '../Text';
+
+// Styles
+import { styles } from './styles';
 
 type THeaderNested = {
   title: string;
@@ -21,19 +25,3 @@ export const HeaderNested = ({ title, onNavigateBack }: THeaderNested) => (
     </Text>
   </View>
 );
-
-const styles = StyleSheet.create({
-  wrapper: {
-    backgroundColor: AppTheme.backgroundBody,
-    paddingHorizontal: 16,
-    paddingVertical: 32,
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-  },
-  buttonIcon: {
-    position: 'absolute',
-    top: 30,
-    left: 16,
-  },
-});

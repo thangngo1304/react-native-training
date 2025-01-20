@@ -2,14 +2,16 @@ import { AppTheme } from '@/themes';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  wrapper: {
+  container: {
     backgroundColor: AppTheme.backgroundTertiary,
+    height: '100%',
   },
+
   productList: {
-    alignItems: 'center',
     gap: 10,
     paddingTop: 30,
     paddingBottom: 256,
+    paddingHorizontal: 20,
   },
   columnWrapper: {
     justifyContent: 'space-between',

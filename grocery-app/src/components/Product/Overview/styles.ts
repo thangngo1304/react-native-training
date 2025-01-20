@@ -1,7 +1,7 @@
 import { AppTheme } from '@/themes';
 import { StyleSheet } from 'react-native';
 
-export const style = StyleSheet.create({
+export const styles = StyleSheet.create({
   wrapper: {
     paddingTop: 28,
     paddingLeft: 20,

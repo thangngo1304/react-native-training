@@ -1,8 +1,8 @@
-import { TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import { useCallback, useMemo } from 'react';
 
 // Components
-import { Header, Text } from '@/components';
+import { Header, ProfileItem, Text } from '@/components';
 
 // Apis
 import { signout, useCreateCart, useGetCart } from '@/apis';
@@ -11,19 +11,21 @@ import { signout, useCreateCart, useGetCart } from '@/apis';
 import { userStore } from '@/store';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { profileItem, SCREENS } from '@/constants';
 
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { BottomTabNavigationProps } from '@/interfaces';
 
 // themes
 import { AppTheme } from '@/themes';
 
-// Styles
-import { styles } from './styles';
+// Utils
 import { calculateTotalQuantity } from '@/utils';
 
-type ProfileScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
+// Styles
+import { styles } from './styles';
+
+type ProfileScreenProps = BottomTabNavigationProps<typeof SCREENS.PROFILE_TAB>;
 
 export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
   const { mutate: createCart } = useCreateCart();
@@ -53,7 +55,7 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
   };
 
   return (
-    <View>
+    <View style={styles.container}>
       <Header
         title="Profile"
         totalQuantity={totalQuantity}
@@ -77,6 +79,11 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
           </View>
         </View>
         <View style={styles.card}>
+          {profileItem.map(item => (
+            <View key={item.id}>
+              <ProfileItem text={item.title} />
+            </View>
+          ))}
           <TouchableOpacity onPress={handleSignout}>
             <Text variant="title" color={AppTheme.textQuaternary}>
               Logout

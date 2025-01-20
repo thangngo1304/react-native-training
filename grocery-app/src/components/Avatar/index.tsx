@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Text from '../Text';
-import { AppTheme } from '@/themes';
+import { styles } from './styles';
 
 type TAvatarProps = {
   title: string;
@@ -8,8 +8,8 @@ type TAvatarProps = {
 };
 
 export const Avatar = ({ title, color }: TAvatarProps) => (
-  <View style={style.wrapper}>
-    <View style={style.avatar}>
+  <View style={styles.wrapper}>
+    <View style={styles.avatar}>
       <Text variant="heading" size="xl">
         T
       </Text>
@@ -19,20 +19,3 @@ export const Avatar = ({ title, color }: TAvatarProps) => (
     </Text>
   </View>
 );
-
-const style = StyleSheet.create({
-  wrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-  },
-  avatar: {
-    width: 32,
-    height: 32,
-    borderRadius: 150,
-    backgroundColor: AppTheme.backgroundBody,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});

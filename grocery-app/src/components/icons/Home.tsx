@@ -1,4 +1,3 @@
-import { colors } from '@/themes';
 import * as React from 'react';
 import Svg, { Mask, Path, G } from 'react-native-svg';
 
@@ -8,7 +7,7 @@ type THomeIconProps = {
 
 export const HomeIcon = ({ color }: THomeIconProps) => (
   <Svg fill="none">
-    <G opacity={color === colors.black2 ? 0.4 : 1}>
+    <G>
       <Mask
         id="a"
         width={24}

@@ -4,25 +4,25 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { CartScreen, CategoryScreen, ProductDetailScreen } from '@/screens';
 
 // Interface
-import { NestedParamList } from '@/interfaces';
+import { RootParamList } from '@/interfaces';
 
 // constants
 import { SCREENS } from '@/constants';
 import { BottomTabNavigation } from './BottomTabNavigation';
 
-const NestedStack = createNativeStackNavigator<NestedParamList>();
+const RootStack = createNativeStackNavigator<RootParamList>();
 
-export const NestedNavigation = () => (
-  <NestedStack.Navigator screenOptions={{ headerShown: false }}>
-    <NestedStack.Screen
+export const RootNavigation = () => (
+  <RootStack.Navigator screenOptions={{ headerShown: false }}>
+    <RootStack.Screen
       name={SCREENS.BOTTOM_TAB}
       component={BottomTabNavigation}
     />
-    <NestedStack.Screen
+    <RootStack.Screen
       name={SCREENS.PRODUCT_DETAIL}
       component={ProductDetailScreen}
     />
-    <NestedStack.Screen name={SCREENS.CART} component={CartScreen} />
-    <NestedStack.Screen name={SCREENS.CATEGORY} component={CategoryScreen} />
-  </NestedStack.Navigator>
+    <RootStack.Screen name={SCREENS.CART} component={CartScreen} />
+    <RootStack.Screen name={SCREENS.CATEGORY} component={CategoryScreen} />
+  </RootStack.Navigator>
 );

@@ -11,6 +11,7 @@ const blackPallet = {
   black1: '#000',
   black2: '#4F4F4F',
   black3: '#4A4A4A',
+  black4: 'rgba(79,79,79, 0.4)',
 };
 
 const greenPallet = {
@@ -22,6 +23,7 @@ const greenPallet = {
 const greyPallet = {
   grey1: '#D8D8D8',
   grey2: '#DCDCDC',
+  grey3: '#B9B9B9',
 };
 
 export const colors = {

@@ -12,7 +12,7 @@ import { LoginForm } from '@/components';
 import { IAuthParam } from '@/interfaces';
 
 // Style
-import { styles } from './style';
+import { styles } from './styles';
 
 export const LoginScreen = () => {
   const { mutate, isPending, error } = useAuthLogin();

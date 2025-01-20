@@ -11,7 +11,7 @@ import {
   SortIcon,
   WishListIcon,
 } from '../icons';
-import { InputField } from '../InputFiled';
+import { InputField } from '../InputField';
 import { Dropdown } from '../Dropdown';
 
 // Themes

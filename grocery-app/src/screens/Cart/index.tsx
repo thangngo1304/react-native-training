@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
+
+// Apis
+import { useGetCart, usePatchCart } from '@/apis';
 
 // Components
 import { Button, CartItem, HeaderNested, TotalCart } from '@/components';
@@ -7,22 +10,20 @@ import { Button, CartItem, HeaderNested, TotalCart } from '@/components';
 // Constants
 import { SCREENS } from '@/constants';
 
-// Context
-import { useCartCtx } from '@/context';
-
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { RootScreenNavigationProps } from '@/interfaces';
 
 // Style
-import { style } from './style';
-import { calculateTotalPrice, calculateTotalQuantity } from '@/utils';
-import { useGetCart, usePatchCart } from '@/apis';
+import { styles } from './styles';
 
-type ProductCartScreenProps = NestedScreenNavigationProps<typeof SCREENS.CART>;
+// Utils
+import { calculateTotalPrice, calculateTotalQuantity } from '@/utils';
+
+type ProductCartScreenProps = RootScreenNavigationProps<typeof SCREENS.CART>;
 
 export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
   const { getCart } = useGetCart();
-  const { mutate } = usePatchCart();
+  const { mutate, isPending } = usePatchCart();
 
   const { id: cartId, cartItems } = getCart || {};
 
@@ -57,7 +58,7 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
   };
 
   return (
-    <View style={style.container}>
+    <View style={styles.container}>
       <HeaderNested title="My Cart" onNavigateBack={handleNavigateBack} />
       <ScrollView showsVerticalScrollIndicator={false}>
         {cartItems?.map(cartList => {
@@ -78,8 +79,11 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
         })}
         <TotalCart totalPrice={totalPrice} totalQuantity={totalQuantity} />
       </ScrollView>
-      <View style={style.buttonCheckout}>
-        <Button variant="secondary" onPress={handleCheckout}>
+      <View style={styles.buttonCheckout}>
+        <Button
+          variant="secondary"
+          onPress={handleCheckout}
+          isLoading={isPending}>
           Checkout
         </Button>
       </View>
