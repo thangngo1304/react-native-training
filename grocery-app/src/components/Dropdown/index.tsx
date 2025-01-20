@@ -1,14 +1,13 @@
-import {
-  FlatList,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import Text from '../Text';
 import { ReactNode, useState } from 'react';
-import { AppTheme } from '@/themes';
+import { FlatList, Modal, TouchableOpacity, View } from 'react-native';
+
+// Components
+import Text from '../Text';
+
+// Interfaces
 import { ICategory } from '@/interfaces';
+
+// Styles
 import { styles } from './styles';
 
 type TDropdownProps = {

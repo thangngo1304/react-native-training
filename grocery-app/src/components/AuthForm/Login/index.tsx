@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 // Component
 import Text from '@/components/Text';
-import { InputField } from '@/components/InputFiled';
+import { InputField } from '@/components/InputField';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
 import { EyeIcon, EyeOffIcon } from '@/components/icons';
@@ -16,7 +16,7 @@ import { AuthParamList, IAuthParam } from '@/interfaces';
 import { SCREENS } from '@/constants';
 
 // Style
-import { styles } from './style';
+import { styles } from './styles';
 
 interface AuthFormProps {
   error: string | null;

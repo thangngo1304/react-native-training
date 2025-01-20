@@ -1,4 +1,3 @@
-import { colors } from '@/themes';
 import * as React from 'react';
 import Svg, { G, Mask, Path, Defs, ClipPath } from 'react-native-svg';
 
@@ -8,7 +7,7 @@ type TProfileIconProps = {
 
 export const ProfileIcon = ({ color }: TProfileIconProps) => (
   <Svg fill="none">
-    <G clipPath="url(#a)" opacity={color === colors.black2 ? 0.4 : 1}>
+    <G clipPath="url(#a)">
       <Mask
         id="b"
         width={24}

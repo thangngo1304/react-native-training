@@ -2,7 +2,7 @@ import { Button } from '@/components/Button';
 import Text from '@/components/Text';
 import { ScrollView, View } from 'react-native';
 import { ProductCard } from '../ProductCard';
-import { style } from './style';
+import { styles } from './styles';
 import { Product } from '@/interfaces';
 
 type TProductOverviewProps = {
@@ -16,9 +16,9 @@ export const ProductOverview = ({
   productData,
   onNavigation,
 }: TProductOverviewProps) => (
-  <View style={style.wrapper}>
-    <View style={style.subHeading}>
-      <Text variant="heading" size="xl" style={style.title}>
+  <View style={styles.wrapper}>
+    <View style={styles.subHeading}>
+      <Text variant="heading" size="xl" style={styles.title}>
         {title}
       </Text>
       <Button variant="secondary" sizes="xs">
@@ -28,7 +28,7 @@ export const ProductOverview = ({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={style.productCard}>
+      contentContainerStyle={styles.productCard}>
       {productData.map(item => (
         <ProductCard
           key={item.title}

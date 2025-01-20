@@ -1,6 +1,6 @@
-import { memo } from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Text from '../Text';
+import { styles } from './styles';
 
 interface NavLinkProps {
   text: string;
@@ -8,7 +8,7 @@ interface NavLinkProps {
   onPress: () => void;
 }
 
-export const NavLink = memo(({ onPress, text, link }: NavLinkProps) => (
+export const NavLink = ({ onPress, text, link }: NavLinkProps) => (
   <View style={styles.text}>
     <Text size="md">{text}</Text>
     <TouchableOpacity onPress={onPress}>
@@ -17,12 +17,4 @@ export const NavLink = memo(({ onPress, text, link }: NavLinkProps) => (
       </Text>
     </TouchableOpacity>
   </View>
-));
-
-const styles = StyleSheet.create({
-  text: {
-    display: 'flex',
-    flexDirection: 'row',
-    gap: 5,
-  },
-});
+);

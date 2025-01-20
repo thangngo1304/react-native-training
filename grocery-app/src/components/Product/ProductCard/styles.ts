@@ -2,7 +2,7 @@ import { AppTheme } from '@/themes';
 import { Dimensions, StyleSheet } from 'react-native';
 
 const { width } = Dimensions.get('window');
-const cardWidth = width / 2.3;
+const cardWidth = width / 2.2;
 
 export const styles = StyleSheet.create({
   wrapper: {

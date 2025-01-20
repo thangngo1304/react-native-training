@@ -2,7 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 
 // navigation
 import { AuthNavigation } from './AuthNavigation';
-import { NestedNavigation } from './NestedNavigation';
+import { RootNavigation } from './RootNavigation';
 
 // Context
 import { authStore } from '@/store';
@@ -12,7 +12,7 @@ export const Navigation = () => {
 
   return (
     <NavigationContainer>
-      {isToken ? <NestedNavigation /> : <AuthNavigation />}
+      {isToken ? <RootNavigation /> : <AuthNavigation />}
     </NavigationContainer>
   );
 };

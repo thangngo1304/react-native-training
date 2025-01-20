@@ -7,7 +7,7 @@ import { useAuthSignup } from '@/apis';
 import { SignupForm } from '@/components';
 
 // Themes
-import { styles } from './style';
+import { styles } from './styles';
 
 // Interface
 import { ISignupParam } from '@/interfaces';

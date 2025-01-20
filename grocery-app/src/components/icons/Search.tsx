@@ -1,4 +1,3 @@
-import { colors } from '@/themes';
 import * as React from 'react';
 import Svg, { G, Mask, Path } from 'react-native-svg';
 
@@ -8,7 +7,7 @@ type TSearchIcon = {
 
 export const SearchIcon = ({ color }: TSearchIcon) => (
   <Svg fill="none">
-    <G opacity={color === colors.black2 ? 0.4 : 1}>
+    <G>
       <Mask
         id="a"
         width={24}
@@ -18,8 +17,7 @@ export const SearchIcon = ({ color }: TSearchIcon) => (
         maskUnits="userSpaceOnUse"
         style={{
           maskType: 'luminance',
-        }}
-      >
+        }}>
         <Path fill="#fff" d="M0 0h24v24H0z" />
       </Mask>
       <G fill={color} mask="url(#a)">

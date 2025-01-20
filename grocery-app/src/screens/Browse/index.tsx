@@ -8,7 +8,7 @@ import { Header, ProductCard, Text } from '@/components';
 import { productCategory, SCREENS, sortByPrice } from '@/constants';
 
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { BottomTabNavigationProps } from '@/interfaces';
 
 // Apis
 import { useGetCart, useGetProducts } from '@/apis';
@@ -19,9 +19,7 @@ import { calculateTotalQuantity } from '@/utils';
 // style
 import { styles } from './styles';
 
-type TBrowseScreenProps = NestedScreenNavigationProps<
-  typeof SCREENS.BROWSE_TAB
->;
+type TBrowseScreenProps = BottomTabNavigationProps<typeof SCREENS.BROWSE_TAB>;
 
 export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -55,7 +53,7 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
   }, [navigation]);
 
   return (
-    <View style={styles.wrapper}>
+    <View style={styles.container}>
       <Header
         title="Browse"
         isBrowse

@@ -14,7 +14,7 @@ import Text from '@/components/Text';
 import { categoryList } from '@/constants';
 
 // Style
-import { style } from './style';
+import { styles } from './styles';
 
 type TtProductCategory = {
   onCategory: (category: string) => void;
@@ -36,12 +36,12 @@ export const ProductCategory = memo(({ onCategory }: TtProductCategory) => {
       renderItem={({ item }) => (
         <TouchableOpacity
           key={item.id}
-          style={[style.item, { width: calcWidth }]}
+          style={[styles.item, { width: calcWidth }]}
           onPress={() => handleCategoryPress(item.title)}>
           <ImageBackground
             source={item.image}
             resizeMode="cover"
-            style={style.image}>
+            style={styles.image}>
             <Text variant="title" size="xs">
               {item.title}
             </Text>

@@ -1,4 +1,3 @@
-import { colors } from '@/themes';
 import * as React from 'react';
 import Svg, { G, Mask, Path, Defs, ClipPath } from 'react-native-svg';
 
@@ -8,7 +7,7 @@ type TOrderIconProps = {
 
 export const OrderIcon = ({ color }: TOrderIconProps) => (
   <Svg fill="none">
-    <G clipPath="url(#a)" opacity={color === colors.black2 ? 0.4 : 1}>
+    <G clipPath="url(#a)">
       <Mask
         id="b"
         width={24}
@@ -18,8 +17,7 @@ export const OrderIcon = ({ color }: TOrderIconProps) => (
         maskUnits="userSpaceOnUse"
         style={{
           maskType: 'luminance',
-        }}
-      >
+        }}>
         <Path fill="#fff" d="M0 0h24v24H0z" />
       </Mask>
       <G mask="url(#b)">

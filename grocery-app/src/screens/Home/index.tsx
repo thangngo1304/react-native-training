@@ -1,6 +1,9 @@
 import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 
+// Apis
+import { useCreateCart, useGetCart, useGetProducts } from '@/apis';
+
 // Components
 import {
   Header,
@@ -9,22 +12,22 @@ import {
   ProductOverview,
 } from '@/components';
 
-// Context
-import { useProductCtx } from '@/context';
-
 // Constants
 import { SCREENS } from '@/constants';
 
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { BottomTabNavigationProps } from '@/interfaces';
 
-// Style
-import { style } from './style';
-import { useCreateCart, useGetCart, useGetProducts } from '@/apis';
+// Store
 import { userStore } from '@/store';
+
+// Utils
 import { calculateTotalQuantity } from '@/utils';
 
-type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
+// Style
+import { styles } from './styles';
+
+type THomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
 
 export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { productData } = useGetProducts();
@@ -61,7 +64,7 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   };
 
   return (
-    <View style={style.container}>
+    <View style={styles.container}>
       <Header
         title="Groceries"
         totalQuantity={totalQuantity}

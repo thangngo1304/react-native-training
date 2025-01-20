@@ -1,8 +1,15 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 
-// Components
+// API
+import {
+  useCreateCart,
+  useGetCart,
+  useGetProductDetails,
+  usePatchCart,
+} from '@/apis';
 
+// Components
 import {
   ArrowIcon,
   Avatar,
@@ -16,20 +23,17 @@ import {
 // Constants
 import { SCREENS } from '@/constants';
 
-// Context
-import { useCartCtx, useProductCtx } from '@/context';
-
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { RootScreenNavigationProps } from '@/interfaces';
 
 // Themes
 import { AppTheme } from '@/themes';
 
 // Style
-import { styles } from './style';
-import { useGetCart, useGetProductDetails, usePatchCart } from '@/apis';
+import { styles } from './styles';
+import { userStore } from '@/store';
 
-type ProductDetailSCreenProps = NestedScreenNavigationProps<
+type ProductDetailSCreenProps = RootScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
 >;
 
@@ -39,7 +43,9 @@ export const ProductDetailScreen = ({
 }: ProductDetailSCreenProps) => {
   const { id } = route.params;
   const { getCart } = useGetCart();
-  const { mutate } = usePatchCart();
+  const { mutate, isPending } = usePatchCart();
+  const { mutate: createCart } = useCreateCart();
+  const userId = userStore.getState().id;
 
   const { productDetails } = useGetProductDetails(id);
 
@@ -50,28 +56,40 @@ export const ProductDetailScreen = ({
   };
 
   const handleAddToCart = useCallback(async () => {
-    const newCartItems = [...(cartItems || [])];
-
-    const itemExist = newCartItems.find(cartItem => {
-      const { product: productItem } = cartItem || {};
-      const { id: _id } = productItem || {};
-
-      return _id === id;
-    });
-
-    if (itemExist) {
-      itemExist.quantity = itemExist.quantity + 1;
+    const cart = getCart;
+    if (!cart) {
+      createCart({ cartItems: [], userId });
     } else {
-      newCartItems.push({ product: productDetails, quantity: 1 });
+      const newCartItems = [...(cartItems || [])];
+
+      const itemExist = newCartItems.find(cartItem => {
+        const { product: productItem } = cartItem || {};
+        const { id: _id } = productItem || {};
+
+        return _id === id;
+      });
+
+      if (itemExist) {
+        itemExist.quantity = itemExist.quantity + 1;
+      } else {
+        newCartItems.push({ product: productDetails, quantity: 1 });
+      }
+
+      mutate({ cardId: cartId!, cartItems: newCartItems! });
+
+      navigation.navigate(SCREENS.CART);
     }
-
-    console.log('cartId1', cartId);
-    console.log('newCartItems', newCartItems);
-
-    mutate({ cardId: cartId!, cartItems: newCartItems! });
-
-    navigation.navigate(SCREENS.CART);
-  }, [cartItems, mutate, cartId, navigation, id, productDetails]);
+  }, [
+    getCart,
+    createCart,
+    userId,
+    cartItems,
+    mutate,
+    cartId,
+    navigation,
+    id,
+    productDetails,
+  ]);
 
   const {
     title,
@@ -165,7 +183,10 @@ export const ProductDetailScreen = ({
         </View>
       </ScrollView>
       <View style={styles.buttonAddToCart}>
-        <Button variant="secondary" onPress={handleAddToCart}>
+        <Button
+          variant="secondary"
+          onPress={handleAddToCart}
+          isLoading={isPending}>
           Add to cart
         </Button>
       </View>

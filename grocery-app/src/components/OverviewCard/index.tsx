@@ -1,15 +1,17 @@
 import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 // Components
 import Text from '../Text';
 import { Button } from '../Button';
-import { AppTheme } from '@/themes';
+
+// Styles
+import { styles } from './styles';
 
 export const OverviewCard = memo(() => (
-  <View style={style.wrapper}>
-    <View style={style.content}>
-      <Text variant="heading" size="base" style={style.text}>
+  <View style={styles.wrapper}>
+    <View style={styles.content}>
+      <Text variant="heading" size="base" style={styles.text}>
         Ready to deliver to your home
       </Text>
       <Button variant="quaternary" sizes="xs">
@@ -18,22 +20,3 @@ export const OverviewCard = memo(() => (
     </View>
   </View>
 ));
-
-const style = StyleSheet.create({
-  wrapper: {
-    paddingHorizontal: 16,
-    paddingVertical: 11,
-  },
-  content: {
-    backgroundColor: AppTheme.backgroundSecondary,
-    borderRadius: 8,
-    paddingHorizontal: 18,
-    paddingTop: 51,
-    paddingBottom: 38,
-    gap: 18,
-  },
-  text: {
-    textTransform: 'uppercase',
-    maxWidth: 200,
-  },
-});

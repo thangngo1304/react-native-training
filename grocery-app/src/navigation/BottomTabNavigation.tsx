@@ -16,16 +16,18 @@ import { SCREENS } from '@/constants';
 
 // interface
 import { TabParamList } from '@/interfaces';
-import { colors } from '@/themes';
+
+// Themes
+import { AppTheme } from '@/themes';
 
 const BottomTab = createMaterialBottomTabNavigator<TabParamList>();
 
 export const BottomTabNavigation = () => (
   <BottomTab.Navigator
     initialRouteName="Home"
-    activeColor={colors.green1}
-    inactiveColor={colors.black2}
-    barStyle={{ backgroundColor: colors.white1 }}
+    activeColor={AppTheme.textQuaternary}
+    inactiveColor={AppTheme.textBottomTab}
+    barStyle={{ backgroundColor: AppTheme.backgroundPrimary }}
     activeIndicatorStyle={{ backgroundColor: 'transparent' }}>
     <BottomTab.Screen
       name={SCREENS.HOME_TAB}

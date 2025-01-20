@@ -11,12 +11,12 @@ import { useGetProducts } from '@/apis';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { RootScreenNavigationProps } from '@/interfaces';
 
 // Styles
 import { styles } from './styles';
 
-type ProductCategoryScreenProps = NestedScreenNavigationProps<
+type ProductCategoryScreenProps = RootScreenNavigationProps<
   typeof SCREENS.CATEGORY
 >;
 
@@ -42,7 +42,7 @@ export const CategoryScreen = ({
   };
 
   return (
-    <View>
+    <View style={styles.container}>
       <HeaderNested title={category} onNavigateBack={handleNavigateBack} />
       <FlatList
         data={productData}
