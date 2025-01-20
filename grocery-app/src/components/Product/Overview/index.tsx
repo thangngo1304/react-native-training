@@ -1,14 +1,13 @@
 import { Button } from '@/components/Button';
 import Text from '@/components/Text';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { ProductCard } from '../ProductCard';
-import { IProduct } from '@/interfaces';
-import { AppTheme } from '@/themes';
-import { style } from './style';
+import { styles } from './styles';
+import { Product } from '@/interfaces';
 
 type TProductOverviewProps = {
   title: string;
-  productData: IProduct[];
+  productData: Product[];
   onNavigation: (id: string) => void;
 };
 
@@ -17,9 +16,9 @@ export const ProductOverview = ({
   productData,
   onNavigation,
 }: TProductOverviewProps) => (
-  <View style={style.wrapper}>
-    <View style={style.subHeading}>
-      <Text variant="heading" size="xl" style={style.title}>
+  <View style={styles.wrapper}>
+    <View style={styles.subHeading}>
+      <Text variant="heading" size="xl" style={styles.title}>
         {title}
       </Text>
       <Button variant="secondary" sizes="xs">
@@ -29,15 +28,15 @@ export const ProductOverview = ({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={style.productCard}>
+      contentContainerStyle={styles.productCard}>
       {productData.map(item => (
         <ProductCard
           key={item.title}
           title={item.title}
           price={item.price}
           image={item.image}
-          id={item._id}
-          onNavigation={() => onNavigation(item._id)}
+          id={item.id}
+          onNavigation={() => onNavigation(item.id)}
         />
       ))}
     </ScrollView>

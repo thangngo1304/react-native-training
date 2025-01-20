@@ -5,7 +5,7 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 
 // Component
 import Text from '@/components/Text';
-import { InputField } from '@/components/InputFiled';
+import { InputField } from '@/components/InputField';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
 import { EyeIcon, EyeOffIcon } from '@/components/icons';
@@ -21,13 +21,14 @@ import { AUTH_SCHEMA, REQUIRED_FIELDS_REGISTER, SCREENS } from '@/constants';
 
 // Utils
 import { isEnableSubmitButton } from '@/utils';
-import { styles } from './style';
+import { styles } from './styles';
 
 interface SignupFormProps {
+  isLoading?: boolean;
   onSubmit: (param: ISignupParam) => void;
 }
 
-export const SignupForm = ({ onSubmit }: SignupFormProps) => {
+export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.SIGNUP>>();
 
@@ -197,7 +198,8 @@ export const SignupForm = ({ onSubmit }: SignupFormProps) => {
         <Button
           onPress={handleSubmit(handleSignUp)}
           variant="primary"
-          disabled={isDisableSubmit}>
+          disabled={isDisableSubmit}
+          isLoading={isLoading}>
           Create
         </Button>
       </View>

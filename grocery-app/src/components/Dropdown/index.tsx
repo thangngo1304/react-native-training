@@ -1,14 +1,14 @@
-import {
-  FlatList,
-  Modal,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import Text from '../Text';
 import { ReactNode, useState } from 'react';
-import { AppTheme } from '@/themes';
+import { FlatList, Modal, TouchableOpacity, View } from 'react-native';
+
+// Components
+import Text from '../Text';
+
+// Interfaces
 import { ICategory } from '@/interfaces';
+
+// Styles
+import { styles } from './styles';
 
 type TDropdownProps = {
   defaultValue: string;
@@ -41,7 +41,7 @@ export const Dropdown = ({
         onPress={() => setIsDropdownOpen(true)}
         disabled={isDisabled}>
         {rightIcon && <View>{rightIcon}</View>}
-        <Text style={{ textTransform: 'capitalize' }}>
+        <Text size="xs" style={{ textTransform: 'capitalize' }}>
           {selectedValue === '' ? defaultValue : selectedValue}
         </Text>
       </TouchableOpacity>
@@ -61,7 +61,7 @@ export const Dropdown = ({
                   onPress={() => handleSelect(item.value)}>
                   <Text
                     variant="title"
-                    size="md"
+                    size="xs"
                     style={styles.dropdownItemText}>
                     {item.title}
                   </Text>
@@ -74,41 +74,3 @@ export const Dropdown = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  dropdownButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 20,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: AppTheme.borderPrimary,
-    borderRadius: 23,
-  },
-  dropdownButtonText: {
-    fontSize: 16,
-    color: AppTheme.textQuinary,
-  },
-  overlay: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  dropdownList: {
-    backgroundColor: AppTheme.backgroundPrimary,
-    borderRadius: 8,
-    width: '80%',
-    maxHeight: 200,
-    padding: 10,
-    elevation: 5,
-  },
-  dropdownItem: {
-    padding: 10,
-  },
-  dropdownItemText: {
-    fontSize: 16,
-    color: AppTheme.textQuinary,
-  },
-});

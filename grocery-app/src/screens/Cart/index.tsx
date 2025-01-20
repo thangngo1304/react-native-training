@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
+
+// Apis
+import { useGetCart, usePatchCart } from '@/apis';
 
 // Components
 import { Button, CartItem, HeaderNested, TotalCart } from '@/components';
@@ -7,22 +10,22 @@ import { Button, CartItem, HeaderNested, TotalCart } from '@/components';
 // Constants
 import { SCREENS } from '@/constants';
 
-// Context
-import { useCartCtx } from '@/context';
-
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { RootScreenNavigationProps } from '@/interfaces';
 
 // Style
-import { style } from './style';
+import { styles } from './styles';
+
+// Utils
 import { calculateTotalPrice, calculateTotalQuantity } from '@/utils';
 
-type ProductCartScreenProps = NestedScreenNavigationProps<typeof SCREENS.CART>;
+type ProductCartScreenProps = RootScreenNavigationProps<typeof SCREENS.CART>;
 
 export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
-  const { fetchCart, patchCarts, carts } = useCartCtx();
+  const { getCart } = useGetCart();
+  const { mutate, isPending } = usePatchCart();
 
-  const { _id: cartId, cartItems } = carts || {};
+  const { id: cartId, cartItems } = getCart || {};
 
   const totalPrice = useMemo(() => calculateTotalPrice(cartItems), [cartItems]);
   const totalQuantity = useMemo(
@@ -32,42 +35,39 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
 
   const handleRemoveItem = useCallback(
     async (productId: string) => {
-      const newCartItems = cartItems.filter(Item => {
+      const newCartItems = cartItems?.filter(Item => {
         const { product } = Item || {};
-        const { _id: id } = product || {};
+        const { id } = product || {};
 
         return id !== productId;
       });
-      patchCarts(cartId, newCartItems);
+
+      mutate({ cardId: cartId!, cartItems: newCartItems! });
     },
-    [cartId, cartItems, patchCarts],
+    [cartId, cartItems, mutate],
   );
 
   const handleCheckout = useCallback(async () => {
-    patchCarts(cartId, []);
+    mutate({ cardId: cartId!, cartItems: [] });
 
     navigation.navigate(SCREENS.HOME_TAB);
-  }, [patchCarts, cartId, navigation]);
+  }, [mutate, cartId, navigation]);
 
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
-  useEffect(() => {
-    fetchCart();
-  }, [fetchCart]);
-
   return (
-    <View style={style.container}>
+    <View style={styles.container}>
       <HeaderNested title="My Cart" onNavigateBack={handleNavigateBack} />
       <ScrollView showsVerticalScrollIndicator={false}>
         {cartItems?.map(cartList => {
           const { product, quantity } = cartList || {};
-          const { _id, title, price, image } = product || {};
+          const { id, title, price, image } = product || {};
           return (
             <View key={title}>
               <CartItem
-                id={_id}
+                id={id}
                 title={title}
                 price={price}
                 image={image}
@@ -79,8 +79,11 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
         })}
         <TotalCart totalPrice={totalPrice} totalQuantity={totalQuantity} />
       </ScrollView>
-      <View style={style.buttonCheckout}>
-        <Button variant="secondary" onPress={handleCheckout}>
+      <View style={styles.buttonCheckout}>
+        <Button
+          variant="secondary"
+          onPress={handleCheckout}
+          isLoading={isPending}>
           Checkout
         </Button>
       </View>

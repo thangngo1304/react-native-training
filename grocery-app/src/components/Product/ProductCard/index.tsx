@@ -1,8 +1,8 @@
 import { Image, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
 import Text from '../../Text';
-import { AppTheme } from '@/themes';
 import { textSizes } from '../../Text/styles';
+import { AppTheme } from '@/themes';
+import { styles } from './styles';
 
 type TProductCardProps = {
   id: string;

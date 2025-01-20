@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useMemo } from 'react';
+import { View } from 'react-native';
+
+// Apis
+import { useCreateCart, useGetCart, useGetProducts } from '@/apis';
 
 // Components
 import {
@@ -9,22 +12,35 @@ import {
   ProductOverview,
 } from '@/components';
 
-// Context
-import { useProductCtx } from '@/context';
-
 // Constants
 import { SCREENS } from '@/constants';
 
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { BottomTabNavigationProps } from '@/interfaces';
+
+// Store
+import { userStore } from '@/store';
+
+// Utils
+import { calculateTotalQuantity } from '@/utils';
 
 // Style
-import { style } from './style';
+import { styles } from './styles';
 
-type THomeScreenProps = NestedScreenNavigationProps<typeof SCREENS.BROWSE_TAB>;
+type THomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
 
 export const HomeScreen = ({ navigation }: THomeScreenProps) => {
-  const { fetchProducts, products } = useProductCtx();
+  const { productData } = useGetProducts();
+  const { mutate: createCart } = useCreateCart();
+  const { getCart } = useGetCart();
+  const userId = userStore.getState().id;
+
+  const { cartItems } = getCart || {};
+
+  const totalQuantity = useMemo(
+    () => calculateTotalQuantity(cartItems),
+    [cartItems],
+  );
 
   const handleNavigateProductDetail = useCallback(
     (id: string) => {
@@ -32,25 +48,26 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
     },
     [navigation],
   );
-  const handleNavigateCartScreen = useCallback(() => {
+
+  const handleNavigateCartScreen = () => {
+    const cart = getCart;
+
+    if (!cart) {
+      createCart({ cartItems: [], userId });
+    }
+
     navigation.navigate(SCREENS.CART);
-  }, [navigation]);
+  };
 
-  const handleNavigateCategoryScreen = useCallback(
-    (selectCategory: string) => {
-      navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
-    },
-    [navigation],
-  );
-
-  useEffect(() => {
-    fetchProducts();
-  }, []);
+  const handleNavigateCategoryScreen = (selectCategory: string) => {
+    navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
+  };
 
   return (
-    <View style={style.container}>
+    <View style={styles.container}>
       <Header
         title="Groceries"
+        totalQuantity={totalQuantity}
         onNavigate={handleNavigateCartScreen}
         isSearch
       />
@@ -58,7 +75,7 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
       <ProductCategory onCategory={handleNavigateCategoryScreen} />
       <ProductOverview
         title="New product"
-        productData={products}
+        productData={productData}
         onNavigation={handleNavigateProductDetail}
       />
     </View>

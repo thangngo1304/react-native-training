@@ -1,7 +1,7 @@
 import { AppTheme } from '@/themes';
 import { StyleSheet } from 'react-native';
 
-export const style = StyleSheet.create({
+export const styles = StyleSheet.create({
   wrapper: {
     backgroundColor: AppTheme.backgroundBody,
     paddingHorizontal: 16,
@@ -21,6 +21,18 @@ export const style = StyleSheet.create({
   navLink: {
     width: 24,
     height: 24,
+    position: 'relative',
+  },
+  totalQuantity: {
+    width: 14,
+    height: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    borderRadius: 150,
+    backgroundColor: AppTheme.backgroundQuaternary,
+    zIndex: 1000,
+    left: 15,
   },
   groupDropdown: {
     width: '100%',

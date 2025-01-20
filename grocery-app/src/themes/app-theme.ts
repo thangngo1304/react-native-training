@@ -6,6 +6,7 @@ export const AppTheme = {
   backgroundPrimary: colors.white1,
   backgroundSecondary: colors.black1,
   backgroundTertiary: colors.white2,
+  backgroundQuaternary: colors.red1,
 
   // Text
   textPrimary: colors.white1,
@@ -14,6 +15,8 @@ export const AppTheme = {
   textQuaternary: colors.green1,
   textQuinary: colors.black2,
   textSenary: colors.black1,
+  textSeptenary: colors.grey2,
+  textBottomTab: colors.grey3,
   textError: colors.red1,
 
   // Button

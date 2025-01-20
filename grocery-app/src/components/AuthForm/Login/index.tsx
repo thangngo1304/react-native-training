@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 // Component
 import Text from '@/components/Text';
-import { InputField } from '@/components/InputFiled';
+import { InputField } from '@/components/InputField';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
 import { EyeIcon, EyeOffIcon } from '@/components/icons';
@@ -16,14 +16,15 @@ import { AuthParamList, IAuthParam } from '@/interfaces';
 import { SCREENS } from '@/constants';
 
 // Style
-import { styles } from './style';
+import { styles } from './styles';
 
 interface AuthFormProps {
   error: string | null;
+  isLoading?: boolean;
   onSubmit: (param: IAuthParam) => void;
 }
 
-export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
+export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
   const [email, setEmail] = useState('');
@@ -55,9 +56,16 @@ export const LoginForm = ({ error, onSubmit }: AuthFormProps) => {
           onPress={() => onShowPassword(prev => !prev)}
         />
       </View>
-      {error && <Text style={styles.error}>{error}</Text>}
+      {error && (
+        <Text size="sm" style={styles.error}>
+          {error}
+        </Text>
+      )}
       <View style={styles.button}>
-        <Button onPress={() => onSubmit({ email, password })} variant="primary">
+        <Button
+          variant="primary"
+          isLoading={isLoading}
+          onPress={() => onSubmit({ email, password })}>
           Login
         </Button>
       </View>

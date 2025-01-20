@@ -23,7 +23,7 @@ export type TabParamList = {
   [SCREENS.PROFILE_TAB]: undefined;
 };
 
-export type NestedParamList = {
+export type RootParamList = {
   [SCREENS.BOTTOM_TAB]: NavigatorScreenParams<TabParamList>;
   [SCREENS.CART]: undefined;
   [SCREENS.PRODUCT_DETAIL]: { id: string };
@@ -35,11 +35,18 @@ export type NestedParamList = {
 export type AppStackScreenProps<Screen extends keyof AuthParamList> =
   NativeStackScreenProps<AuthParamList, Screen>;
 
-export type NestedScreenNavigationProps<Screen extends keyof NestedParamList> =
-  {
-    navigation: CompositeNavigationProp<
-      NativeStackNavigationProp<NestedParamList, Screen>,
-      MaterialBottomTabNavigationProp<TabParamList>
-    >;
-    route: RouteProp<NestedParamList, Screen>;
-  };
+export type RootScreenNavigationProps<Screen extends keyof RootParamList> = {
+  navigation: CompositeNavigationProp<
+    NativeStackNavigationProp<RootParamList, Screen>,
+    MaterialBottomTabNavigationProp<TabParamList>
+  >;
+  route: RouteProp<RootParamList, Screen>;
+};
+
+export type BottomTabNavigationProps<Screen extends keyof TabParamList> = {
+  navigation: CompositeNavigationProp<
+    NativeStackNavigationProp<TabParamList, Screen>,
+    MaterialBottomTabNavigationProp<RootParamList>
+  >;
+  route: RouteProp<TabParamList, Screen>;
+};

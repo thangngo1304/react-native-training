@@ -1,8 +1,15 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 
-// Components
+// API
+import {
+  useCreateCart,
+  useGetCart,
+  useGetProductDetails,
+  usePatchCart,
+} from '@/apis';
 
+// Components
 import {
   ArrowIcon,
   Avatar,
@@ -16,19 +23,17 @@ import {
 // Constants
 import { SCREENS } from '@/constants';
 
-// Context
-import { useCartCtx, useProductCtx } from '@/context';
-
 // Interface
-import { NestedScreenNavigationProps } from '@/interfaces';
+import { RootScreenNavigationProps } from '@/interfaces';
 
 // Themes
 import { AppTheme } from '@/themes';
 
 // Style
-import { styles } from './style';
+import { styles } from './styles';
+import { userStore } from '@/store';
 
-type ProductDetailSCreenProps = NestedScreenNavigationProps<
+type ProductDetailSCreenProps = RootScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
 >;
 
@@ -36,40 +41,55 @@ export const ProductDetailScreen = ({
   route,
   navigation,
 }: ProductDetailSCreenProps) => {
-  const { fetchProductId, product } = useProductCtx();
-  const { fetchCart, patchCarts, carts } = useCartCtx();
+  const { id } = route.params;
+  const { getCart } = useGetCart();
+  const { mutate, isPending } = usePatchCart();
+  const { mutate: createCart } = useCreateCart();
+  const userId = userStore.getState().id;
 
-  const { _id: cartId, cartItems } = carts || {};
-  const { _id: productId } = product || {};
+  const { productDetails } = useGetProductDetails(id);
 
-  const { id: ProductId } = route.params;
+  const { id: cartId, cartItems } = getCart || {};
+
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
   const handleAddToCart = useCallback(async () => {
-    const newCartItems = [...cartItems];
-
-    const itemExist = newCartItems.find(cartItem => {
-      const { product: productItem } = cartItem || {};
-      const { _id } = productItem || {};
-
-      return _id === productId;
-    });
-
-    if (itemExist) {
-      itemExist.quantity = itemExist.quantity + 1;
+    const cart = getCart;
+    if (!cart) {
+      createCart({ cartItems: [], userId });
     } else {
-      newCartItems.push({ product, quantity: 1 });
-    }
-    patchCarts(cartId, newCartItems);
-    navigation.navigate(SCREENS.CART);
-  }, [cartId, cartItems, navigation, patchCarts, product, productId]);
+      const newCartItems = [...(cartItems || [])];
 
-  useEffect(() => {
-    fetchProductId(ProductId);
-    fetchCart();
-  }, []);
+      const itemExist = newCartItems.find(cartItem => {
+        const { product: productItem } = cartItem || {};
+        const { id: _id } = productItem || {};
+
+        return _id === id;
+      });
+
+      if (itemExist) {
+        itemExist.quantity = itemExist.quantity + 1;
+      } else {
+        newCartItems.push({ product: productDetails, quantity: 1 });
+      }
+
+      mutate({ cardId: cartId!, cartItems: newCartItems! });
+
+      navigation.navigate(SCREENS.CART);
+    }
+  }, [
+    getCart,
+    createCart,
+    userId,
+    cartItems,
+    mutate,
+    cartId,
+    navigation,
+    id,
+    productDetails,
+  ]);
 
   const {
     title,
@@ -80,7 +100,7 @@ export const ProductDetailScreen = ({
     condition,
     priceType,
     location,
-  } = product || {};
+  } = productDetails || {};
 
   return (
     <View style={styles.wrapper}>
@@ -120,7 +140,7 @@ export const ProductDetailScreen = ({
                   color={AppTheme.textQuinary}
                   style={{ textDecorationLine: 'line-through' }}>
                   $50
-                </Text>
+                </Text>{' '}
                 50% off
               </Text>
             </View>
@@ -163,7 +183,10 @@ export const ProductDetailScreen = ({
         </View>
       </ScrollView>
       <View style={styles.buttonAddToCart}>
-        <Button variant="secondary" onPress={handleAddToCart}>
+        <Button
+          variant="secondary"
+          onPress={handleAddToCart}
+          isLoading={isPending}>
           Add to cart
         </Button>
       </View>

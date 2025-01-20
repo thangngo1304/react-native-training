@@ -1,4 +1,5 @@
 import { STATISTICAL_API } from '@/constants';
+import { authStore } from '@/store';
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 
 class APIHelper {
@@ -9,6 +10,7 @@ class APIHelper {
       baseURL: baseUrl,
       headers: {
         Accept: 'application/json',
+        Authorization: authStore.getState().accessToken,
       },
     });
   }

@@ -1,9 +1,17 @@
-import { AppTheme, colors, FONTS } from '@/themes';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
-import Text from '../Text';
 import { ReactNode } from 'react';
-import { inputVariant } from './styles';
+
+// Components
+import Text from '../Text';
+
+// Themes
+import { AppTheme } from '@/themes';
+
+// Interfaces
 import { InputVariant } from '@/interfaces';
+
+// Styles
+import { inputVariant } from './styles';
 
 type TInputField = {
   placeHolder: string;
@@ -40,7 +48,7 @@ export const InputField = ({
         value={value}
         placeholder={placeHolder}
         placeholderTextColor={
-          variant === 'default' ? colors.white1 : colors.grey2
+          variant === 'default' ? AppTheme.textPrimary : AppTheme.textSeptenary
         }
         autoCorrect={autoCorrect}
         secureTextEntry={secureTextEntry}

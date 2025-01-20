@@ -2,7 +2,7 @@ import { AppTheme } from '@/themes';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import Text from '../Text';
 import { useCallback } from 'react';
-import { styles } from './style';
+import { styles } from './styles';
 
 type CartItem = {
   id?: string;

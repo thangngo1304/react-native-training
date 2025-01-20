@@ -2,16 +2,17 @@ import { NavigationContainer } from '@react-navigation/native';
 
 // navigation
 import { AuthNavigation } from './AuthNavigation';
-import { NestedNavigation } from './NestedNavigation';
+import { RootNavigation } from './RootNavigation';
 
 // Context
-import { useAuthCtx } from '@/context';
+import { authStore } from '@/store';
 
 export const Navigation = () => {
-  const { token } = useAuthCtx();
+  const isToken = authStore(state => state.accessToken);
+
   return (
     <NavigationContainer>
-      {token ? <NestedNavigation /> : <AuthNavigation />}
+      {isToken ? <RootNavigation /> : <AuthNavigation />}
     </NavigationContainer>
   );
 };
