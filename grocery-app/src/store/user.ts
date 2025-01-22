@@ -21,9 +21,9 @@ export const INITIAL_USER_STATE: User = {
   password: '',
 };
 
-export const userStore = createWithEqualityFn<UserStore>()(
-  persist(
-    subscribeWithSelector(set => ({
+export const userStore = createWithEqualityFn(
+  persist<UserStore>(
+    set => ({
       ...INITIAL_USER_STATE,
       setUserInfo: (userInfo: Partial<User>) => {
         set((state: User) => ({
@@ -34,7 +34,7 @@ export const userStore = createWithEqualityFn<UserStore>()(
       clearUserInfo: () => {
         set({ ...INITIAL_USER_STATE });
       },
-    })),
+    }),
     {
       name: 'user',
       storage: createJSONStorage(() => AsyncStorage),

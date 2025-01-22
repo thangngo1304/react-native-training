@@ -59,26 +59,26 @@ export const ProductDetailScreen = ({
     const cart = getCart;
     if (!cart) {
       createCart({ cartItems: [], userId });
-    } else {
-      const newCartItems = [...(cartItems || [])];
-
-      const itemExist = newCartItems.find(cartItem => {
-        const { product: productItem } = cartItem || {};
-        const { id: _id } = productItem || {};
-
-        return _id === id;
-      });
-
-      if (itemExist) {
-        itemExist.quantity = itemExist.quantity + 1;
-      } else {
-        newCartItems.push({ product: productDetails, quantity: 1 });
-      }
-
-      mutate({ cardId: cartId!, cartItems: newCartItems! });
-
-      navigation.navigate(SCREENS.CART);
     }
+
+    const newCartItems = [...(cartItems || [])];
+
+    const itemExist = newCartItems.find(cartItem => {
+      const { product: productItem } = cartItem || {};
+      const { id: _id } = productItem || {};
+
+      return _id === id;
+    });
+
+    if (itemExist) {
+      itemExist.quantity = itemExist.quantity + 1;
+    } else {
+      newCartItems.push({ product: productDetails, quantity: 1 });
+    }
+
+    mutate({ cardId: cartId!, cartItems: newCartItems! });
+
+    navigation.navigate(SCREENS.CART);
   }, [
     getCart,
     createCart,

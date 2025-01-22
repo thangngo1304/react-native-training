@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   productList: {
     gap: 10,
     paddingTop: 30,
-    paddingBottom: 256,
+    paddingBottom: 56,
     paddingHorizontal: 20,
   },
   columnWrapper: {

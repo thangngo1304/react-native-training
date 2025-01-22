@@ -6,7 +6,8 @@ export const styles = StyleSheet.create({
     backgroundColor: AppTheme.backgroundPrimary,
     borderBottomWidth: 1,
     borderColor: AppTheme.borderSecondary,
-    paddingVertical: 10,
-    marginBottom: 10,
+    paddingTop: 8,
+    paddingBottom: 12,
+    marginBottom: 12,
   },
 });

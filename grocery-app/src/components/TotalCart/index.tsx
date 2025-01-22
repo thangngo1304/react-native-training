@@ -16,7 +16,9 @@ export const TotalCart = ({ totalPrice, totalQuantity }: TTotalCart) => (
         Price Details
       </Text>
       <View style={styles.infoItem}>
-        <Text color={AppTheme.textSenary}>Price ({totalQuantity} item)</Text>
+        <Text color={AppTheme.textSenary}>
+          Price ({totalQuantity} {totalQuantity > 1 ? 'items' : 'item'})
+        </Text>
         <Text color={AppTheme.textSenary}>
           ${formatAmountNumber(totalPrice.toString())}
         </Text>
