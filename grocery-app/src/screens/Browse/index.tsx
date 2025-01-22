@@ -1,5 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  View,
+} from 'react-native';
 
 // Components
 import { Header, ProductCard, Text } from '@/components';
@@ -28,10 +33,18 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
     order: '',
     category: '',
   });
-  const { productData, isPending } = useGetProducts({
+  const {
+    productData,
+    isFetching,
+    isRefetching,
+    hasNextPage,
+    refresh,
+    fetchNextPage,
+  } = useGetProducts({
     searchProducts: searchQuery,
     category: filter.category,
     order: filter.order,
+    limit: 6,
   });
 
   const { cartItems } = getCart || {};
@@ -51,6 +64,12 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
   const handleNavigateCartScreen = useCallback(() => {
     navigation.navigate(SCREENS.CART);
   }, [navigation]);
+
+  const handleLoadMore = () => {
+    if (hasNextPage) {
+      fetchNextPage();
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -75,6 +94,20 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         keyExtractor={item => item.id}
         numColumns={2}
         showsVerticalScrollIndicator={false}
+        onEndReached={handleLoadMore}
+        refreshControl={
+          <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
+        }
+        ListFooterComponent={
+          isFetching ? (
+            <ActivityIndicator />
+          ) : (
+            <View>
+              <Text>end</Text>
+            </View>
+          )
+        }
+        refreshing={isFetching}
         renderItem={({ item }) => (
           <ProductCard
             id={item.id}
@@ -85,7 +118,7 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
           />
         )}
         ListEmptyComponent={
-          !isPending ? (
+          !isFetching ? (
             <Text variant="title" size="lg" style={styles.textWarning}>
               Sorry, there is no product matching the above name.
             </Text>

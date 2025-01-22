@@ -43,7 +43,6 @@ export const OrderHistoryScreen = ({ navigation }: OrderHistoryScreenProps) => {
 
   const handleNavigateCartScreen = () => {
     const cart = getCart;
-    console.log('cart', cart);
 
     if (!cart) {
       createCart({ cartItems: [], userId });

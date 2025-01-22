@@ -45,7 +45,6 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
 
   const handleNavigateCartScreen = () => {
     const cart = getCart;
-    console.log('cart', cart);
 
     if (!cart) {
       createCart({ cartItems: [], userId });

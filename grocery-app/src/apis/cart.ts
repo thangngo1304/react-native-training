@@ -18,7 +18,7 @@ interface CreateCartPayload {
 }
 
 export const useCreateCart = () => {
-  const token = authStore.getState().accessToken;
+  const token = authStore(state => state.accessToken);
 
   return useMutation<ICart, String, CreateCartPayload>({
     mutationFn: async ({ cartItems, userId }) => {
@@ -52,7 +52,7 @@ export const useCreateCart = () => {
 };
 
 export const useGetCart = () => {
-  const token = authStore.getState().accessToken;
+  const token = authStore(state => state.accessToken);
 
   const { data } = useQuery<ICart[]>({
     queryKey: [API_PATH.CART],
@@ -69,7 +69,7 @@ export const useGetCart = () => {
 
 export const usePatchCart = () => {
   const queryClient = useQueryClient();
-  const token = authStore.getState().accessToken;
+  const token = authStore(state => state.accessToken);
 
   return useMutation<
     ICartItem[],

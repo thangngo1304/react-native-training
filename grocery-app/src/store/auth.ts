@@ -12,9 +12,9 @@ import { AuthState, AuthStore } from '@/interfaces';
 
 export const INITIAL_AUTH_STATE: AuthState = {};
 
-export const authStore = createWithEqualityFn<AuthStore>()(
-  persist(
-    subscribeWithSelector(set => ({
+export const authStore = createWithEqualityFn(
+  persist<AuthStore>(
+    set => ({
       ...INITIAL_AUTH_STATE,
       setAccessToken: (token: string) => {
         set({ accessToken: token });
@@ -22,7 +22,7 @@ export const authStore = createWithEqualityFn<AuthStore>()(
       clearAccessToken: () => {
         set({ accessToken: undefined });
       },
-    })),
+    }),
     {
       name: 'auth',
       storage: createJSONStorage(() => AsyncStorage),
