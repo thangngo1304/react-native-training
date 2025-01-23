@@ -25,3 +25,28 @@ export const inputVariant: Record<InputVariant, TextStyle> = StyleSheet.create({
     fontSize: fontSizes.base,
   },
 });
+
+export const styles = StyleSheet.create({
+  groupInput: {
+    position: 'relative',
+  },
+  formInput: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 2,
+  },
+  rightIcon: {
+    position: 'absolute',
+    width: 25,
+    height: 25,
+    top: 15,
+    right: 15,
+  },
+  leftIcon: {
+    position: 'absolute',
+    width: 24,
+    height: 24,
+    top: 12,
+    left: 24,
+  },
+});
