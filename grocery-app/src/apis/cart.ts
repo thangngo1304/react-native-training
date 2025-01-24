@@ -73,7 +73,7 @@ export const usePatchCart = () => {
 
   return useMutation<
     ICartItem[],
-    String,
+    string,
     { cardId: string; cartItems: ICartItem[] }
   >({
     mutationFn: async ({ cardId, cartItems }) => {

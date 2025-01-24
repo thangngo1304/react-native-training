@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 
 // Apis
@@ -50,18 +50,20 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   );
 
   const handleNavigateCartScreen = () => {
-    const cart = getCart;
-
-    if (!cart) {
-      createCart({ cartItems: [], userId });
-    }
-
     navigation.navigate(SCREENS.CART);
   };
 
   const handleNavigateCategoryScreen = (selectCategory: string) => {
     navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
   };
+
+  useEffect(() => {
+    const cart = getCart;
+
+    if (!cart) {
+      createCart({ cartItems: [], userId });
+    }
+  }, [createCart, getCart, userId]);
 
   return (
     <View style={styles.container}>
