@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // Components
 import { Navigation } from './src/navigation';
+import Toast from 'react-native-toast-message';
 
 export const queryClient = new QueryClient({
   defaultOptions: {},
@@ -29,6 +30,7 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <Navigation />
+      <Toast />
     </QueryClientProvider>
   );
 };

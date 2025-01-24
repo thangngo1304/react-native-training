@@ -8,7 +8,7 @@ import { useGetCart, usePatchCart } from '@/apis';
 import { Button, CartItem, HeaderNested, TotalCart } from '@/components';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { SCREENS, SUCCESS_MESSAGES } from '@/constants';
 
 // Interface
 import { RootScreenNavigationProps } from '@/interfaces';
@@ -18,6 +18,7 @@ import { styles } from './styles';
 
 // Utils
 import { calculateTotalPrice, calculateTotalQuantity } from '@/utils';
+import Toast from 'react-native-toast-message';
 
 type ProductCartScreenProps = RootScreenNavigationProps<typeof SCREENS.CART>;
 
@@ -42,13 +43,28 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
         return id !== productId;
       });
 
-      mutate({ cardId: cartId!, cartItems: newCartItems! });
+      mutate(
+        { cardId: cartId!, cartItems: newCartItems! },
+        {
+          onSuccess: () => {
+            Toast.show({
+              type: 'success',
+              text1: 'Remove Success',
+              text2: SUCCESS_MESSAGES.DELETE_CART_ITEM,
+            });
+          },
+        },
+      );
     },
     [cartId, cartItems, mutate],
   );
 
   const handleCheckout = useCallback(async () => {
     mutate({ cardId: cartId!, cartItems: [] });
+    Toast.show({
+      type: 'success',
+      text1: 'Checkout success',
+    });
 
     navigation.navigate(SCREENS.HOME_TAB);
   }, [mutate, cartId, navigation]);

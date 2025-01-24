@@ -51,6 +51,7 @@ export const useGetProducts = (params?: GetProductParams) => {
     isFetchingNextPage,
     hasNextPage,
     isRefetching,
+    isPending,
     fetchNextPage,
   } = useInfiniteQuery({
     queryKey: [API_PATH.PRODUCT, order, category, searchProducts, limit],
@@ -70,6 +71,7 @@ export const useGetProducts = (params?: GetProductParams) => {
 
   return {
     productData,
+    isPending,
     isFetching,
     isFetchingNextPage,
     hasNextPage,

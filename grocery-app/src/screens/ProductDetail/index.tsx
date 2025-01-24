@@ -21,7 +21,7 @@ import {
 } from '@/components';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { SCREENS, SUCCESS_MESSAGES } from '@/constants';
 
 // Interface
 import { RootScreenNavigationProps } from '@/interfaces';
@@ -32,6 +32,7 @@ import { AppTheme } from '@/themes';
 // Style
 import { styles } from './styles';
 import { userStore } from '@/store';
+import Toast from 'react-native-toast-message';
 
 type ProductDetailSCreenProps = RootScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
@@ -44,8 +45,6 @@ export const ProductDetailScreen = ({
   const { id } = route.params;
   const { getCart } = useGetCart();
   const { mutate, isPending } = usePatchCart();
-  const { mutate: createCart } = useCreateCart();
-  const userId = userStore.getState().id;
 
   const { productDetails } = useGetProductDetails(id);
 
@@ -56,11 +55,6 @@ export const ProductDetailScreen = ({
   };
 
   const handleAddToCart = useCallback(async () => {
-    const cart = getCart;
-    if (!cart) {
-      createCart({ cartItems: [], userId });
-    }
-
     const newCartItems = [...(cartItems || [])];
 
     const itemExist = newCartItems.find(cartItem => {
@@ -76,20 +70,28 @@ export const ProductDetailScreen = ({
       newCartItems.push({ product: productDetails, quantity: 1 });
     }
 
-    mutate({ cardId: cartId!, cartItems: newCartItems! });
+    mutate(
+      { cardId: cartId!, cartItems: newCartItems! },
+      {
+        onSuccess: () => {
+          Toast.show({
+            type: 'success',
+            text1: 'Add product success',
+            text2: SUCCESS_MESSAGES.ADD_PRODUCT,
+          });
+        },
+        onError: err => {
+          Toast.show({
+            type: 'error',
+            text1: 'Add product failed',
+            text2: err,
+          });
+        },
+      },
+    );
 
     navigation.navigate(SCREENS.CART);
-  }, [
-    getCart,
-    createCart,
-    userId,
-    cartItems,
-    mutate,
-    cartId,
-    navigation,
-    id,
-    productDetails,
-  ]);
+  }, [cartItems, mutate, cartId, navigation, id, productDetails]);
 
   const {
     title,

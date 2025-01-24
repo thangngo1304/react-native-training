@@ -28,6 +28,7 @@ export const CategoryScreen = ({
 
   const { productData, isPending } = useGetProducts({
     category: category.toLowerCase(),
+    limit: 6,
   });
 
   const handleNavigateProductDetail = useCallback(

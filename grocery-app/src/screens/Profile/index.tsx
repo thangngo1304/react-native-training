@@ -30,7 +30,7 @@ type ProfileScreenProps = BottomTabNavigationProps<typeof SCREENS.PROFILE_TAB>;
 export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
   const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();
-  const userId = userStore.getState().id;
+  const userId = userStore(state => state.id);
 
   const { cartItems } = getCart || {};
 

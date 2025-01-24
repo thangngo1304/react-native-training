@@ -1,5 +1,5 @@
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 
 // Components
 import Text from '../Text';
@@ -11,7 +11,7 @@ import { AppTheme } from '@/themes';
 import { InputVariant } from '@/interfaces';
 
 // Styles
-import { inputVariant } from './styles';
+import { inputVariant, styles } from './styles';
 
 type TInputField = {
   placeHolder: string;
@@ -39,56 +39,46 @@ export const InputField = ({
   isError = false,
   onPress,
   onChangeText,
-}: TInputField) => (
-  <View style={styles.formInput}>
-    <View style={styles.groupInput}>
-      <TextInput
-        style={[inputVariant[variant]]}
-        onChangeText={onChangeText}
-        value={value}
-        placeholder={placeHolder}
-        placeholderTextColor={
-          variant === 'default' ? AppTheme.textPrimary : AppTheme.textSeptenary
-        }
-        autoCorrect={autoCorrect}
-        secureTextEntry={secureTextEntry}
-      />
-      {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
-      {rightIcon && (
-        <TouchableOpacity style={styles.rightIcon} onPress={onPress}>
-          {rightIcon}
-        </TouchableOpacity>
+}: TInputField) => {
+  const [isFocused, setIsFocused] = useState(false);
+
+  return (
+    <View style={styles.formInput}>
+      <View style={styles.groupInput}>
+        <TextInput
+          style={[
+            inputVariant[variant],
+            {
+              borderColor: isFocused
+                ? AppTheme.textSecondary
+                : AppTheme.textPrimary,
+            },
+          ]}
+          onChangeText={onChangeText}
+          value={value}
+          placeholder={placeHolder}
+          placeholderTextColor={
+            variant === 'default'
+              ? AppTheme.textBottomTab
+              : AppTheme.textSeptenary
+          }
+          autoCorrect={autoCorrect}
+          secureTextEntry={secureTextEntry}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+        />
+        {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
+        {rightIcon && (
+          <TouchableOpacity style={styles.rightIcon} onPress={onPress}>
+            {rightIcon}
+          </TouchableOpacity>
+        )}
+      </View>
+      {isError && (
+        <Text variant="error" size="xs">
+          {errorMessages}
+        </Text>
       )}
     </View>
-    {isError && (
-      <Text variant="error" size="xs">
-        {errorMessages}
-      </Text>
-    )}
-  </View>
-);
-
-const styles = StyleSheet.create({
-  groupInput: {
-    position: 'relative',
-  },
-  formInput: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 2,
-  },
-  rightIcon: {
-    position: 'absolute',
-    width: 25,
-    height: 25,
-    top: 15,
-    right: 15,
-  },
-  leftIcon: {
-    position: 'absolute',
-    width: 24,
-    height: 24,
-    top: 12,
-    left: 24,
-  },
-});
+  );
+};
