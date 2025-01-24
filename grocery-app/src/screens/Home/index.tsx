@@ -33,7 +33,7 @@ export const HomeScreen = ({ navigation }: THomeScreenProps) => {
   const { productData } = useGetProducts();
   const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();
-  const userId = userStore.getState().id;
+  const userId = userStore(state => state.id);
 
   const { cartItems } = getCart || {};
 

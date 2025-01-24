@@ -11,8 +11,8 @@ import { authStore, userStore } from '@/store';
 import { useMutation } from '@tanstack/react-query';
 
 export const useAuthSignup = () => {
-  const setAccessToken = authStore.getState().setAccessToken;
-  const setUserInfo = userStore.getState().setUserInfo;
+  const setAccessToken = authStore(state => state.setAccessToken);
+  const setUserInfo = userStore(state => state.setUserInfo);
 
   return useMutation<
     ResponseData<AuthRegisterResponse>,
@@ -39,8 +39,8 @@ export const useAuthSignup = () => {
 };
 
 export const useAuthLogin = () => {
-  const setAccessToken = authStore.getState().setAccessToken;
-  const setUserInfo = userStore.getState().setUserInfo;
+  const setAccessToken = authStore(state => state.setAccessToken);
+  const setUserInfo = userStore(state => state.setUserInfo);
 
   return useMutation<ResponseData<AuthLoginResponse>, string, AuthLoginPayload>(
     {

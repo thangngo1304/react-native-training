@@ -32,7 +32,7 @@ type OrderHistoryScreenProps = BottomTabNavigationProps<
 export const OrderHistoryScreen = ({ navigation }: OrderHistoryScreenProps) => {
   const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();
-  const userId = userStore.getState().id;
+  const userId = userStore(state => state.id);
 
   const { cartItems } = getCart || {};
 

@@ -45,7 +45,7 @@ export const ProductDetailScreen = ({
   const { getCart } = useGetCart();
   const { mutate, isPending } = usePatchCart();
   const { mutate: createCart } = useCreateCart();
-  const userId = userStore.getState().id;
+  const userId = userStore(state => state.id);
 
   const { productDetails } = useGetProductDetails(id);
 
