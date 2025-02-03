@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { DevSettings } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import Toast from 'react-native-toast-message';
 
 // Components
 import { Navigation } from './src/navigation';
-import Toast from 'react-native-toast-message';
 
 export const queryClient = new QueryClient({
   defaultOptions: {},

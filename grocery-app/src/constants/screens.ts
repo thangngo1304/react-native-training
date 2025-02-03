@@ -1,4 +1,5 @@
 export const SCREENS = {
+  BOARDING: 'Boarding',
   LOGIN: 'Login',
   SIGNUP: 'Signup',
   HOME_TAB: 'Home',

@@ -12,6 +12,7 @@ import {
 } from '@react-navigation/native-stack';
 
 export type AuthParamList = {
+  [SCREENS.BOARDING]: undefined;
   [SCREENS.LOGIN]: undefined;
   [SCREENS.SIGNUP]: undefined;
 };
