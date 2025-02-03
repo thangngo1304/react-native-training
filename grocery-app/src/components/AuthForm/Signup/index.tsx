@@ -170,7 +170,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
       </View>
 
       <NavLink
-        text="Have an account ?"
+        text="Have an account?"
         link="Sign in"
         onPress={() => navigate(SCREENS.LOGIN)}
       />
