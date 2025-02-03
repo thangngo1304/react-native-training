@@ -49,11 +49,6 @@ export const productCategory = [
 export const sortByPrice = [
   {
     id: 1,
-    title: 'Sort by Price',
-    value: '',
-  },
-  {
-    id: 2,
     title: 'Desc',
     value: 'desc',
   },
