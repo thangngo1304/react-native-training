@@ -98,15 +98,6 @@ export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
         refreshControl={
           <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
         }
-        ListFooterComponent={
-          isFetching ? (
-            <ActivityIndicator />
-          ) : (
-            <View>
-              <Text>end</Text>
-            </View>
-          )
-        }
         refreshing={isFetching}
         renderItem={({ item }) => (
           <ProductCard
