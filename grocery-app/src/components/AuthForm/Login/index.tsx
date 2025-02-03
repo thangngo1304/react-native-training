@@ -17,6 +17,7 @@ import { SCREENS } from '@/constants';
 
 // Style
 import { styles } from './styles';
+import { useController, useForm } from 'react-hook-form';
 
 interface AuthFormProps {
   error: string | null;
@@ -27,8 +28,17 @@ interface AuthFormProps {
 export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { control, handleSubmit } = useForm<IAuthParam>({
+    defaultValues: { email: '', password: '' },
+  });
+
+  const {
+    field: { value: email, onChange: setEmail },
+  } = useController({ name: 'email', control });
+
+  const {
+    field: { value: password, onChange: setPassword },
+  } = useController({ name: 'password', control });
 
   const [isShowPassword, onShowPassword] = useState(false);
 
@@ -65,7 +75,7 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
         <Button
           variant="primary"
           isLoading={isLoading}
-          onPress={() => onSubmit({ email, password })}>
+          onPress={handleSubmit(onSubmit)}>
           Login
         </Button>
       </View>

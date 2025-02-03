@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: AppTheme.backgroundTertiary,
+    backgroundColor: AppTheme.backgroundPrimary,
     height: '100%',
   },
 

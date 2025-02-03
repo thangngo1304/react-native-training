@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 16,
+    position: 'relative',
   },
   headerText: {
     width: '100%',
@@ -30,5 +31,10 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     color: AppTheme.textError,
     marginLeft: 15,
+  },
+  buttonIcon: {
+    position: 'absolute',
+    top: 30,
+    left: 16,
   },
 });
