@@ -11,5 +11,6 @@ export * from './Avatar';
 export * from './CartItem';
 export * from './TotalCart';
 export * from './ProfileItem';
+export * from './SlideItem';
 export { default as Header } from './Header';
 export { default as Text } from './Text';
