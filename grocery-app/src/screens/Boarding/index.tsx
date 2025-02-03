@@ -29,6 +29,8 @@ export const BoardingScreen = () => {
       <AppIntroSlider
         ref={slideRef}
         data={slides}
+        dotStyle={styles.dotStyle}
+        activeDotStyle={styles.activeDot}
         renderItem={({ item }) => (
           <SlideItem image={item.image} title={item.title} />
         )}

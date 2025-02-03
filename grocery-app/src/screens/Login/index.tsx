@@ -14,7 +14,7 @@ import { IAuthParam } from '@/interfaces';
 // Style
 import { styles } from './styles';
 import Toast from 'react-native-toast-message';
-import { SUCCESS_MESSAGES } from '@/constants';
+import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
 
 export const LoginScreen = () => {
   const { mutate, isPending, error } = useAuthLogin();
@@ -28,11 +28,11 @@ export const LoginScreen = () => {
           text2: SUCCESS_MESSAGES.LOGIN,
         });
       },
-      onError: err => {
+      onError: () => {
         Toast.show({
           type: 'error',
           text1: 'Login failed',
-          text2: err,
+          text2: ERROR_MESSAGES.AUTH_INCORRECT,
         });
       },
     });

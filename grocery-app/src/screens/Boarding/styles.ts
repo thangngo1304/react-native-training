@@ -21,4 +21,11 @@ export const styles = StyleSheet.create({
     color: AppTheme.textQuinary,
     textAlign: 'center',
   },
+  dotStyle: {
+    backgroundColor: AppTheme.backgroundBody,
+    opacity: 0.6,
+  },
+  activeDot: {
+    backgroundColor: AppTheme.backgroundBody,
+  },
 });

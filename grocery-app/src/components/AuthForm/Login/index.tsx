@@ -13,7 +13,7 @@ import { EyeIcon, EyeOffIcon } from '@/components/icons';
 import { AuthParamList, IAuthParam } from '@/interfaces';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { ERROR_MESSAGES, SCREENS } from '@/constants';
 
 // Style
 import { styles } from './styles';
@@ -68,7 +68,7 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
       </View>
       {error && (
         <Text size="sm" style={styles.error}>
-          {error}
+          {ERROR_MESSAGES.AUTH_INCORRECT}
         </Text>
       )}
       <View style={styles.button}>
