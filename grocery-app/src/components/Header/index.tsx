@@ -23,7 +23,7 @@ import { ICategory } from '@/interfaces';
 // Style
 import { styles } from './styles';
 
-type THeaderProps = {
+type HeaderProps = {
   title: string;
   totalQuantity: number;
   optionSort?: ICategory[];
@@ -47,7 +47,7 @@ const HeaderComponent = ({
   onSelect,
   onCategorySelect,
   onNavigate,
-}: THeaderProps) => {
+}: HeaderProps) => {
   const handleSearch = (value: string) => {
     onChangeText && onChangeText(value);
   };

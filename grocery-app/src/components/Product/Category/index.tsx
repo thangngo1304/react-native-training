@@ -3,7 +3,6 @@ import {
   FlatList,
   ImageBackground,
   TouchableOpacity,
-  View,
 } from 'react-native';
 import { memo } from 'react';
 

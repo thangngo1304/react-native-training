@@ -13,7 +13,7 @@ import { InputVariant } from '@/interfaces';
 // Styles
 import { inputVariant, styles } from './styles';
 
-type TInputField = {
+type InputFieldProps = {
   placeHolder: string;
   variant?: InputVariant;
   value?: string;
@@ -39,7 +39,7 @@ export const InputField = ({
   isError = false,
   onPress,
   onChangeText,
-}: TInputField) => {
+}: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
 
   return (

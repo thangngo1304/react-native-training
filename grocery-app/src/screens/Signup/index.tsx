@@ -1,19 +1,20 @@
-import { StyleSheet, View } from 'react-native';
+import Toast from 'react-native-toast-message';
+import { View } from 'react-native';
 
 // Apis
 import { useAuthSignup } from '@/apis';
 
+// Constants
+import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
+
 // Components
 import { SignupForm } from '@/components';
 
-// Themes
-import { styles } from './styles';
-
 // Interface
 import { ISignupParam } from '@/interfaces';
-import Toast from 'react-native-toast-message';
-import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
-import { userStore } from '@/store';
+
+// Styles
+import { styles } from './styles';
 
 export const SignupScreen = () => {
   const { mutate, isPending } = useAuthSignup();

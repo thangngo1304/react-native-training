@@ -1,7 +1,15 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
+
+// Components
 import Text from '../Text';
-import { AppTheme } from '@/themes';
+
+// Utils
 import { formatAmountNumber } from '@/utils';
+
+// Themes
+import { AppTheme } from '@/themes';
+
+// Styles
 import { styles } from './styles';
 
 type TTotalCart = {

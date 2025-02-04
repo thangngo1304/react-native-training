@@ -1,11 +1,19 @@
-import { View } from 'react-native';
-import { Button, SlideItem } from '@/components';
-import { styles } from './styles';
-import AppIntroSlider from 'react-native-app-intro-slider';
-import { SCREENS, slides } from '@/constants';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { AuthParamList } from '@/interfaces';
 import { useRef, useState } from 'react';
+import { View } from 'react-native';
+import AppIntroSlider from 'react-native-app-intro-slider';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+
+// Components
+import { Button, SlideItem } from '@/components';
+
+// Constants
+import { SCREENS, slides } from '@/constants';
+
+// Interfaces
+import { AuthParamList } from '@/interfaces';
+
+// Styles
+import { styles } from './styles';
 
 export const BoardingScreen = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
