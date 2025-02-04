@@ -27,9 +27,9 @@ import { calculateTotalQuantity } from '@/utils';
 // Style
 import { styles } from './styles';
 
-type THomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
+type HomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
 
-export const HomeScreen = ({ navigation }: THomeScreenProps) => {
+export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const { productData } = useGetProducts();
   const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();

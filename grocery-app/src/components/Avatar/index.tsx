@@ -2,12 +2,12 @@ import { View } from 'react-native';
 import Text from '../Text';
 import { styles } from './styles';
 
-type TAvatarProps = {
+type AvatarProps = {
   title: string;
   color: string;
 };
 
-export const Avatar = ({ title, color }: TAvatarProps) => (
+export const Avatar = ({ title, color }: AvatarProps) => (
   <View style={styles.wrapper}>
     <View style={styles.avatar}>
       <Text variant="heading" size="xl">

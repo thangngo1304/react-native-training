@@ -1,9 +1,15 @@
+import { ScrollView, View } from 'react-native';
+
+// Components
 import { Button } from '@/components/Button';
 import Text from '@/components/Text';
-import { ScrollView, View } from 'react-native';
 import { ProductCard } from '../ProductCard';
-import { styles } from './styles';
+
+// Interfaces
 import { Product } from '@/interfaces';
+
+// Styles
+import { styles } from './styles';
 
 type TProductOverviewProps = {
   title: string;

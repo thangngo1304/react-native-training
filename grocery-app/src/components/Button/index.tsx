@@ -8,7 +8,7 @@ import {
 import { buttonBaseStyles, buttonSizes, buttonStyles } from './styles';
 import { ButtonSize, ButtonVariant } from '@/interfaces';
 
-type TButtonProps = PropsWithChildren<PressableProps> & {
+type ButtonProps = PropsWithChildren<PressableProps> & {
   variant?: ButtonVariant;
   sizes?: ButtonSize;
   isLoading?: boolean;
@@ -20,7 +20,7 @@ export const Button = ({
   isLoading,
   children,
   ...rest
-}: TButtonProps) => {
+}: ButtonProps) => {
   return (
     <Pressable
       style={[

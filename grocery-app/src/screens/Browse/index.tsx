@@ -24,9 +24,9 @@ import { calculateTotalQuantity } from '@/utils';
 // style
 import { styles } from './styles';
 
-type TBrowseScreenProps = BottomTabNavigationProps<typeof SCREENS.BROWSE_TAB>;
+type BrowseScreenProps = BottomTabNavigationProps<typeof SCREENS.BROWSE_TAB>;
 
-export const BrowseScreen = ({ navigation }: TBrowseScreenProps) => {
+export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
   const [searchQuery, setSearchQuery] = useState('');
   const { getCart } = useGetCart();
   const [filter, setFilter] = useState({

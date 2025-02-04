@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import Toast from 'react-native-toast-message';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 
 // API
@@ -31,8 +32,6 @@ import { AppTheme } from '@/themes';
 
 // Style
 import { styles } from './styles';
-import { userStore } from '@/store';
-import Toast from 'react-native-toast-message';
 
 type ProductDetailSCreenProps = RootScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL

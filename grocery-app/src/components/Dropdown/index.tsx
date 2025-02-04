@@ -10,7 +10,7 @@ import { ICategory } from '@/interfaces';
 // Styles
 import { styles } from './styles';
 
-type TDropdownProps = {
+type DropdownProps = {
   defaultValue: string;
   options?: ICategory[];
   rightIcon?: ReactNode;
@@ -24,7 +24,7 @@ export const Dropdown = ({
   rightIcon,
   isDisabled,
   onSelect,
-}: TDropdownProps) => {
+}: DropdownProps) => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 

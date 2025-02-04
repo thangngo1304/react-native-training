@@ -1,6 +1,5 @@
-import { useCallback } from 'react';
-// import Config from 'react-native-config';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 // Apis
 import { useAuthLogin } from '@/apis';
@@ -8,13 +7,14 @@ import { useAuthLogin } from '@/apis';
 // Components
 import { LoginForm } from '@/components';
 
+// Constants
+import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
+
 // Interfaces
 import { IAuthParam } from '@/interfaces';
 
 // Style
 import { styles } from './styles';
-import Toast from 'react-native-toast-message';
-import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
 
 export const LoginScreen = () => {
   const { mutate, isPending, error } = useAuthLogin();

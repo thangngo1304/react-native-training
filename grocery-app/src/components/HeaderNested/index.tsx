@@ -7,12 +7,12 @@ import Text from '../Text';
 // Styles
 import { styles } from './styles';
 
-type THeaderNested = {
+type HeaderNestedProps = {
   title: string;
   onNavigateBack: () => void;
 };
 
-export const HeaderNested = ({ title, onNavigateBack }: THeaderNested) => (
+export const HeaderNested = ({ title, onNavigateBack }: HeaderNestedProps) => (
   <View style={styles.wrapper}>
     <Pressable
       onPress={() => onNavigateBack()}

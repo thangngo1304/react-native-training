@@ -4,7 +4,7 @@ import Text from '../Text';
 import { useCallback } from 'react';
 import { styles } from './styles';
 
-type CartItem = {
+type CartItemProps = {
   id?: string;
   title?: string;
   image?: string;
@@ -20,7 +20,7 @@ export const CartItem = ({
   image,
   quantity,
   onRemove,
-}: CartItem) => {
+}: CartItemProps) => {
   const handleRemoveItem = useCallback(() => {
     onRemove && onRemove(id as string);
   }, [id, onRemove]);

@@ -1,10 +1,16 @@
 import { Image, TouchableOpacity, View } from 'react-native';
+
+// Components
 import Text from '../../Text';
 import { textSizes } from '../../Text/styles';
+
+// Themes
 import { AppTheme } from '@/themes';
+
+// Styles
 import { styles } from './styles';
 
-type TProductCardProps = {
+type ProductCardProps = {
   id: string;
   title: string;
   price: number;
@@ -18,7 +24,7 @@ export const ProductCard = ({
   title,
   price,
   onNavigation,
-}: TProductCardProps) => (
+}: ProductCardProps) => (
   <View style={[styles.wrapper]}>
     <TouchableOpacity key={title} onPress={() => onNavigation(id)}>
       <Image
