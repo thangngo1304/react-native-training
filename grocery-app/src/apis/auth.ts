@@ -2,7 +2,7 @@ import { API_PATH } from '@/constants';
 import {
   AuthLoginPayload,
   AuthLoginResponse,
-  AuthRegisterPayload,
+  User,
   AuthRegisterResponse,
   ResponseData,
 } from '@/interfaces';
@@ -14,11 +14,7 @@ export const useAuthSignup = () => {
   const setAccessToken = authStore(state => state.setAccessToken);
   const setUserInfo = userStore(state => state.setUserInfo);
 
-  return useMutation<
-    ResponseData<AuthRegisterResponse>,
-    string,
-    AuthRegisterPayload
-  >({
+  return useMutation<ResponseData<AuthRegisterResponse>, string, User>({
     mutationFn: async payload => {
       const { email, firstName, lastName, password } = payload;
 

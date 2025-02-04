@@ -3,12 +3,7 @@ import Toast from 'react-native-toast-message';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 
 // API
-import {
-  useCreateCart,
-  useGetCart,
-  useGetProductDetails,
-  usePatchCart,
-} from '@/apis';
+import { useGetCart, useGetProductDetails, usePatchCart } from '@/apis';
 
 // Components
 import {
@@ -32,6 +27,7 @@ import { AppTheme } from '@/themes';
 
 // Style
 import { styles } from './styles';
+import { userStore } from '@/store';
 
 type ProductDetailSCreenProps = RootScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
@@ -43,18 +39,19 @@ export const ProductDetailScreen = ({
 }: ProductDetailSCreenProps) => {
   const { id } = route.params;
   const { getCart } = useGetCart();
-  const { mutate, isPending } = usePatchCart();
+  const { mutate: updateCart, isPending } = usePatchCart();
+  const userId = userStore(state => state.id);
 
   const { productDetails } = useGetProductDetails(id);
-
-  const { id: cartId, cartItems } = getCart || {};
+  console.log('getCart', getCart);
 
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
   const handleAddToCart = useCallback(async () => {
-    const newCartItems = [...(cartItems || [])];
+    const currentCartItems = getCart?.cartItems || [];
+    const newCartItems = [...(currentCartItems || [])];
 
     const itemExist = newCartItems.find(cartItem => {
       const { product: productItem } = cartItem || {};
@@ -69,8 +66,10 @@ export const ProductDetailScreen = ({
       newCartItems.push({ product: productDetails, quantity: 1 });
     }
 
-    mutate(
-      { cardId: cartId!, cartItems: newCartItems! },
+    console.log('userId', userId);
+
+    updateCart(
+      { userId: userId!, cartItems: newCartItems! },
       {
         onSuccess: () => {
           Toast.show({
@@ -90,7 +89,7 @@ export const ProductDetailScreen = ({
     );
 
     navigation.navigate(SCREENS.CART);
-  }, [cartItems, mutate, cartId, navigation, id, productDetails]);
+  }, [getCart, userId, updateCart, navigation, id, productDetails]);
 
   const {
     title,

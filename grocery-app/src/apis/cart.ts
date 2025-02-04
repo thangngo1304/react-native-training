@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { APIs } from '@/services';
 
 // Store
-import { authStore } from '@/store';
+import { authStore, userStore } from '@/store';
 
 // Constants
 import { API_PATH } from '@/constants';
@@ -15,13 +15,15 @@ import { ICart, ICartItem } from '@/interfaces';
 interface CreateCartPayload {
   cartItems: ICartItem[];
   userId: string;
+  token: string;
 }
 
 export const useCreateCart = () => {
-  const token = authStore(state => state.accessToken);
-
   return useMutation<ICart, String, CreateCartPayload>({
-    mutationFn: async ({ cartItems, userId }) => {
+    mutationFn: async ({ cartItems, userId, token }) => {
+      console.log('cartItems2', cartItems);
+      console.log('userId2', userId);
+      console.log('token2', token);
       if (!userId) {
         throw new Error('User ID is missing');
       }
@@ -33,6 +35,7 @@ export const useCreateCart = () => {
       const payload = {
         cartItems,
         userId,
+        token,
       };
 
       const response = await APIs.post<ICart>(API_PATH.CART, {
@@ -53,17 +56,18 @@ export const useCreateCart = () => {
 
 export const useGetCart = () => {
   const token = authStore(state => state.accessToken);
+  const userId = userStore(state => state.id);
 
-  const { data } = useQuery<ICart[]>({
+  const { data } = useQuery<ICart>({
     queryKey: [API_PATH.CART],
     queryFn: async () =>
-      await APIs.get<ICart[]>(API_PATH.CART, {
+      await APIs.get<ICart>(`${API_PATH.CART}/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       }),
   });
 
   return {
-    getCart: data?.[0],
+    getCart: data,
   };
 };
 
@@ -74,11 +78,11 @@ export const usePatchCart = () => {
   return useMutation<
     ICartItem[],
     string,
-    { cardId: string; cartItems: ICartItem[] }
+    { userId: string; cartItems: ICartItem[] }
   >({
-    mutationFn: async ({ cardId, cartItems }) => {
+    mutationFn: async ({ userId, cartItems }) => {
       const response = await APIs.patch<ICartItem[]>(
-        `${API_PATH.CART}/${cardId}`,
+        `${API_PATH.CART}/${userId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
           data: { cartItems },
