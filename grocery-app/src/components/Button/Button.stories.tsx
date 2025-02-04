@@ -11,8 +11,42 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Basic: Story = {
+export const Primary: Story = {
   args: {
-    children: 'Hello World',
+    children: 'Contact',
+    variant: 'primary',
+    onPress: () => {},
+  },
+};
+
+export const Secondary: Story = {
+  args: {
+    children: 'Contact',
+    variant: 'secondary',
+    onPress: () => {},
+  },
+};
+
+export const Tertiary: Story = {
+  args: {
+    children: 'Contact',
+    variant: 'tertiary',
+    onPress: () => {},
+  },
+};
+
+export const Quaternary: Story = {
+  args: {
+    children: 'Contact',
+    variant: 'quaternary',
+    onPress: () => {},
+  },
+};
+
+export const Quinary: Story = {
+  args: {
+    children: 'Contact',
+    variant: 'quinary',
+    onPress: () => {},
   },
 };
