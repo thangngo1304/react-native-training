@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 
 // Apis
-import { useCreateCart, useGetCart, useGetProducts } from '@/apis';
+import { useGetCart, useGetProducts } from '@/apis';
 
 // Components
 import {
@@ -18,9 +18,6 @@ import { SCREENS } from '@/constants';
 // Interface
 import { BottomTabNavigationProps } from '@/interfaces';
 
-// Store
-import { userStore } from '@/store';
-
 // Utils
 import { calculateTotalQuantity } from '@/utils';
 
@@ -31,9 +28,7 @@ type HomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
 
 export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const { productData } = useGetProducts();
-  const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();
-  const userId = userStore(state => state.id);
 
   const { cartItems } = getCart || {};
 
@@ -56,14 +51,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const handleNavigateCategoryScreen = (selectCategory: string) => {
     navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
   };
-
-  useEffect(() => {
-    const cart = getCart;
-
-    if (!cart) {
-      createCart({ cartItems: [], userId });
-    }
-  }, [createCart, getCart, userId]);
 
   return (
     <View style={styles.container}>

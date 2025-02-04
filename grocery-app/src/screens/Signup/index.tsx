@@ -2,7 +2,7 @@ import Toast from 'react-native-toast-message';
 import { View } from 'react-native';
 
 // Apis
-import { useAuthSignup } from '@/apis';
+import { useAuthSignup, useCreateCart } from '@/apis';
 
 // Constants
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
@@ -17,25 +17,21 @@ import { ISignupParam } from '@/interfaces';
 import { styles } from './styles';
 
 export const SignupScreen = () => {
-  const { mutate, isPending } = useAuthSignup();
+  const { mutateAsync: createUser, isPending } = useAuthSignup();
+  const { mutateAsync: createCart } = useCreateCart();
 
-  const handleSubmit = (value: ISignupParam) => {
-    mutate(value, {
-      onSuccess: () => {
-        Toast.show({
-          type: 'success',
-          text1: 'Register success',
-          text2: SUCCESS_MESSAGES.REGISTER,
-        });
-      },
-      onError: () => {
-        Toast.show({
-          type: 'error',
-          text1: 'Register failed',
-          text2: ERROR_MESSAGES.EMAIL_EXIST,
-        });
-      },
-    });
+  const handleSubmit = async (value: ISignupParam) => {
+    try {
+      const response = await createUser(value);
+
+      await createCart({
+        cartItems: [],
+        userId: response.user.id!,
+        token: response.accessToken,
+      });
+    } catch (error) {
+      console.log('signup fail', error);
+    }
   };
 
   return (

@@ -3,6 +3,7 @@ export interface IAuthParam {
   password: string;
 }
 export interface ISignupParam {
+  id: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -40,10 +41,7 @@ export type AuthLoginResponse = {
   accessToken: string;
 };
 
-export type AuthRegisterPayload = Omit<User, 'id'>;
-
-export type AuthRegisterResponse = Omit<AuthRegisterPayload, 'password'>;
-
+export type AuthRegisterResponse = Omit<User, 'password'>;
 
 export type AuthState = {
   accessToken?: string;
