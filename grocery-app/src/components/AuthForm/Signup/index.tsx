@@ -116,13 +116,19 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
       <View style={styles.formInput}>
         <InputField
           placeHolder="Last name"
-          onChangeText={firstNameField.onChange}
+          onChangeText={value => {
+            firstNameField.onChange(value);
+            clearErrors('firstName');
+          }}
           isError={!!errors.firstName}
           errorMessages={errors?.firstName?.message}
         />
         <InputField
           placeHolder="Last name"
-          onChangeText={lastNameField.onChange}
+          onChangeText={value => {
+            lastNameField.onChange(value);
+            clearErrors('lastName');
+          }}
           isError={!!errors.lastName}
           errorMessages={errors?.lastName?.message}
         />
@@ -139,7 +145,10 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
         <InputField
           placeHolder="Password"
           value={passwordField.value}
-          onChangeText={passwordField.onChange}
+          onChangeText={value => {
+            passwordField.onChange(value);
+            clearErrors('password');
+          }}
           rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
           onPress={() => setShowPassword(prev => !prev)}
           isError={!!errors.password}
@@ -150,7 +159,10 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
         <InputField
           placeHolder="Confirm password"
           value={confirmPasswordField.value}
-          onChangeText={confirmPasswordField.onChange}
+          onChangeText={value => {
+            confirmPasswordField.onChange(value);
+            clearErrors('confirmPassword');
+          }}
           rightIcon={isShowConfirmPassword ? <EyeOffIcon /> : <EyeIcon />}
           onPress={() => setShowConfirmPassword(prev => !prev)}
           isError={!!errors.confirmPassword}

@@ -25,6 +25,8 @@ type InputFieldProps = {
   isError?: boolean;
   onChangeText: (value: string) => void;
   onPress?: () => void;
+  onBlur?: () => void;
+  onFocus?: () => void;
 };
 
 export const InputField = ({
@@ -39,8 +41,20 @@ export const InputField = ({
   isError = false,
   onPress,
   onChangeText,
+  onBlur,
+  onFocus,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
+
+  const handleFocus = () => {
+    onFocus && onFocus();
+    setIsFocused(true);
+  };
+
+  const handleBlur = () => {
+    onBlur && onBlur();
+    setIsFocused(false);
+  };
 
   return (
     <View style={styles.formInput}>
@@ -64,8 +78,8 @@ export const InputField = ({
           }
           autoCorrect={autoCorrect}
           secureTextEntry={secureTextEntry}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         />
         {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
         {rightIcon && (
