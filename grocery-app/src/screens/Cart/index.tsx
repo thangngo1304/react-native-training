@@ -8,6 +8,9 @@ import { useGetCart, usePatchCart } from '@/apis';
 // Components
 import { Button, CartItem, HeaderNested, TotalCart } from '@/components';
 
+// Store
+import { userStore } from '@/store';
+
 // Constants
 import { SCREENS, SUCCESS_MESSAGES } from '@/constants';
 
@@ -25,8 +28,9 @@ type ProductCartScreenProps = RootScreenNavigationProps<typeof SCREENS.CART>;
 export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
   const { getCart } = useGetCart();
   const { mutate, isPending } = usePatchCart();
+  const userId = userStore(state => state.id);
 
-  const { id: cartId, cartItems } = getCart || {};
+  const { cartItems } = getCart || {};
 
   const totalPrice = useMemo(() => calculateTotalPrice(cartItems), [cartItems]);
   const totalQuantity = useMemo(
@@ -44,7 +48,7 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
       });
 
       mutate(
-        { cardId: cartId!, cartItems: newCartItems! },
+        { userId: userId!, cartItems: newCartItems! },
         {
           onSuccess: () => {
             Toast.show({
@@ -56,18 +60,18 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
         },
       );
     },
-    [cartId, cartItems, mutate],
+    [userId, cartItems, mutate],
   );
 
   const handleCheckout = useCallback(async () => {
-    mutate({ cardId: cartId!, cartItems: [] });
+    mutate({ userId: userId!, cartItems: [] });
     Toast.show({
       type: 'success',
       text1: 'Checkout success',
     });
 
     navigation.navigate(SCREENS.HOME_TAB);
-  }, [mutate, cartId, navigation]);
+  }, [mutate, userId, navigation]);
 
   const handleNavigateBack = () => {
     navigation.goBack();

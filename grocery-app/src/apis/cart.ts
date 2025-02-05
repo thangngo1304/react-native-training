@@ -21,9 +21,6 @@ interface CreateCartPayload {
 export const useCreateCart = () => {
   return useMutation<ICart, String, CreateCartPayload>({
     mutationFn: async ({ cartItems, userId, token }) => {
-      console.log('cartItems2', cartItems);
-      console.log('userId2', userId);
-      console.log('token2', token);
       if (!userId) {
         throw new Error('User ID is missing');
       }

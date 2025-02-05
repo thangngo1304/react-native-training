@@ -43,7 +43,6 @@ export const ProductDetailScreen = ({
   const userId = userStore(state => state.id);
 
   const { productDetails } = useGetProductDetails(id);
-  console.log('getCart', getCart);
 
   const handleNavigateBack = () => {
     navigation.goBack();
@@ -65,8 +64,6 @@ export const ProductDetailScreen = ({
     } else {
       newCartItems.push({ product: productDetails, quantity: 1 });
     }
-
-    console.log('userId', userId);
 
     updateCart(
       { userId: userId!, cartItems: newCartItems! },
