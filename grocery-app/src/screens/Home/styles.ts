@@ -5,5 +5,6 @@ export const styles = StyleSheet.create({
   container: {
     paddingBottom: 172,
     backgroundColor: AppTheme.backgroundTertiary,
+    height: '100%',
   },
 });
