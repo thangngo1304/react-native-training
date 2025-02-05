@@ -29,8 +29,18 @@ export const SignupScreen = () => {
         userId: response.user.id!,
         token: response.accessToken,
       });
+
+      Toast.show({
+        type: 'success',
+        text1: 'Register success',
+        text2: SUCCESS_MESSAGES.REGISTER,
+      });
     } catch (error) {
-      console.log('signup fail', error);
+      Toast.show({
+        type: 'error',
+        text1: 'Register failed',
+        text2: ERROR_MESSAGES.EMAIL_EXIST,
+      });
     }
   };
 
