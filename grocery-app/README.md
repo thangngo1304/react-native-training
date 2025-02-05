@@ -6,6 +6,27 @@ This document will overview about estimation for [React Native Practice](https:/
 
 [grocery-marketplace-tradly](https://www.figma.com/design/x8oflLHeEVJwgiFkV9H8vD/grocery-marketplace-tradly.app-(Copy)?node-id=0-4279&t=jhufM4x9Q6RJoMaV-0)
 
+## Editor
+
+Visual studio code
+
+## Target
+
+- Be able to setting up the development environment
+- Get familiar and understand the core building blocks of React Native and get the point of how to build a mobile application with them
+- Understand navigation in React Native application
+- Get familiar with the way to debug a React Native application
+
+## Technical stack
+
+- React v18.2.0
+- ReactNative v0.74.1
+- TypesScript v5.0.4
+- ReactNavigation v6.1.17
+ReactHookForm v7.54.2
+Zustand v4.5.4
+ReactQuery v5.51.15
+
 ## Getting Started
 
 To get started with this boilerplate, follow the instructions below.

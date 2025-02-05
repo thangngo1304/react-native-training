@@ -2,7 +2,9 @@ import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Keyboard,
   RefreshControl,
+  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 
@@ -89,6 +91,7 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
       />
       <FlatList
         data={productData}
+        keyboardShouldPersistTaps={true}
         contentContainerStyle={styles.productList}
         columnWrapperStyle={styles.columnWrapper}
         keyExtractor={item => item.id}

@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import Toast from 'react-native-toast-message';
 
 // Apis
@@ -36,11 +36,18 @@ export const LoginScreen = () => {
         });
       },
     });
+    Keyboard.dismiss();
   };
 
   return (
-    <View style={styles.container}>
-      <LoginForm onSubmit={handleSubmit} error={error} isLoading={isPending} />
-    </View>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      <View style={styles.container}>
+        <LoginForm
+          onSubmit={handleSubmit}
+          error={error}
+          isLoading={isPending}
+        />
+      </View>
+    </TouchableWithoutFeedback>
   );
 };
