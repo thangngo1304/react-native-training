@@ -1,14 +1,10 @@
-# React Native Boilerplate
+# Grocery App
 
-Welcome to the React Native Boilerplate! This boilerplate is designed to help you kickstart your React Native project with a solid foundation and best practices.
+This document will overview about estimation for [React Native Practice](https://docs.google.com/document/d/1WaelbjHdvyiD4BYiDJzfUwtEbIG6Uco3/edit). This practice will build a Grocery app.
 
-## Table of Contents
+## Design
 
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Features](#features)
-- [Folder Structure](#folder-structure)
-- [Usage](#usage)
+[grocery-marketplace-tradly](https://www.figma.com/design/x8oflLHeEVJwgiFkV9H8vD/grocery-marketplace-tradly.app-(Copy)?node-id=0-4279&t=jhufM4x9Q6RJoMaV-0)
 
 ## Getting Started
 
