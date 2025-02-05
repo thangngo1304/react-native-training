@@ -1,5 +1,5 @@
 import Toast from 'react-native-toast-message';
-import { View } from 'react-native';
+import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 
 // Apis
 import { useAuthSignup, useCreateCart } from '@/apis';
@@ -42,11 +42,14 @@ export const SignupScreen = () => {
         text2: ERROR_MESSAGES.EMAIL_EXIST,
       });
     }
+    Keyboard.dismiss();
   };
 
   return (
-    <View style={styles.container}>
-      <SignupForm onSubmit={handleSubmit} isLoading={isPending} />
-    </View>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      <View style={styles.container}>
+        <SignupForm onSubmit={handleSubmit} isLoading={isPending} />
+      </View>
+    </TouchableWithoutFeedback>
   );
 };
