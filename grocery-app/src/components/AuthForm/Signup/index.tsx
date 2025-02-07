@@ -49,36 +49,6 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
     },
   });
 
-  const { field: firstNameField } = useController({
-    name: 'firstName',
-    control,
-    rules: AUTH_SCHEMA.NAME,
-  });
-
-  const { field: lastNameField } = useController({
-    name: 'lastName',
-    control,
-    rules: AUTH_SCHEMA.NAME,
-  });
-
-  const { field: emailField } = useController({
-    name: 'email',
-    control,
-    rules: AUTH_SCHEMA.EMAIL,
-  });
-
-  const { field: passwordField } = useController({
-    name: 'password',
-    control,
-    rules: AUTH_SCHEMA.PASSWORD,
-  });
-
-  const { field: confirmPasswordField } = useController({
-    name: 'confirmPassword',
-    control,
-    rules: AUTH_SCHEMA.CONFIRM_PASSWORD,
-  });
-
   const [isShowPassword, setShowPassword] = useState(false);
   const [isShowConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -116,39 +86,37 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
       <View style={styles.formInput}>
         <InputField
           placeHolder="Last name"
-          onChangeText={value => {
-            firstNameField.onChange(value);
-            clearErrors('firstName');
-          }}
+          control={control}
+          clearErrors={clearErrors}
+          name="firstName"
+          rules={AUTH_SCHEMA.NAME}
           isError={!!errors.firstName}
           errorMessages={errors?.firstName?.message}
         />
         <InputField
           placeHolder="Last name"
-          onChangeText={value => {
-            lastNameField.onChange(value);
-            clearErrors('lastName');
-          }}
+          control={control}
+          name="lastName"
+          clearErrors={clearErrors}
+          rules={AUTH_SCHEMA.NAME}
           isError={!!errors.lastName}
           errorMessages={errors?.lastName?.message}
         />
         <InputField
           placeHolder="Email/Mobile Number"
-          value={emailField.value.toLowerCase()}
-          onChangeText={value => {
-            emailField.onChange(value.trim());
-            clearErrors('email');
-          }}
+          control={control}
+          name="email"
+          clearErrors={clearErrors}
+          rules={AUTH_SCHEMA.EMAIL}
           isError={!!errors?.email}
           errorMessages={errors?.email?.message}
         />
         <InputField
           placeHolder="Password"
-          value={passwordField.value}
-          onChangeText={value => {
-            passwordField.onChange(value);
-            clearErrors('password');
-          }}
+          control={control}
+          name="password"
+          clearErrors={clearErrors}
+          rules={AUTH_SCHEMA.PASSWORD}
           rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
           onPress={() => setShowPassword(prev => !prev)}
           isError={!!errors.password}
@@ -158,11 +126,10 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
         />
         <InputField
           placeHolder="Confirm password"
-          value={confirmPasswordField.value}
-          onChangeText={value => {
-            confirmPasswordField.onChange(value);
-            clearErrors('confirmPassword');
-          }}
+          control={control}
+          name="confirmPassword"
+          clearErrors={clearErrors}
+          rules={AUTH_SCHEMA.CONFIRM_PASSWORD}
           rightIcon={isShowConfirmPassword ? <EyeOffIcon /> : <EyeIcon />}
           onPress={() => setShowConfirmPassword(prev => !prev)}
           isError={!!errors.confirmPassword}
