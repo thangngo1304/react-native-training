@@ -1,5 +1,5 @@
-import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
-import { ReactNode, useState } from 'react';
+import { TextInput, TouchableOpacity, View } from 'react-native';
+import { ReactNode, useCallback, useState } from 'react';
 
 // Components
 import Text from '../Text';
@@ -12,18 +12,19 @@ import { InputVariant } from '@/interfaces';
 
 // Styles
 import { inputVariant, styles } from './styles';
+import { EyeIcon, EyeOffIcon } from '../icons';
 
 type InputFieldProps = {
   placeHolder: string;
-  variant?: InputVariant;
   value?: string;
+  variant?: InputVariant;
   errorMessages?: string;
   rightIcon?: ReactNode;
   leftIcon?: ReactNode;
   autoCorrect?: boolean;
   secureTextEntry?: boolean;
   isError?: boolean;
-  onChangeText: (value: string) => void;
+  onChangeText?: (value: string) => void;
   onPress?: () => void;
   onBlur?: () => void;
   onFocus?: () => void;
@@ -31,12 +32,12 @@ type InputFieldProps = {
 
 export const InputField = ({
   placeHolder,
-  variant = 'default',
   value,
+  variant = 'default',
   autoCorrect,
   rightIcon,
   leftIcon,
-  secureTextEntry,
+  secureTextEntry = false,
   errorMessages,
   isError = false,
   onPress,
@@ -45,6 +46,7 @@ export const InputField = ({
   onFocus,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
+  const [isShowPassword, setIsShowPassword] = useState(!secureTextEntry);
 
   const handleFocus = () => {
     onFocus && onFocus();
@@ -77,15 +79,23 @@ export const InputField = ({
               : AppTheme.textSeptenary
           }
           autoCorrect={autoCorrect}
-          secureTextEntry={secureTextEntry}
+          secureTextEntry={!isShowPassword}
           onFocus={handleFocus}
           onBlur={handleBlur}
         />
         {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
-        {rightIcon && (
-          <TouchableOpacity style={styles.rightIcon} onPress={onPress}>
-            {rightIcon}
+        {secureTextEntry ? (
+          <TouchableOpacity
+            style={styles.rightIcon}
+            onPress={() => setIsShowPassword(!isShowPassword)}>
+            {isShowPassword ? <EyeIcon /> : <EyeOffIcon />}
           </TouchableOpacity>
+        ) : (
+          rightIcon && (
+            <TouchableOpacity style={styles.rightIcon} onPress={onPress}>
+              {rightIcon}
+            </TouchableOpacity>
+          )
         )}
       </View>
       {isError && (

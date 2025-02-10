@@ -1,10 +1,11 @@
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { View } from 'react-native';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 
 // Component
 import Text from '@/components/Text';
-import { InputField } from '@/components/InputField';
+import { InputController } from '@/components/InputController';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
 import { EyeIcon, EyeOffIcon } from '@/components/icons';
@@ -17,7 +18,6 @@ import { ERROR_MESSAGES, SCREENS } from '@/constants';
 
 // Style
 import { styles } from './styles';
-import { useController, useForm } from 'react-hook-form';
 
 interface AuthFormProps {
   error: string | null;
@@ -28,19 +28,9 @@ interface AuthFormProps {
 export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
-  const { control, handleSubmit } = useForm<IAuthParam>({
+  const { control, handleSubmit, clearErrors } = useForm<IAuthParam>({
     defaultValues: { email: '', password: '' },
   });
-
-  const {
-    field: { value: email, onChange: setEmail },
-  } = useController({ name: 'email', control });
-
-  const {
-    field: { value: password, onChange: setPassword },
-  } = useController({ name: 'password', control });
-
-  const [isShowPassword, onShowPassword] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -51,19 +41,19 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
         <Text size="sm">Login to your account</Text>
       </View>
       <View style={styles.formInput}>
-        <InputField
+        <InputController
           placeHolder="Email/Mobile Number"
-          value={email.toLowerCase()}
-          onChangeText={e => setEmail(e)}
+          control={control}
+          name="email"
+          clearErrors={clearErrors}
         />
-        <InputField
+        <InputController
           placeHolder="Password"
-          value={password}
-          onChangeText={e => setPassword(e)}
+          control={control}
+          name="password"
+          clearErrors={clearErrors}
           autoCorrect={false}
-          rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
-          secureTextEntry={isShowPassword ? false : true}
-          onPress={() => onShowPassword(prev => !prev)}
+          secureTextEntry
         />
       </View>
       {error && (

@@ -10,6 +10,7 @@ import {
   OverviewCard,
   ProductCategory,
   ProductOverview,
+  Text,
 } from '@/components';
 
 // Constants
@@ -37,12 +38,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     [cartItems],
   );
 
-  const handleNavigateProductDetail = useCallback(
-    (id: string) => {
-      navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
-    },
-    [navigation],
-  );
+  const handleNavigateProductDetail = (id: string) => {
+    navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
+  };
 
   const handleNavigateCartScreen = () => {
     navigation.navigate(SCREENS.CART);

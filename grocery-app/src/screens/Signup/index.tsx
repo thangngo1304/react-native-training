@@ -35,7 +35,7 @@ export const SignupScreen = () => {
         text1: 'Register success',
         text2: SUCCESS_MESSAGES.REGISTER,
       });
-    } catch (error) {
+    } catch {
       Toast.show({
         type: 'error',
         text1: 'Register failed',
