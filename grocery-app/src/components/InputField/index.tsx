@@ -1,13 +1,5 @@
 import { TextInput, TouchableOpacity, View } from 'react-native';
 import { ReactNode, useCallback, useState } from 'react';
-import {
-  Control,
-  FieldValues,
-  Path,
-  RegisterOptions,
-  useController,
-  UseFormClearErrors,
-} from 'react-hook-form';
 
 // Components
 import Text from '../Text';
@@ -21,11 +13,9 @@ import { InputVariant } from '@/interfaces';
 // Styles
 import { inputVariant, styles } from './styles';
 
-type InputFieldProps<T extends FieldValues, K extends Path<T>> = {
+type InputFieldProps = {
   placeHolder: string;
-  name: K;
-  control: Control<T>;
-  rules?: RegisterOptions<T, K>;
+  value?: string;
   variant?: InputVariant;
   errorMessages?: string;
   rightIcon?: ReactNode;
@@ -33,19 +23,16 @@ type InputFieldProps<T extends FieldValues, K extends Path<T>> = {
   autoCorrect?: boolean;
   secureTextEntry?: boolean;
   isError?: boolean;
-  onInputChange?: (value: string) => void;
+  onChangeText?: (value: string) => void;
   onPress?: () => void;
   onBlur?: () => void;
   onFocus?: () => void;
-  clearErrors: UseFormClearErrors<T>;
 };
 
-export const InputField = <T extends FieldValues, K extends Path<T>>({
+export const InputField = ({
   placeHolder,
+  value,
   variant = 'default',
-  name,
-  control,
-  rules,
   autoCorrect,
   rightIcon,
   leftIcon,
@@ -53,16 +40,11 @@ export const InputField = <T extends FieldValues, K extends Path<T>>({
   errorMessages,
   isError = false,
   onPress,
-  onInputChange,
+  onChangeText,
   onBlur,
   onFocus,
-  clearErrors,
-}: InputFieldProps<T, K>) => {
+}: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
-
-  const {
-    field: { value, onChange },
-  } = useController({ name, control, rules });
 
   const handleFocus = () => {
     onFocus && onFocus();
@@ -73,14 +55,6 @@ export const InputField = <T extends FieldValues, K extends Path<T>>({
     onBlur && onBlur();
     setIsFocused(false);
   };
-
-  const handleInputChange = useCallback(
-    (text: string) => {
-      onChange(onInputChange?.(text) ?? text);
-      clearErrors(name);
-    },
-    [onChange, onInputChange, clearErrors, name],
-  );
 
   return (
     <View style={styles.formInput}>
@@ -94,7 +68,7 @@ export const InputField = <T extends FieldValues, K extends Path<T>>({
                 : AppTheme.textPrimary,
             },
           ]}
-          onChangeText={handleInputChange}
+          onChangeText={onChangeText}
           value={value}
           placeholder={placeHolder}
           placeholderTextColor={

@@ -1,5 +1,6 @@
 export * from './Button';
 export * from './InputField';
+export * from './InputController';
 export * from './AuthForm';
 export * from './NavLink';
 export * from './icons';

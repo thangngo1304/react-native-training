@@ -1,26 +1,25 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Controller, useController, useForm } from 'react-hook-form';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { useForm } from 'react-hook-form';
 
 // Component
 import Text from '@/components/Text';
-import { InputField } from '@/components/InputField';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
+import { InputController } from '@/components/InputController';
 import { ArrowIcon, EyeIcon, EyeOffIcon } from '@/components/icons';
 
 // Interface
 import { AuthParamList, ISignupParam } from '@/interfaces';
-
-// Themes
-import { AppTheme } from '@/themes';
 
 // Constants
 import { AUTH_SCHEMA, REQUIRED_FIELDS_REGISTER, SCREENS } from '@/constants';
 
 // Utils
 import { isEnableSubmitButton } from '@/utils';
+
+// Style
 import { styles } from './styles';
 
 interface SignupFormProps {
@@ -84,7 +83,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
         <Text size="sm">Signup to your account</Text>
       </View>
       <View style={styles.formInput}>
-        <InputField
+        <InputController
           placeHolder="Last name"
           control={control}
           clearErrors={clearErrors}
@@ -93,7 +92,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
           isError={!!errors.firstName}
           errorMessages={errors?.firstName?.message}
         />
-        <InputField
+        <InputController
           placeHolder="Last name"
           control={control}
           name="lastName"
@@ -102,7 +101,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
           isError={!!errors.lastName}
           errorMessages={errors?.lastName?.message}
         />
-        <InputField
+        <InputController
           placeHolder="Email/Mobile Number"
           control={control}
           name="email"
@@ -111,7 +110,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
           isError={!!errors?.email}
           errorMessages={errors?.email?.message}
         />
-        <InputField
+        <InputController
           placeHolder="Password"
           control={control}
           name="password"
@@ -124,7 +123,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
           secureTextEntry={!isShowPassword}
           autoCorrect={false}
         />
-        <InputField
+        <InputController
           placeHolder="Confirm password"
           control={control}
           name="confirmPassword"

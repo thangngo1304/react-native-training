@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 
 // Component
 import Text from '@/components/Text';
-import { InputField } from '@/components/InputField';
+import { InputController } from '@/components/InputController';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
 import { EyeIcon, EyeOffIcon } from '@/components/icons';
@@ -43,13 +43,13 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
         <Text size="sm">Login to your account</Text>
       </View>
       <View style={styles.formInput}>
-        <InputField
+        <InputController
           placeHolder="Email/Mobile Number"
           control={control}
           name="email"
           clearErrors={clearErrors}
         />
-        <InputField
+        <InputController
           placeHolder="Password"
           control={control}
           name="password"
