@@ -48,9 +48,6 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
     },
   });
 
-  const [isShowPassword, setShowPassword] = useState(false);
-  const [isShowConfirmPassword, setShowConfirmPassword] = useState(false);
-
   const handleSignUp = useCallback(
     (data: ISignupParam) => onSubmit(data),
     [onSubmit],
@@ -116,11 +113,9 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
           name="password"
           clearErrors={clearErrors}
           rules={AUTH_SCHEMA.PASSWORD}
-          rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
-          onPress={() => setShowPassword(prev => !prev)}
           isError={!!errors.password}
           errorMessages={errors.password?.message}
-          secureTextEntry={!isShowPassword}
+          secureTextEntry
           autoCorrect={false}
         />
         <InputController
@@ -129,11 +124,9 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
           name="confirmPassword"
           clearErrors={clearErrors}
           rules={AUTH_SCHEMA.CONFIRM_PASSWORD}
-          rightIcon={isShowConfirmPassword ? <EyeOffIcon /> : <EyeIcon />}
-          onPress={() => setShowConfirmPassword(prev => !prev)}
           isError={!!errors.confirmPassword}
           errorMessages={errors.confirmPassword?.message}
-          secureTextEntry={!isShowConfirmPassword}
+          secureTextEntry
           autoCorrect={false}
         />
       </View>

@@ -32,8 +32,6 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
     defaultValues: { email: '', password: '' },
   });
 
-  const [isShowPassword, onShowPassword] = useState(false);
-
   return (
     <View style={styles.container}>
       <View style={styles.headerText}>
@@ -55,9 +53,7 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
           name="password"
           clearErrors={clearErrors}
           autoCorrect={false}
-          rightIcon={isShowPassword ? <EyeOffIcon /> : <EyeIcon />}
-          secureTextEntry={isShowPassword ? false : true}
-          onPress={() => onShowPassword(prev => !prev)}
+          secureTextEntry
         />
       </View>
       {error && (
