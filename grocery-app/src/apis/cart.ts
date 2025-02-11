@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { APIs } from '@/services';
 
 // Store
-import { authStore, userStore } from '@/store';
+import { authStore, decryptToken, userStore } from '@/store';
 
 // Constants
 import { API_PATH } from '@/constants';
@@ -52,8 +52,9 @@ export const useCreateCart = () => {
 };
 
 export const useGetCart = () => {
-  const token = authStore(state => state.accessToken);
+  const token = authStore(state => decryptToken(state.accessToken));
   const userId = userStore(state => state.id);
+  console.log('token', token);
 
   const { data } = useQuery<ICart>({
     queryKey: [API_PATH.CART],
@@ -70,7 +71,7 @@ export const useGetCart = () => {
 
 export const usePatchCart = () => {
   const queryClient = useQueryClient();
-  const token = authStore(state => state.accessToken);
+  const token = authStore(state => decryptToken(state.accessToken));
 
   return useMutation<
     ICartItem[],
