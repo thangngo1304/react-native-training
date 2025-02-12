@@ -21,8 +21,7 @@ export const decryptToken = (
   try {
     const bytes = CryptoJS.AES.decrypt(encryptedToken, SECRET_KEY);
     return bytes.toString(CryptoJS.enc.Utf8);
-  } catch (error) {
-    console.error('Error decrypting token:', error);
+  } catch {
     return undefined;
   }
 };

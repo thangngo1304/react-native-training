@@ -1,6 +1,5 @@
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { View } from 'react-native';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 // Component
@@ -8,7 +7,6 @@ import Text from '@/components/Text';
 import { InputController } from '@/components/InputController';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
-import { EyeIcon, EyeOffIcon } from '@/components/icons';
 
 // Interface
 import { AuthParamList, IAuthParam } from '@/interfaces';
@@ -31,6 +29,10 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const { control, handleSubmit, clearErrors } = useForm<IAuthParam>({
     defaultValues: { email: '', password: '' },
   });
+
+  const handleNavigationSignup = () => {
+    navigate(SCREENS.SIGNUP);
+  };
 
   return (
     <View style={styles.container}>
@@ -75,7 +77,7 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
       <NavLink
         text="Don’t have an account?"
         link="Sign up"
-        onPress={() => navigate(SCREENS.SIGNUP)}
+        onPress={handleNavigationSignup}
       />
     </View>
   );

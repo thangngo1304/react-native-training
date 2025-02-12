@@ -32,6 +32,23 @@ export const BoardingScreen = () => {
   const handleDone = () => {
     navigate(SCREENS.LOGIN);
   };
+
+  const handleRenderNextButton = () => {
+    return (
+      <Button variant="secondary" onPress={handleNext}>
+        Next
+      </Button>
+    );
+  };
+
+  const handleRenderDoneButton = () => {
+    return (
+      <Button variant="secondary" onPress={handleDone}>
+        Finish
+      </Button>
+    );
+  };
+
   return (
     <View style={styles.container}>
       <AppIntroSlider
@@ -44,16 +61,8 @@ export const BoardingScreen = () => {
         )}
         bottomButton
         onSlideChange={index => setCurrentIndex(index)}
-        renderNextButton={() => (
-          <Button variant="secondary" onPress={handleNext}>
-            Next
-          </Button>
-        )}
-        renderDoneButton={() => (
-          <Button variant="secondary" onPress={handleDone}>
-            Finish
-          </Button>
-        )}
+        renderNextButton={handleRenderNextButton}
+        renderDoneButton={handleRenderDoneButton}
       />
     </View>
   );

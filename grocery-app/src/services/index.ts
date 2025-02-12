@@ -21,7 +21,6 @@ class APIHelper {
     return callback()
       .then(res => res.data)
       .catch((error: AxiosError) => {
-        console.log('error', error);
         if (!error.response) {
           throw new Error('Network error. Please try again later.');
         }

@@ -24,36 +24,42 @@ export const ProductCard = ({
   title,
   price,
   onNavigation,
-}: ProductCardProps) => (
-  <View style={[styles.wrapper]}>
-    <TouchableOpacity key={title} onPress={() => onNavigation(id)}>
-      <Image
-        source={
-          image
-            ? { uri: image }
-            : require('../../../assets/images/default-thumbnail.jpg')
-        }
-        style={[styles.productImage]}
-        resizeMode="cover"
-      />
-      <View style={[styles.productWrapper]}>
-        <Text
-          variant="title"
-          color={AppTheme.textTertiary}
-          style={[styles.productTitle, textSizes.base]}
-          numberOfLines={1}
-          ellipsizeMode="tail">
-          {title}
-        </Text>
-        <View style={[styles.productInfo]}>
-          <Text variant="title" color={AppTheme.textQuinary}>
-            Tradly
+}: ProductCardProps) => {
+  const handlePress = () => {
+    onNavigation(id);
+  };
+
+  return (
+    <View style={[styles.wrapper]}>
+      <TouchableOpacity key={title} onPress={handlePress}>
+        <Image
+          source={
+            image
+              ? { uri: image }
+              : require('../../../assets/images/default-thumbnail.jpg')
+          }
+          style={[styles.productImage]}
+          resizeMode="cover"
+        />
+        <View style={[styles.productWrapper]}>
+          <Text
+            variant="title"
+            color={AppTheme.textTertiary}
+            style={[styles.productTitle, textSizes.base]}
+            numberOfLines={1}
+            ellipsizeMode="tail">
+            {title}
           </Text>
-          <Text variant="title" color={AppTheme.textQuaternary}>
-            ${price}
-          </Text>
+          <View style={[styles.productInfo]}>
+            <Text variant="title" color={AppTheme.textQuinary}>
+              Tradly
+            </Text>
+            <Text variant="title" color={AppTheme.textQuaternary}>
+              ${price}
+            </Text>
+          </View>
         </View>
-      </View>
-    </TouchableOpacity>
-  </View>
-);
+      </TouchableOpacity>
+    </View>
+  );
+};

@@ -54,7 +54,6 @@ export const useCreateCart = () => {
 export const useGetCart = () => {
   const token = authStore(state => decryptToken(state.accessToken));
   const userId = userStore(state => state.id);
-  console.log('token', token);
 
   const { data } = useQuery<ICart>({
     queryKey: [API_PATH.CART],
@@ -90,13 +89,8 @@ export const usePatchCart = () => {
       return response;
     },
     onSuccess: async data => {
-      console.log('Update cart successfully:', data);
-
       // require re-fetch data
       await queryClient.invalidateQueries({ queryKey: [API_PATH.CART] });
-    },
-    onError: err => {
-      console.error('Failed to update cart:', err);
     },
   });
 };

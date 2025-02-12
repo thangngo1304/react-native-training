@@ -2,13 +2,10 @@ import { useMemo } from 'react';
 import { View } from 'react-native';
 
 // API
-import { useCreateCart, useGetCart } from '@/apis';
+import { useGetCart } from '@/apis';
 
 // Components
 import { Header, Text } from '@/components';
-
-// Store
-import { userStore } from '@/store';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -30,9 +27,7 @@ type OrderHistoryScreenProps = BottomTabNavigationProps<
 >;
 
 export const OrderHistoryScreen = ({ navigation }: OrderHistoryScreenProps) => {
-  const { mutate: createCart } = useCreateCart();
   const { getCart } = useGetCart();
-  const userId = userStore(state => state.id);
 
   const { cartItems } = getCart || {};
 
@@ -41,23 +36,9 @@ export const OrderHistoryScreen = ({ navigation }: OrderHistoryScreenProps) => {
     [cartItems],
   );
 
-  const handleNavigateCartScreen = () => {
-    const cart = getCart;
-
-    if (!cart) {
-      createCart({ cartItems: [], userId });
-    }
-
-    navigation.navigate(SCREENS.CART);
-  };
-
   return (
     <View style={styles.container}>
-      <Header
-        title="Order History"
-        totalQuantity={totalQuantity}
-        onNavigate={handleNavigateCartScreen}
-      />
+      <Header title="Order History" totalQuantity={totalQuantity} />
       <Text variant="heading" size="lg" color={AppTheme.textQuinary}>
         Coming soon...
       </Text>

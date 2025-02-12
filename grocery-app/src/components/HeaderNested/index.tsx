@@ -15,7 +15,7 @@ type HeaderNestedProps = {
 export const HeaderNested = ({ title, onNavigateBack }: HeaderNestedProps) => (
   <View style={styles.wrapper}>
     <Pressable
-      onPress={() => onNavigateBack()}
+      onPress={onNavigateBack}
       testID="back-icon"
       style={styles.buttonIcon}>
       <ArrowIcon />
