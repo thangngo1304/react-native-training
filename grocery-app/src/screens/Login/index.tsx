@@ -28,11 +28,11 @@ export const LoginScreen = () => {
           text2: SUCCESS_MESSAGES.LOGIN,
         });
       },
-      onError: () => {
+      onError: err => {
         Toast.show({
           type: 'error',
           text1: 'Login failed',
-          text2: ERROR_MESSAGES.AUTH_INCORRECT,
+          text2: err,
         });
       },
     });

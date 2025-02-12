@@ -35,11 +35,11 @@ export const SignupScreen = () => {
         text1: 'Register success',
         text2: SUCCESS_MESSAGES.REGISTER,
       });
-    } catch {
+    } catch (error) {
       Toast.show({
         type: 'error',
         text1: 'Register failed',
-        text2: ERROR_MESSAGES.EMAIL_EXIST,
+        text2: error as string,
       });
     }
     Keyboard.dismiss();
