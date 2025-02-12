@@ -1,14 +1,11 @@
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useCallback, useMemo } from 'react';
 
 // Components
 import { Header, ProfileItem, Text } from '@/components';
 
 // Apis
-import { signout, useCreateCart, useGetCart } from '@/apis';
-
-// Store
-import { userStore } from '@/store';
+import { signout, useGetCart } from '@/apis';
 
 // Constants
 import { profileItem, SCREENS } from '@/constants';
@@ -25,12 +22,8 @@ import { calculateTotalQuantity } from '@/utils';
 // Styles
 import { styles } from './styles';
 
-type ProfileScreenProps = BottomTabNavigationProps<typeof SCREENS.PROFILE_TAB>;
-
-export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
-  const { mutate: createCart } = useCreateCart();
+export const ProfileScreen = () => {
   const { getCart } = useGetCart();
-  const userId = userStore(state => state.id);
 
   const { cartItems } = getCart || {};
 
@@ -43,23 +36,9 @@ export const ProfileScreen = ({ navigation }: ProfileScreenProps) => {
     signout();
   }, []);
 
-  const handleNavigateCartScreen = () => {
-    const cart = getCart;
-
-    if (!cart) {
-      createCart({ cartItems: [], userId });
-    }
-
-    navigation.navigate(SCREENS.CART);
-  };
-
   return (
     <View style={styles.container}>
-      <Header
-        title="Profile"
-        totalQuantity={totalQuantity}
-        onNavigate={handleNavigateCartScreen}
-      />
+      <Header title="Profile" totalQuantity={totalQuantity} />
       <View style={styles.wrapper}>
         <View style={styles.subHeader}>
           <View style={styles.avatar}>

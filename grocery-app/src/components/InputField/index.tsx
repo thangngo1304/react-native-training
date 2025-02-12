@@ -58,6 +58,10 @@ export const InputField = ({
     setIsFocused(false);
   };
 
+  const handleShowPassword = () => {
+    setIsShowPassword(!isShowPassword);
+  };
+
   return (
     <View style={styles.formInput}>
       <View style={styles.groupInput}>
@@ -87,7 +91,7 @@ export const InputField = ({
         {secureTextEntry ? (
           <TouchableOpacity
             style={styles.rightIcon}
-            onPress={() => setIsShowPassword(!isShowPassword)}>
+            onPress={handleShowPassword}>
             {isShowPassword ? <EyeIcon /> : <EyeOffIcon />}
           </TouchableOpacity>
         ) : (
