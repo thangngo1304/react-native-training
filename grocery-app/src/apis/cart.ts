@@ -42,12 +42,6 @@ export const useCreateCart = () => {
 
       return response;
     },
-    onSuccess: async data => {
-      console.log('Cart created successfully:', data);
-    },
-    onError: err => {
-      console.error('Failed to create cart:', err);
-    },
   });
 };
 

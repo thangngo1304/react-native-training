@@ -1,4 +1,5 @@
 {
   "name": "ReactNativeTemplate",
-  "displayName": "ReactNativeTemplate"
+  "displayName": "ReactNativeTemplate",
+  "plugins": ["@notifee/react-native"]
 }
