@@ -8,3 +8,4 @@ export * from './ProductDetail';
 export * from './Cart';
 export * from './Category';
 export * from './Boarding';
+export * from './Notification';
