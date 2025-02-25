@@ -11,4 +11,5 @@ export const SCREENS = {
   PRODUCT_INFO: 'ProductInfo',
   BOTTOM_TAB: 'Bottom Tab',
   CATEGORY: 'Category',
+  NOTIFICATION: 'Notification',
 } as const;

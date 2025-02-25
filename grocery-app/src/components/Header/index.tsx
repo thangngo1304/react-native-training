@@ -34,6 +34,7 @@ type HeaderProps = {
   onSelect?: (value: string) => void;
   onCategorySelect?: (value: string) => void;
   onNavigate?: () => void;
+  onNavigateNotification?: () => void;
 };
 
 const HeaderComponent = ({
@@ -47,6 +48,7 @@ const HeaderComponent = ({
   onSelect,
   onCategorySelect,
   onNavigate,
+  onNavigateNotification,
 }: HeaderProps) => {
   const handleSearch = (value: string) => {
     onChangeText && onChangeText(value);
@@ -59,7 +61,9 @@ const HeaderComponent = ({
           {title}
         </Text>
         <View style={styles.groupNav}>
-          <TouchableOpacity style={styles.navLink}>
+          <TouchableOpacity
+            style={styles.navLink}
+            onPress={() => onNavigateNotification && onNavigateNotification()}>
             <WishListIcon />
           </TouchableOpacity>
           <TouchableOpacity

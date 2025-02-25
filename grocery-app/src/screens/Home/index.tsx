@@ -45,6 +45,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const handleNavigateCartScreen = () => {
     navigation.navigate(SCREENS.CART);
   };
+  const handleNavigateNotificationScreen = () => {
+    navigation.navigate(SCREENS.NOTIFICATION);
+  };
 
   const handleNavigateCategoryScreen = (selectCategory: string) => {
     navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
@@ -56,6 +59,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
         title="Groceries"
         totalQuantity={totalQuantity}
         onNavigate={handleNavigateCartScreen}
+        onNavigateNotification={handleNavigateNotificationScreen}
         isSearch
       />
       <OverviewCard />
