@@ -15,6 +15,9 @@ const App = () => {
 
   useEffect(() => {
     if (__DEV__) {
+      // Reactotron
+      require('./ReactotronConfig');
+
       // Toggle Storybook
       DevSettings.addMenuItem('Toggle Storybook', () => {
         setShowStorybook(prev => !prev);
