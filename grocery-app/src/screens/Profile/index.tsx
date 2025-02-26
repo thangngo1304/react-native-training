@@ -8,10 +8,7 @@ import { Header, ProfileItem, Text } from '@/components';
 import { signout, useGetCart } from '@/apis';
 
 // Constants
-import { profileItem, SCREENS } from '@/constants';
-
-// Interface
-import { BottomTabNavigationProps } from '@/interfaces';
+import { profileItem } from '@/constants';
 
 // themes
 import { AppTheme } from '@/themes';
