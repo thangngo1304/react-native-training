@@ -1,12 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Screens
-import {
-  CartScreen,
-  CategoryScreen,
-  Notification,
-  ProductDetailScreen,
-} from '@/screens';
+import { CartScreen, CategoryScreen, ProductDetailScreen } from '@/screens';
 
 // Interface
 import { RootParamList } from '@/interfaces';
@@ -29,6 +24,5 @@ export const RootNavigation = () => (
     />
     <RootStack.Screen name={SCREENS.CART} component={CartScreen} />
     <RootStack.Screen name={SCREENS.CATEGORY} component={CategoryScreen} />
-    <RootStack.Screen name={SCREENS.NOTIFICATION} component={Notification} />
   </RootStack.Navigator>
 );
