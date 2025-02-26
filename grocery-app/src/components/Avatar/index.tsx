@@ -7,15 +7,19 @@ type AvatarProps = {
   color: string;
 };
 
-export const Avatar = ({ title, color }: AvatarProps) => (
-  <View style={styles.wrapper}>
-    <View style={styles.avatar}>
-      <Text variant="heading" size="xl">
-        T
+export const Avatar = ({ title, color }: AvatarProps) => {
+  const firstLetter = title.charAt(0).toUpperCase();
+
+  return (
+    <View style={styles.wrapper}>
+      <View style={styles.avatar}>
+        <Text variant="heading" size="xl">
+          {firstLetter}
+        </Text>
+      </View>
+      <Text variant="title" color={color}>
+        {title}
       </Text>
     </View>
-    <Text variant="title" color={color}>
-      {title}
-    </Text>
-  </View>
-);
+  );
+};

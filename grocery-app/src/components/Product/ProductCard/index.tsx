@@ -9,6 +9,7 @@ import { AppTheme } from '@/themes';
 
 // Styles
 import { styles } from './styles';
+import { Avatar } from '@/components/Avatar';
 
 type ProductCardProps = {
   id: string;
@@ -51,9 +52,7 @@ export const ProductCard = ({
             {title}
           </Text>
           <View style={[styles.productInfo]}>
-            <Text variant="title" color={AppTheme.textQuinary}>
-              Tradly
-            </Text>
+            <Avatar title="Tradly" color={AppTheme.textQuinary} />
             <Text variant="title" color={AppTheme.textQuaternary}>
               ${price}
             </Text>
