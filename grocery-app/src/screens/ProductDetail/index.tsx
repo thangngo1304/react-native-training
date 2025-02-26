@@ -28,6 +28,7 @@ import { AppTheme } from '@/themes';
 // Style
 import { styles } from './styles';
 import { userStore } from '@/store';
+import { showNotification } from '@/utils';
 
 type ProductDetailSCreenProps = RootScreenNavigationProps<
   typeof SCREENS.PRODUCT_DETAIL
@@ -73,6 +74,11 @@ export const ProductDetailScreen = ({
             type: 'success',
             text1: 'Add product success',
             text2: SUCCESS_MESSAGES.ADD_PRODUCT,
+          });
+
+          showNotification({
+            title: 'Add product success',
+            body: SUCCESS_MESSAGES.ADD_PRODUCT,
           });
         },
         onError: err => {

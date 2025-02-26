@@ -21,7 +21,11 @@ import { RootScreenNavigationProps } from '@/interfaces';
 import { styles } from './styles';
 
 // Utils
-import { calculateTotalPrice, calculateTotalQuantity } from '@/utils';
+import {
+  calculateTotalPrice,
+  calculateTotalQuantity,
+  showNotification,
+} from '@/utils';
 
 type ProductCartScreenProps = RootScreenNavigationProps<typeof SCREENS.CART>;
 
@@ -68,6 +72,11 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
     Toast.show({
       type: 'success',
       text1: 'Checkout success',
+    });
+
+    showNotification({
+      title: 'Checkout success',
+      body: 'You have successfully checked out the order',
     });
 
     navigation.navigate(SCREENS.HOME_TAB);

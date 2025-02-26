@@ -30,7 +30,6 @@ export type RootParamList = {
   [SCREENS.PRODUCT_DETAIL]: { id: string };
   [SCREENS.PRODUCT_INFO]: undefined;
   [SCREENS.CATEGORY]: { category: string };
-  [SCREENS.NOTIFICATION]: undefined;
 };
 
 // AppStack
