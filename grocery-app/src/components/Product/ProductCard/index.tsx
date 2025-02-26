@@ -52,9 +52,6 @@ export const ProductCard = ({
             {title}
           </Text>
           <View style={[styles.productInfo]}>
-            {/* <Text variant="title" color={AppTheme.textQuinary}>
-              Tradly
-            </Text> */}
             <Avatar title="Tradly" color={AppTheme.textQuinary} />
             <Text variant="title" color={AppTheme.textQuaternary}>
               ${price}
