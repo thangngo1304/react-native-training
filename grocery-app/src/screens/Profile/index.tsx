@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, TouchableOpacity, View } from 'react-native';
 import { useCallback, useMemo } from 'react';
 
 // Components
@@ -33,6 +33,12 @@ export const ProfileScreen = () => {
     signout();
   }, []);
 
+  const handleEmailPress = () => {
+    Linking.openURL('mailto:info@tradly.co').catch(() => {
+      Alert.alert('Error', 'Could not open email app. Please try again.');
+    });
+  };
+
   return (
     <View style={styles.container}>
       <Header title="Profile" totalQuantity={totalQuantity} />
@@ -48,9 +54,11 @@ export const ProfileScreen = () => {
             <Text variant="title" size="xs">
               +1 9998887776
             </Text>
-            <Text variant="title" size="xs">
-              info@tradly.co
-            </Text>
+            <TouchableOpacity onPress={handleEmailPress}>
+              <Text variant="title" size="xs">
+                info@tradly.co
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
         <View style={styles.card}>
