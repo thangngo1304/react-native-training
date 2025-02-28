@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PerformanceProfiler } from '@shopify/react-native-performance';
 import { DevSettings } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Toast from 'react-native-toast-message';
@@ -9,6 +10,12 @@ import { Navigation } from './src/navigation';
 export const queryClient = new QueryClient({
   defaultOptions: {},
 });
+
+const onReportPrepared = (report: any) => {
+  console.log('======Performance Profile Report========');
+  console.log(report);
+  console.log('========================================');
+};
 
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
@@ -31,10 +38,12 @@ const App = () => {
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Navigation />
-      <Toast />
-    </QueryClientProvider>
+    <PerformanceProfiler onReportPrepared={onReportPrepared}>
+      <QueryClientProvider client={queryClient}>
+        <Navigation />
+        <Toast />
+      </QueryClientProvider>
+    </PerformanceProfiler>
   );
 };
 
