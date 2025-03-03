@@ -1,3 +1,11 @@
+import { ImageSourcePropType } from 'react-native';
+
+export interface ICategoryScreen {
+  id: number;
+  title: string;
+  image: ImageSourcePropType;
+}
+
 export interface ICategory {
   id: number;
   title: string;

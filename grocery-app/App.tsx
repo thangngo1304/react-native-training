@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { PerformanceProfiler } from '@shopify/react-native-performance';
+import {
+  PerformanceProfiler,
+  RenderPassReport,
+} from '@shopify/react-native-performance';
 import { DevSettings } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Toast from 'react-native-toast-message';
@@ -11,7 +14,7 @@ export const queryClient = new QueryClient({
   defaultOptions: {},
 });
 
-const onReportPrepared = (report: any) => {
+const onReportPrepared = (report: RenderPassReport) => {
   console.log('======Performance Profile Report========');
   console.log(report);
   console.log('========================================');

@@ -1,4 +1,6 @@
-export const categoryList = [
+import { ICategoryScreen } from '@/interfaces';
+
+export const categoryList: ICategoryScreen[] = [
   {
     id: 1,
     title: 'Beverages',
