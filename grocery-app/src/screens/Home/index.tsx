@@ -1,5 +1,8 @@
-import { useMemo } from 'react';
-import { PerformanceMeasureView } from '@shopify/react-native-performance';
+import { useEffect, useMemo } from 'react';
+import {
+  PerformanceMeasureView,
+  useStartProfiler,
+} from '@shopify/react-native-performance';
 import { View } from 'react-native';
 
 // Apis
@@ -32,6 +35,12 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const { productData, isLoading } = useGetProducts();
   const { getCart } = useGetCart();
   const { cartItems } = getCart || {};
+
+  const startProfiler = useStartProfiler();
+
+  useEffect(() => {
+    startProfiler({ source: SCREENS.HOME_TAB });
+  }, [startProfiler]);
 
   const totalQuantity = useMemo(
     () => calculateTotalQuantity(cartItems),

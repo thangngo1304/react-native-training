@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   PerformanceProfiler,
   RenderPassReport,
@@ -14,14 +14,11 @@ export const queryClient = new QueryClient({
   defaultOptions: {},
 });
 
-const onReportPrepared = (report: RenderPassReport) => {
-  console.log('======Performance Profile Report========');
-  console.log(report);
-  console.log('========================================');
-};
-
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
+  const handleGetReportPrepared = useCallback((report: RenderPassReport) => {
+    console.log('Performance Report:', report);
+  }, []);
 
   useEffect(() => {
     if (__DEV__) {
@@ -41,7 +38,7 @@ const App = () => {
   }
 
   return (
-    <PerformanceProfiler onReportPrepared={onReportPrepared}>
+    <PerformanceProfiler onReportPrepared={handleGetReportPrepared}>
       <QueryClientProvider client={queryClient}>
         <Navigation />
         <Toast />

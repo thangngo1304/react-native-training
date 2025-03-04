@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -19,7 +19,7 @@ import { Header, ProductCard, Text } from '@/components';
 import { productCategory, SCREENS, sortByPrice } from '@/constants';
 
 // Interface
-import { BottomTabNavigationProps } from '@/interfaces';
+import { BottomTabNavigationProps, Product } from '@/interfaces';
 
 // Apis
 import { useGetCart, useGetProducts } from '@/apis';
@@ -53,6 +53,12 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     limit: 6,
   });
 
+  const startProfiler = useStartProfiler();
+
+  useEffect(() => {
+    startProfiler({ source: SCREENS.BROWSE_TAB });
+  }, [startProfiler]);
+
   const { cartItems } = getCart || {};
 
   const totalQuantity = useMemo(
@@ -77,6 +83,26 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     }
   };
 
+  const renderItem = useCallback(
+    ({ item }: { item: Product }) => {
+      return (
+        <ProductCard
+          id={item.id}
+          title={item.title}
+          price={item.price}
+          image={item.image}
+          onNavigation={handleNavigateProductDetail}
+        />
+      );
+    },
+    [handleNavigateProductDetail],
+  );
+
+  const keyExtractor = useCallback(
+    (item: Product, index: number) => item.id.toString(),
+    [],
+  );
+
   return (
     <PerformanceMeasureView
       interactive={!isFetching}
@@ -98,26 +124,20 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
         />
         <FlatList
           data={productData}
+          keyExtractor={keyExtractor}
           keyboardShouldPersistTaps={true}
           contentContainerStyle={styles.productList}
           columnWrapperStyle={styles.columnWrapper}
-          keyExtractor={item => item.id}
           numColumns={2}
           showsVerticalScrollIndicator={false}
+          onEndReachedThreshold={0.8}
+          updateCellsBatchingPeriod={100}
           onEndReached={handleLoadMore}
           refreshControl={
             <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
           }
           refreshing={isFetching}
-          renderItem={({ item }) => (
-            <ProductCard
-              id={item.id}
-              title={item.title}
-              price={item.price}
-              image={item.image}
-              onNavigation={handleNavigateProductDetail}
-            />
-          )}
+          renderItem={renderItem}
           ListEmptyComponent={
             !isFetching ? (
               <Text variant="title" size="lg" style={styles.textWarning}>
