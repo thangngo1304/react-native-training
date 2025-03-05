@@ -73,9 +73,9 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     [navigation],
   );
 
-  const handleNavigateCartScreen = useCallback(() => {
+  const handleNavigateCartScreen = () => {
     navigation.navigate(SCREENS.CART);
-  }, [navigation]);
+  };
 
   const handleLoadMore = () => {
     if (hasNextPage) {
