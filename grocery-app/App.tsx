@@ -37,13 +37,18 @@ const App = () => {
     return <StorybookUI />;
   }
 
-  return (
+  return __DEV__ ? (
     <PerformanceProfiler onReportPrepared={handleGetReportPrepared}>
       <QueryClientProvider client={queryClient}>
         <Navigation />
         <Toast />
       </QueryClientProvider>
     </PerformanceProfiler>
+  ) : (
+    <QueryClientProvider client={queryClient}>
+      <Navigation />
+      <Toast />
+    </QueryClientProvider>
   );
 };
 

@@ -1,8 +1,4 @@
 import { useEffect, useMemo } from 'react';
-import {
-  PerformanceMeasureView,
-  useStartProfiler,
-} from '@shopify/react-native-performance';
 import { View } from 'react-native';
 
 // Apis
@@ -14,7 +10,6 @@ import {
   OverviewCard,
   ProductCategory,
   ProductOverview,
-  Text,
 } from '@/components';
 
 // Constants
@@ -30,6 +25,14 @@ import { calculateTotalQuantity } from '@/utils';
 import { styles } from './styles';
 
 type HomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
+
+const PerformanceMeasureView = __DEV__
+  ? require('@shopify/react-native-performance').PerformanceMeasureView
+  : View;
+
+const useStartProfiler = __DEV__
+  ? require('@shopify/react-native-performance').useStartProfiler
+  : () => () => {};
 
 export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const { productData, isLoading } = useGetProducts();

@@ -2,15 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Keyboard,
   RefreshControl,
-  TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import {
-  PerformanceMeasureView,
-  useStartProfiler,
-} from '@shopify/react-native-performance';
 
 // Components
 import { Header, ProductCard, Text } from '@/components';
@@ -31,6 +25,14 @@ import { calculateTotalQuantity } from '@/utils';
 import { styles } from './styles';
 
 type BrowseScreenProps = BottomTabNavigationProps<typeof SCREENS.BROWSE_TAB>;
+
+const PerformanceMeasureView = __DEV__
+  ? require('@shopify/react-native-performance').PerformanceMeasureView
+  : View;
+
+const useStartProfiler = __DEV__
+  ? require('@shopify/react-native-performance').useStartProfiler
+  : () => () => {};
 
 export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
   const [searchQuery, setSearchQuery] = useState('');
