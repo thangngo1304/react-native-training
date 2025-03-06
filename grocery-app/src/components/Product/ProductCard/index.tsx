@@ -1,4 +1,5 @@
 import { Image, TouchableOpacity, View } from 'react-native';
+import { GestureResponderEvent } from '@shopify/react-native-performance';
 
 // Components
 import Text from '../../Text';
@@ -9,13 +10,14 @@ import { AppTheme } from '@/themes';
 
 // Styles
 import { styles } from './styles';
+import { Avatar } from '@/components/Avatar';
 
 type ProductCardProps = {
   id: string;
   title: string;
   price: number;
   image: string;
-  onNavigation: (id: string) => void;
+  onNavigation: (id: string, event: GestureResponderEvent) => void;
 };
 
 export const ProductCard = ({
@@ -25,8 +27,8 @@ export const ProductCard = ({
   price,
   onNavigation,
 }: ProductCardProps) => {
-  const handlePress = () => {
-    onNavigation(id);
+  const handlePress = (event: GestureResponderEvent) => {
+    onNavigation(id, event);
   };
 
   return (
@@ -51,9 +53,7 @@ export const ProductCard = ({
             {title}
           </Text>
           <View style={[styles.productInfo]}>
-            <Text variant="title" color={AppTheme.textQuinary}>
-              Tradly
-            </Text>
+            <Avatar title="Tradly" color={AppTheme.textQuinary} />
             <Text variant="title" color={AppTheme.textQuaternary}>
               ${price}
             </Text>
