@@ -1,4 +1,5 @@
 import { Image, TouchableOpacity, View } from 'react-native';
+import { GestureResponderEvent } from '@shopify/react-native-performance';
 
 // Components
 import Text from '../../Text';
@@ -16,7 +17,7 @@ type ProductCardProps = {
   title: string;
   price: number;
   image: string;
-  onNavigation: (id: string) => void;
+  onNavigation: (id: string, event: GestureResponderEvent) => void;
 };
 
 export const ProductCard = ({
@@ -26,8 +27,8 @@ export const ProductCard = ({
   price,
   onNavigation,
 }: ProductCardProps) => {
-  const handlePress = () => {
-    onNavigation(id);
+  const handlePress = (event: GestureResponderEvent) => {
+    onNavigation(id, event);
   };
 
   return (

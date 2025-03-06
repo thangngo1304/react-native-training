@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 
 // Apis
@@ -10,7 +10,6 @@ import {
   OverviewCard,
   ProductCategory,
   ProductOverview,
-  Text,
 } from '@/components';
 
 // Constants
@@ -27,11 +26,24 @@ import { styles } from './styles';
 
 type HomeScreenProps = BottomTabNavigationProps<typeof SCREENS.HOME_TAB>;
 
-export const HomeScreen = ({ navigation }: HomeScreenProps) => {
-  const { productData } = useGetProducts();
-  const { getCart } = useGetCart();
+const PerformanceMeasureView = __DEV__
+  ? require('@shopify/react-native-performance').PerformanceMeasureView
+  : View;
 
+const useStartProfiler = __DEV__
+  ? require('@shopify/react-native-performance').useStartProfiler
+  : () => () => {};
+
+export const HomeScreen = ({ navigation }: HomeScreenProps) => {
+  const { productData, isLoading } = useGetProducts();
+  const { getCart } = useGetCart();
   const { cartItems } = getCart || {};
+
+  const startProfiler = useStartProfiler();
+
+  useEffect(() => {
+    startProfiler({ source: SCREENS.HOME_TAB });
+  }, [startProfiler]);
 
   const totalQuantity = useMemo(
     () => calculateTotalQuantity(cartItems),
@@ -51,20 +63,24 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   };
 
   return (
-    <View style={styles.container}>
-      <Header
-        title="Groceries"
-        totalQuantity={totalQuantity}
-        onNavigate={handleNavigateCartScreen}
-        isSearch
-      />
-      <OverviewCard />
-      <ProductCategory onCategory={handleNavigateCategoryScreen} />
-      <ProductOverview
-        title="New product"
-        productData={productData}
-        onNavigation={handleNavigateProductDetail}
-      />
-    </View>
+    <PerformanceMeasureView
+      interactive={!isLoading}
+      screenName={SCREENS.HOME_TAB}>
+      <View style={styles.container}>
+        <Header
+          title="Groceries"
+          totalQuantity={totalQuantity}
+          onNavigate={handleNavigateCartScreen}
+          isSearch
+        />
+        <OverviewCard />
+        <ProductCategory onCategory={handleNavigateCategoryScreen} />
+        <ProductOverview
+          title="New product"
+          productData={productData}
+          onNavigation={handleNavigateProductDetail}
+        />
+      </View>
+    </PerformanceMeasureView>
   );
 };

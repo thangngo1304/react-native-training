@@ -10,6 +10,12 @@ const config = {
   transformer: {
     // Enable require context to support dynamic imports in storybook
     unstable_allowRequireContext: true,
+    getTransformOptions: async () => ({
+      transform: {
+        experimentalImportSupport: false,
+        inlineRequires: false,
+      },
+    }),
   },
 };
 

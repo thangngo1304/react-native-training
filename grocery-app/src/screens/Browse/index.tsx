@@ -1,10 +1,8 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Keyboard,
   RefreshControl,
-  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 
@@ -15,7 +13,7 @@ import { Header, ProductCard, Text } from '@/components';
 import { productCategory, SCREENS, sortByPrice } from '@/constants';
 
 // Interface
-import { BottomTabNavigationProps } from '@/interfaces';
+import { BottomTabNavigationProps, Product } from '@/interfaces';
 
 // Apis
 import { useGetCart, useGetProducts } from '@/apis';
@@ -27,6 +25,14 @@ import { calculateTotalQuantity } from '@/utils';
 import { styles } from './styles';
 
 type BrowseScreenProps = BottomTabNavigationProps<typeof SCREENS.BROWSE_TAB>;
+
+const PerformanceMeasureView = __DEV__
+  ? require('@shopify/react-native-performance').PerformanceMeasureView
+  : View;
+
+const useStartProfiler = __DEV__
+  ? require('@shopify/react-native-performance').useStartProfiler
+  : () => () => {};
 
 export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -49,6 +55,12 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     limit: 6,
   });
 
+  const startProfiler = useStartProfiler();
+
+  useEffect(() => {
+    startProfiler({ source: SCREENS.BROWSE_TAB });
+  }, [startProfiler]);
+
   const { cartItems } = getCart || {};
 
   const totalQuantity = useMemo(
@@ -63,9 +75,9 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     [navigation],
   );
 
-  const handleNavigateCartScreen = useCallback(() => {
+  const handleNavigateCartScreen = () => {
     navigation.navigate(SCREENS.CART);
-  }, [navigation]);
+  };
 
   const handleLoadMore = () => {
     if (hasNextPage) {
@@ -73,54 +85,72 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     }
   };
 
+  const renderItem = useCallback(
+    ({ item }: { item: Product }) => {
+      return (
+        <ProductCard
+          id={item.id}
+          title={item.title}
+          price={item.price}
+          image={item.image}
+          onNavigation={handleNavigateProductDetail}
+        />
+      );
+    },
+    [handleNavigateProductDetail],
+  );
+
+  const keyExtractor = useCallback(
+    (item: Product, index: number) => item.id.toString(),
+    [],
+  );
+
   return (
-    <View style={styles.container}>
-      <Header
-        title="Browse"
-        isBrowse
-        isSearch
-        onChangeText={text => setSearchQuery(text)}
-        optionSort={sortByPrice}
-        optionCategory={productCategory}
-        totalQuantity={totalQuantity}
-        onSelect={option => setFilter(prev => ({ ...prev, order: option }))}
-        onCategorySelect={category =>
-          setFilter(prev => ({ ...prev, category }))
-        }
-        onNavigate={handleNavigateCartScreen}
-      />
-      <FlatList
-        data={productData}
-        keyboardShouldPersistTaps={true}
-        contentContainerStyle={styles.productList}
-        columnWrapperStyle={styles.columnWrapper}
-        keyExtractor={item => item.id}
-        numColumns={2}
-        showsVerticalScrollIndicator={false}
-        onEndReached={handleLoadMore}
-        refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
-        }
-        refreshing={isFetching}
-        renderItem={({ item }) => (
-          <ProductCard
-            id={item.id}
-            title={item.title}
-            price={item.price}
-            image={item.image}
-            onNavigation={handleNavigateProductDetail}
-          />
-        )}
-        ListEmptyComponent={
-          !isFetching ? (
-            <Text variant="title" size="lg" style={styles.textWarning}>
-              Sorry, there is no product matching the above name.
-            </Text>
-          ) : (
-            <ActivityIndicator />
-          )
-        }
-      />
-    </View>
+    <PerformanceMeasureView
+      interactive={!isFetching}
+      screenName={SCREENS.BROWSE_TAB}>
+      <View style={styles.container}>
+        <Header
+          title="Browse"
+          isBrowse
+          isSearch
+          onChangeText={text => setSearchQuery(text)}
+          optionSort={sortByPrice}
+          optionCategory={productCategory}
+          totalQuantity={totalQuantity}
+          onSelect={option => setFilter(prev => ({ ...prev, order: option }))}
+          onCategorySelect={category =>
+            setFilter(prev => ({ ...prev, category }))
+          }
+          onNavigate={handleNavigateCartScreen}
+        />
+        <FlatList
+          data={productData}
+          keyExtractor={keyExtractor}
+          keyboardShouldPersistTaps={true}
+          contentContainerStyle={styles.productList}
+          columnWrapperStyle={styles.columnWrapper}
+          numColumns={2}
+          showsVerticalScrollIndicator={false}
+          onEndReachedThreshold={0.8}
+          updateCellsBatchingPeriod={100}
+          onEndReached={handleLoadMore}
+          refreshControl={
+            <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
+          }
+          refreshing={isFetching}
+          renderItem={renderItem}
+          ListEmptyComponent={
+            !isFetching ? (
+              <Text variant="title" size="lg" style={styles.textWarning}>
+                Sorry, there is no product matching the above name.
+              </Text>
+            ) : (
+              <ActivityIndicator />
+            )
+          }
+        />
+      </View>
+    </PerformanceMeasureView>
   );
 };
