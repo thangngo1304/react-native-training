@@ -7,7 +7,7 @@ import Text from '../Text';
 // Styles
 import { styles } from './styles';
 
-type HeaderNestedProps = {
+export type HeaderNestedProps = {
   title: string;
   onNavigateBack: () => void;
 };

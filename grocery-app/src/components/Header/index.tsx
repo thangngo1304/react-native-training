@@ -23,7 +23,7 @@ import { ICategory } from '@/interfaces';
 // Style
 import { styles } from './styles';
 
-type HeaderProps = {
+export type HeaderProps = {
   title: string;
   totalQuantity: number;
   optionSort?: ICategory[];
