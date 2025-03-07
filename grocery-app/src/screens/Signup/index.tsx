@@ -5,7 +5,7 @@ import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import { useAuthSignup, useCreateCart } from '@/apis';
 
 // Constants
-import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/constants';
+import { SUCCESS_MESSAGES } from '@/constants';
 
 // Components
 import { SignupForm } from '@/components';
