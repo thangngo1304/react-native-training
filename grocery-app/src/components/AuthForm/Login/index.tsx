@@ -17,7 +17,7 @@ import { ERROR_MESSAGES, SCREENS } from '@/constants';
 // Style
 import { styles } from './styles';
 
-interface AuthFormProps {
+export interface AuthFormProps {
   error: string | null;
   isLoading?: boolean;
   onSubmit: (param: IAuthParam) => void;
@@ -67,7 +67,8 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
         <Button
           variant="primary"
           isLoading={isLoading}
-          onPress={handleSubmit(onSubmit)}>
+          onPress={handleSubmit(onSubmit)}
+          role="button">
           Login
         </Button>
       </View>

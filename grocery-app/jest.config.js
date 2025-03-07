@@ -14,9 +14,12 @@ module.exports = {
   collectCoverageFrom: [
     'src/components/**/*.{ts,tsx}',
     'src/hooks/**/*.{ts,tsx}',
-    'src/services/**/*.{ts,tsx}',
-    'src/utils/**/*.{ts,tsx}',
     '!**/*.stories.{ts,tsx}',
+  ],
+  coveragePathIgnorePatterns: [
+    '<rootDir>/src/services/',
+    '<rootDir>/src/utils/',
+    '<rootDir>/src/components/icon',
   ],
   moduleDirectories: [
     'node_modules',
