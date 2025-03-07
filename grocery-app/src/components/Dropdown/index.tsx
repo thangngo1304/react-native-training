@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react';
+import { ReactNode, useCallback, useState } from 'react';
 import { FlatList, Modal, TouchableOpacity, View } from 'react-native';
 
 // Components
@@ -9,8 +9,9 @@ import { ICategory } from '@/interfaces';
 
 // Styles
 import { styles } from './styles';
+import { GestureResponderEvent } from '@shopify/react-native-performance';
 
-type DropdownProps = {
+export type DropdownProps = {
   defaultValue: string;
   options?: ICategory[];
   rightIcon?: ReactNode;
@@ -28,17 +29,28 @@ export const Dropdown = ({
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const handleSelect = (value: string) => {
-    onSelect && onSelect(value);
-    setSelectedValue(value);
-    setIsDropdownOpen(false);
+  const handleSelect = useCallback(
+    (value: string) => {
+      return (event: GestureResponderEvent) => {
+        onSelect && onSelect(value);
+        setSelectedValue(value);
+        setIsDropdownOpen(false);
+      };
+    },
+    [onSelect],
+  );
+
+  const handlePress = (press: boolean) => {
+    return (event: GestureResponderEvent) => {
+      setIsDropdownOpen(press);
+    };
   };
 
   return (
     <View>
       <TouchableOpacity
         style={styles.dropdownButton}
-        onPress={() => setIsDropdownOpen(true)}
+        onPress={handlePress(true)}
         disabled={isDisabled}>
         {rightIcon && <View>{rightIcon}</View>}
         <Text size="xs" style={{ textTransform: 'capitalize' }}>
@@ -48,9 +60,7 @@ export const Dropdown = ({
 
       {/* Dropdown Modal */}
       <Modal visible={isDropdownOpen} transparent animationType="fade">
-        <TouchableOpacity
-          style={styles.overlay}
-          onPress={() => setIsDropdownOpen(false)}>
+        <TouchableOpacity style={styles.overlay} onPress={handlePress(false)}>
           <View style={styles.dropdownList}>
             <FlatList
               data={options}
@@ -58,7 +68,7 @@ export const Dropdown = ({
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.dropdownItem}
-                  onPress={() => handleSelect(item.value)}>
+                  onPress={handleSelect(item.value)}>
                   <Text
                     variant="title"
                     size="xs"
