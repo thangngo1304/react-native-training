@@ -52,6 +52,10 @@ const HeaderComponent = ({
     onChangeText && onChangeText(value);
   };
 
+  const handleNavigation = () => {
+    onNavigate && onNavigate();
+  };
+
   return (
     <View style={[styles.wrapper, { height: isBrowse ? 226 : 170 }]}>
       <View style={styles.subHeader}>
@@ -64,7 +68,8 @@ const HeaderComponent = ({
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.navLink}
-            onPress={() => onNavigate && onNavigate()}>
+            testID="cart-button"
+            onPress={handleNavigation}>
             <View style={styles.totalQuantity}>
               <Text size="xs" color={AppTheme.textPrimary}>
                 {totalQuantity}
