@@ -14,6 +14,7 @@ module.exports = {
   collectCoverageFrom: [
     'src/components/**/*.{ts,tsx}',
     'src/hooks/**/*.{ts,tsx}',
+    'src/apis/**/*.{ts,tsx}',
     '!**/*.stories.{ts,tsx}',
   ],
   coveragePathIgnorePatterns: [

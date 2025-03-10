@@ -14,7 +14,7 @@ import { InputVariant } from '@/interfaces';
 import { inputVariant, styles } from './styles';
 import { EyeIcon, EyeOffIcon } from '../icons';
 
-type InputFieldProps = {
+export type InputFieldProps = {
   placeHolder: string;
   value?: string;
   variant?: InputVariant;
@@ -91,6 +91,7 @@ export const InputField = ({
         {secureTextEntry ? (
           <TouchableOpacity
             style={styles.rightIcon}
+            testID="button"
             onPress={handleShowPassword}>
             {isShowPassword ? <EyeIcon /> : <EyeOffIcon />}
           </TouchableOpacity>

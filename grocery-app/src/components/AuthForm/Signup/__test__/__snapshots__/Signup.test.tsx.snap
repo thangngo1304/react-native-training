@@ -420,6 +420,7 @@ exports[`SignupForm component Should render properly 1`] = `
                 "width": 25,
               }
             }
+            testID="button"
           >
             <RNSVGSvgView
               align="xMidYMid"
@@ -443,6 +444,7 @@ exports[`SignupForm component Should render properly 1`] = `
                   },
                 ]
               }
+              testID="EyeOffIcon"
               vbHeight={512}
               vbWidth={640}
               width="25"
@@ -569,6 +571,7 @@ exports[`SignupForm component Should render properly 1`] = `
                 "width": 25,
               }
             }
+            testID="button"
           >
             <RNSVGSvgView
               align="xMidYMid"
@@ -592,6 +595,7 @@ exports[`SignupForm component Should render properly 1`] = `
                   },
                 ]
               }
+              testID="EyeOffIcon"
               vbHeight={512}
               vbWidth={640}
               width="25"
