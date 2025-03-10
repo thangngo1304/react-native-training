@@ -3,7 +3,7 @@ import Text from '../Text';
 import { AppTheme } from '@/themes';
 import { styles } from './styles';
 
-interface SlideItemProps {
+export interface SlideItemProps {
   image: ImageSourcePropType;
   title: string;
 }

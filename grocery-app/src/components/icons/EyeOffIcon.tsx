@@ -2,7 +2,7 @@ import React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
 
 export const EyeOffIcon = () => (
-  <Svg height="25" width="25" viewBox="0 0 640 512">
+  <Svg height="25" width="25" viewBox="0 0 640 512" testID="EyeOffIcon">
     <G opacity="0.6">
       <Path
         opacity="1"

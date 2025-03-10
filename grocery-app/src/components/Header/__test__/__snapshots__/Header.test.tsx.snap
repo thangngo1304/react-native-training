@@ -1,0 +1,673 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SlideItem component Should render properly 1`] = `
+<View
+  style={
+    [
+      {
+        "backgroundColor": "#33907C",
+        "paddingHorizontal": 16,
+        "paddingVertical": 52,
+      },
+      {
+        "height": 170,
+      },
+    ]
+  }
+>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "marginBottom": 23,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Bold",
+          },
+          {
+            "fontSize": 24,
+            "lineHeight": 24,
+          },
+          undefined,
+          {},
+        ]
+      }
+    >
+      test
+    </Text>
+    <View
+      style={
+        {
+          "display": "flex",
+          "flexDirection": "row",
+          "gap": 19,
+        }
+      }
+    >
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={false}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "height": 24,
+            "opacity": 1,
+            "position": "relative",
+            "width": 24,
+          }
+        }
+      >
+        <RNSVGSvgView
+          bbHeight="100%"
+          bbWidth="100%"
+          fill="none"
+          focusable={false}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": "100%",
+                "width": "100%",
+              },
+            ]
+          }
+        >
+          <RNSVGGroup
+            fill={null}
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              clipPath="a"
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+            >
+              <RNSVGMask
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                height={24}
+                maskContentUnits={1}
+                maskType={0}
+                maskUnits={1}
+                name="b"
+                width={24}
+                x={0}
+                y={0}
+              >
+                <RNSVGPath
+                  d="M0 0h24v24H0z"
+                  fill={
+                    {
+                      "payload": 4294967295,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                />
+              </RNSVGMask>
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                mask="b"
+              >
+                <RNSVGMask
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  height={24}
+                  maskContentUnits={1}
+                  maskType={0}
+                  maskUnits={1}
+                  name="c"
+                  width={24}
+                  x={0}
+                  y={0}
+                >
+                  <RNSVGPath
+                    d="M0 0h24v24H0z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  />
+                </RNSVGMask>
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  mask="c"
+                >
+                  <RNSVGPath
+                    d="M20.3 4.706A6.219 6.219 0 0 0 15.93 2.93 6.26 6.26 0 0 0 12 4.316 6.26 6.26 0 0 0 8.07 2.93 6.219 6.219 0 0 0 3.7 4.706a6.057 6.057 0 0 0-1.825 4.33c0 .78.16 1.593.476 2.42.265.692.644 1.409 1.13 2.133.768 1.146 1.825 2.341 3.138 3.553a35.071 35.071 0 0 0 4.42 3.453l.556.356a.753.753 0 0 0 .808 0l.556-.357a35.517 35.517 0 0 0 4.42-3.452c1.312-1.211 2.37-2.407 3.138-3.553.485-.724.867-1.441 1.13-2.133.316-.827.476-1.64.476-2.42a5.968 5.968 0 0 0-.49-2.39 6.093 6.093 0 0 0-1.334-1.94Z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGGroup>
+            <RNSVGDefs>
+              <RNSVGClipPath
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                name="a"
+              >
+                <RNSVGPath
+                  d="M0 0h24v24H0z"
+                  fill={
+                    {
+                      "payload": 4294967295,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                />
+              </RNSVGClipPath>
+            </RNSVGDefs>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": undefined,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onClick={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "height": 24,
+            "opacity": 1,
+            "position": "relative",
+            "width": 24,
+          }
+        }
+        testID="cart-button"
+      >
+        <View
+          style={
+            {
+              "alignItems": "center",
+              "backgroundColor": "#FF7272",
+              "borderRadius": 150,
+              "height": 14,
+              "justifyContent": "center",
+              "left": 15,
+              "position": "absolute",
+              "width": 14,
+              "zIndex": 1000,
+            }
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                },
+                {
+                  "fontSize": 12,
+                  "lineHeight": 16,
+                },
+                undefined,
+                {
+                  "color": "#FFFFFF",
+                },
+              ]
+            }
+          >
+            2
+          </Text>
+        </View>
+        <RNSVGSvgView
+          bbHeight="100%"
+          bbWidth="100%"
+          fill="none"
+          focusable={false}
+          style={
+            [
+              {
+                "backgroundColor": "transparent",
+                "borderWidth": 0,
+              },
+              {
+                "flex": 0,
+                "height": "100%",
+                "width": "100%",
+              },
+            ]
+          }
+        >
+          <RNSVGGroup
+            fill={null}
+            propList={
+              [
+                "fill",
+              ]
+            }
+          >
+            <RNSVGGroup
+              clipPath="a"
+              fill={
+                {
+                  "payload": 4278190080,
+                  "type": 0,
+                }
+              }
+            >
+              <RNSVGMask
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                height={24}
+                maskContentUnits={1}
+                maskType={0}
+                maskUnits={1}
+                name="b"
+                width={24}
+                x={0}
+                y={0}
+              >
+                <RNSVGPath
+                  d="M0 0h24v24H0z"
+                  fill={
+                    {
+                      "payload": 4294967295,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                />
+              </RNSVGMask>
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                mask="b"
+              >
+                <RNSVGMask
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  height={24}
+                  maskContentUnits={1}
+                  maskType={0}
+                  maskUnits={1}
+                  name="c"
+                  width={24}
+                  x={0}
+                  y={0}
+                >
+                  <RNSVGPath
+                    d="M0 0h24v24H0z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  />
+                </RNSVGMask>
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  mask="c"
+                >
+                  <RNSVGPath
+                    clipRule={0}
+                    d="m5.597 5.375 2.263 11.04c.061.235.194.433.398.594.205.16.418.241.64.241h10.146c.235 0 .455-.08.659-.241.204-.161.337-.359.399-.594l1.817-6.995c.124-.445.105-.835-.055-1.169-.161-.334-.408-.501-.742-.501L7.97 5.468l-.334-1.652a1.101 1.101 0 0 0-.399-.575A1.02 1.02 0 0 0 6.598 3h-2.41c-.335 0-.616.114-.845.343A1.137 1.137 0 0 0 3 4.178c0 .328.117.61.352.844.235.235.514.353.835.353h1.41Zm9.793 13.582c-.346.346-.519.767-.519 1.262 0 .494.173.915.52 1.261.346.347.766.52 1.26.52.495 0 .916-.173 1.262-.52.346-.346.52-.767.52-1.261 0-.495-.174-.916-.52-1.262a1.717 1.717 0 0 0-1.261-.52c-.495 0-.915.174-1.262.52Zm-5.935 0c-.346.346-.52.767-.52 1.262 0 .494.174.915.52 1.261.346.347.767.52 1.261.52.495 0 .915-.173 1.261-.52.347-.346.52-.767.52-1.261 0-.495-.173-.916-.52-1.262a1.717 1.717 0 0 0-1.26-.52c-.495 0-.916.174-1.262.52Z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    fillRule={0}
+                    propList={
+                      [
+                        "fill",
+                        "fillRule",
+                      ]
+                    }
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGGroup>
+            <RNSVGDefs>
+              <RNSVGClipPath
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+                name="a"
+              >
+                <RNSVGPath
+                  d="M0 0h24v24H0z"
+                  fill={
+                    {
+                      "payload": 4294967295,
+                      "type": 0,
+                    }
+                  }
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                />
+              </RNSVGClipPath>
+            </RNSVGDefs>
+          </RNSVGGroup>
+        </RNSVGSvgView>
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      [
+        {
+          "width": "100%",
+        },
+        {
+          "gap": 0,
+        },
+      ]
+    }
+  >
+    <View
+      style={
+        {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": 2,
+        }
+      }
+    >
+      <View
+        style={
+          {
+            "position": "relative",
+          }
+        }
+      >
+        <TextInput
+          onBlur={[Function]}
+          onChangeText={[Function]}
+          onFocus={[Function]}
+          placeholder="Search Product"
+          placeholderTextColor="#DCDCDC"
+          secureTextEntry={false}
+          style={
+            [
+              {
+                "backgroundColor": "#FFFFFF",
+                "borderRadius": 24,
+                "color": "#33907C",
+                "fontFamily": "Montserrat-Regular",
+                "fontSize": 14,
+                "paddingHorizontal": 18,
+                "paddingLeft": 64,
+                "paddingVertical": 11,
+              },
+              {
+                "borderColor": "#FFFFFF",
+              },
+            ]
+          }
+        />
+        <View
+          style={
+            {
+              "height": 24,
+              "left": 24,
+              "position": "absolute",
+              "top": 12,
+              "width": 24,
+            }
+          }
+        >
+          <RNSVGSvgView
+            bbHeight="100%"
+            bbWidth="100%"
+            fill="none"
+            focusable={false}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderWidth": 0,
+                },
+                {
+                  "flex": 0,
+                  "height": "100%",
+                  "width": "100%",
+                },
+              ]
+            }
+          >
+            <RNSVGGroup
+              fill={null}
+              propList={
+                [
+                  "fill",
+                ]
+              }
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              >
+                <RNSVGMask
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  height={24}
+                  maskContentUnits={1}
+                  maskType={0}
+                  maskUnits={1}
+                  name="a"
+                  width={24}
+                  x={0}
+                  y={0}
+                >
+                  <RNSVGPath
+                    d="M0 0h24v24H0z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  />
+                </RNSVGMask>
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4279481740,
+                      "type": 0,
+                    }
+                  }
+                  mask="a"
+                  propList={
+                    [
+                      "fill",
+                    ]
+                  }
+                >
+                  <RNSVGPath
+                    clipRule={0}
+                    d="M3 11.111a8.111 8.111 0 1 1 16.222 0 8.111 8.111 0 0 1-16.222 0Zm14.222 0a6.111 6.111 0 1 0-12.222 0 6.111 6.111 0 0 0 12.222 0Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                    fillRule={0}
+                    propList={
+                      [
+                        "fillRule",
+                      ]
+                    }
+                  />
+                  <RNSVGPath
+                    d="M20.707 20.707a1 1 0 0 1-1.414 0l-3.867-3.867a1 1 0 0 1 1.414-1.414l3.867 3.867a1 1 0 0 1 0 1.414Z"
+                    fill={
+                      {
+                        "payload": 4278190080,
+                        "type": 0,
+                      }
+                    }
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGGroup>
+          </RNSVGSvgView>
+        </View>
+      </View>
+    </View>
+  </View>
+</View>
+`;

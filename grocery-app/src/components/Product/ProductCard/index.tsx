@@ -12,7 +12,7 @@ import { AppTheme } from '@/themes';
 import { styles } from './styles';
 import { Avatar } from '@/components/Avatar';
 
-type ProductCardProps = {
+export type ProductCardProps = {
   id: string;
   title: string;
   price: number;

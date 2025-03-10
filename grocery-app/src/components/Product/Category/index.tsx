@@ -18,7 +18,7 @@ import { categoryList } from '@/constants';
 import { styles } from './styles';
 import { ICategoryScreen } from '@/interfaces';
 
-type TtProductCategory = {
+export type TtProductCategory = {
   onCategory: (category: string) => void;
 };
 

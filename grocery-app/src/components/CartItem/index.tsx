@@ -4,7 +4,7 @@ import Text from '../Text';
 import { useCallback } from 'react';
 import { styles } from './styles';
 
-type CartItemProps = {
+export type CartItemProps = {
   id?: string;
   title?: string;
   image?: string;

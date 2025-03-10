@@ -12,7 +12,7 @@ import { AppTheme } from '@/themes';
 // Styles
 import { styles } from './styles';
 
-type TTotalCart = {
+export type TTotalCart = {
   totalPrice: number;
   totalQuantity: number;
 };

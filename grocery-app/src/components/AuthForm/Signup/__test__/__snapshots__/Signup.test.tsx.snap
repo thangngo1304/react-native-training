@@ -1,0 +1,785 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SignupForm component Should render properly 1`] = `
+<View
+  style={
+    {
+      "alignItems": "center",
+      "flex": 1,
+      "gap": 16,
+      "justifyContent": "center",
+      "position": "relative",
+    }
+  }
+>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onBlur={[Function]}
+    onClick={[Function]}
+    onFocus={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "left": 16,
+        "position": "absolute",
+        "top": 30,
+      }
+    }
+    testID="back-icon"
+  >
+    <RNSVGSvgView
+      bbHeight={24}
+      bbWidth={24}
+      fill="none"
+      focusable={false}
+      height={24}
+      style={
+        [
+          {
+            "backgroundColor": "transparent",
+            "borderWidth": 0,
+          },
+          {
+            "flex": 0,
+            "height": 24,
+            "width": 24,
+          },
+        ]
+      }
+      width={24}
+    >
+      <RNSVGGroup
+        fill={null}
+        propList={
+          [
+            "fill",
+          ]
+        }
+      >
+        <RNSVGMask
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          height={24}
+          maskContentUnits={1}
+          maskType={0}
+          maskUnits={1}
+          name="a"
+          width={24}
+          x={0}
+          y={0}
+        >
+          <RNSVGPath
+            d="M0 0h24v24H0z"
+            fill={
+              {
+                "payload": 4294967295,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          />
+        </RNSVGMask>
+        <RNSVGGroup
+          fill={
+            {
+              "payload": 4278190080,
+              "type": 0,
+            }
+          }
+          mask="a"
+        >
+          <RNSVGPath
+            d="m6.828 10.707 5.293-5.293L10.707 4 3 11.707l7.707 7.707L12.121 18l-5.293-5.293h14.586v-2H6.828Z"
+            fill={
+              {
+                "payload": 4294967295,
+                "type": 0,
+              }
+            }
+            propList={
+              [
+                "fill",
+              ]
+            }
+          />
+        </RNSVGGroup>
+      </RNSVGGroup>
+    </RNSVGSvgView>
+  </View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "gap": 66,
+        "justifyContent": "center",
+        "marginBottom": 45,
+        "width": "100%",
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Medium",
+          },
+          {
+            "fontSize": 24,
+            "lineHeight": 24,
+          },
+          undefined,
+          {},
+        ]
+      }
+    >
+      Welcome to tradly
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Regular",
+          },
+          {
+            "fontSize": 16,
+            "lineHeight": 20,
+          },
+          undefined,
+          {},
+        ]
+      }
+    >
+      Signup to your account
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "gap": 16,
+        "marginBottom": 38,
+        "paddingHorizontal": 32,
+        "width": "100%",
+      }
+    }
+  >
+    <View>
+      <View
+        style={
+          {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": 2,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "position": "relative",
+            }
+          }
+        >
+          <TextInput
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="Last name"
+            placeholderTextColor="#B9B9B9"
+            secureTextEntry={false}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderColor": "#FFFFFF",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                  "fontSize": 18,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 13,
+                },
+                {
+                  "borderColor": "#FFFFFF",
+                },
+              ]
+            }
+            value=""
+          />
+        </View>
+      </View>
+    </View>
+    <View>
+      <View
+        style={
+          {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": 2,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "position": "relative",
+            }
+          }
+        >
+          <TextInput
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="Last name"
+            placeholderTextColor="#B9B9B9"
+            secureTextEntry={false}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderColor": "#FFFFFF",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                  "fontSize": 18,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 13,
+                },
+                {
+                  "borderColor": "#FFFFFF",
+                },
+              ]
+            }
+            value=""
+          />
+        </View>
+      </View>
+    </View>
+    <View>
+      <View
+        style={
+          {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": 2,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "position": "relative",
+            }
+          }
+        >
+          <TextInput
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="Email/Mobile Number"
+            placeholderTextColor="#B9B9B9"
+            secureTextEntry={false}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderColor": "#FFFFFF",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                  "fontSize": 18,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 13,
+                },
+                {
+                  "borderColor": "#FFFFFF",
+                },
+              ]
+            }
+            value=""
+          />
+        </View>
+      </View>
+    </View>
+    <View>
+      <View
+        style={
+          {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": 2,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "position": "relative",
+            }
+          }
+        >
+          <TextInput
+            autoCorrect={false}
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="Password"
+            placeholderTextColor="#B9B9B9"
+            secureTextEntry={true}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderColor": "#FFFFFF",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                  "fontSize": 18,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 13,
+                },
+                {
+                  "borderColor": "#FFFFFF",
+                },
+              ]
+            }
+            value=""
+          />
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "height": 25,
+                "opacity": 1,
+                "position": "absolute",
+                "right": 15,
+                "top": 15,
+                "width": 25,
+              }
+            }
+            testID="button"
+          >
+            <RNSVGSvgView
+              align="xMidYMid"
+              bbHeight="25"
+              bbWidth="25"
+              focusable={false}
+              height="25"
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 25,
+                    "width": 25,
+                  },
+                ]
+              }
+              testID="EyeOffIcon"
+              vbHeight={512}
+              vbWidth={640}
+              width="25"
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  opacity={0.6}
+                >
+                  <RNSVGPath
+                    d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zm151 118.3C226 97.7 269.5 80 320 80c65.2 0 118.8 29.6 159.9 67.7C518.4 183.5 545 226 558.6 256c-12.6 28-36.6 66.8-70.9 100.9l-53.8-42.2c9.1-17.6 14.2-37.5 14.2-58.7c0-70.7-57.3-128-128-128c-32.2 0-61.7 11.9-84.2 31.5l-46.1-36.1zM394.9 284.2l-81.5-63.9c4.2-8.5 6.6-18.2 6.6-28.3c0-5.5-.7-10.9-2-16c.7 0 1.3 0 2 0c44.2 0 80 35.8 80 80c0 9.9-1.8 19.4-5.1 28.2zm51.3 163.3l-41.9-33C378.8 425.4 350.7 432 320 432c-65.2 0-118.8-29.6-159.9-67.7C121.6 328.5 95 286 81.4 256c8.3-18.4 21.5-41.5 39.4-64.8L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5zm-88-69.3L302 334c-23.5-5.4-43.1-21.2-53.7-42.3l-56.1-44.2c-.2 2.8-.3 5.6-.3 8.5c0 70.7 57.3 128 128 128c13.3 0 26.1-2 38.2-5.8z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    opacity={1}
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+        </View>
+      </View>
+    </View>
+    <View>
+      <View
+        style={
+          {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": 2,
+          }
+        }
+      >
+        <View
+          style={
+            {
+              "position": "relative",
+            }
+          }
+        >
+          <TextInput
+            autoCorrect={false}
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="Confirm password"
+            placeholderTextColor="#B9B9B9"
+            secureTextEntry={true}
+            style={
+              [
+                {
+                  "backgroundColor": "transparent",
+                  "borderColor": "#FFFFFF",
+                  "borderRadius": 24,
+                  "borderWidth": 1,
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                  "fontSize": 18,
+                  "paddingHorizontal": 16,
+                  "paddingVertical": 13,
+                },
+                {
+                  "borderColor": "#FFFFFF",
+                },
+              ]
+            }
+            value=""
+          />
+          <View
+            accessibilityState={
+              {
+                "busy": undefined,
+                "checked": undefined,
+                "disabled": undefined,
+                "expanded": undefined,
+                "selected": undefined,
+              }
+            }
+            accessibilityValue={
+              {
+                "max": undefined,
+                "min": undefined,
+                "now": undefined,
+                "text": undefined,
+              }
+            }
+            accessible={true}
+            collapsable={false}
+            focusable={true}
+            onClick={[Function]}
+            onResponderGrant={[Function]}
+            onResponderMove={[Function]}
+            onResponderRelease={[Function]}
+            onResponderTerminate={[Function]}
+            onResponderTerminationRequest={[Function]}
+            onStartShouldSetResponder={[Function]}
+            style={
+              {
+                "height": 25,
+                "opacity": 1,
+                "position": "absolute",
+                "right": 15,
+                "top": 15,
+                "width": 25,
+              }
+            }
+            testID="button"
+          >
+            <RNSVGSvgView
+              align="xMidYMid"
+              bbHeight="25"
+              bbWidth="25"
+              focusable={false}
+              height="25"
+              meetOrSlice={0}
+              minX={0}
+              minY={0}
+              style={
+                [
+                  {
+                    "backgroundColor": "transparent",
+                    "borderWidth": 0,
+                  },
+                  {
+                    "flex": 0,
+                    "height": 25,
+                    "width": 25,
+                  },
+                ]
+              }
+              testID="EyeOffIcon"
+              vbHeight={512}
+              vbWidth={640}
+              width="25"
+            >
+              <RNSVGGroup
+                fill={
+                  {
+                    "payload": 4278190080,
+                    "type": 0,
+                  }
+                }
+              >
+                <RNSVGGroup
+                  fill={
+                    {
+                      "payload": 4278190080,
+                      "type": 0,
+                    }
+                  }
+                  opacity={0.6}
+                >
+                  <RNSVGPath
+                    d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zm151 118.3C226 97.7 269.5 80 320 80c65.2 0 118.8 29.6 159.9 67.7C518.4 183.5 545 226 558.6 256c-12.6 28-36.6 66.8-70.9 100.9l-53.8-42.2c9.1-17.6 14.2-37.5 14.2-58.7c0-70.7-57.3-128-128-128c-32.2 0-61.7 11.9-84.2 31.5l-46.1-36.1zM394.9 284.2l-81.5-63.9c4.2-8.5 6.6-18.2 6.6-28.3c0-5.5-.7-10.9-2-16c.7 0 1.3 0 2 0c44.2 0 80 35.8 80 80c0 9.9-1.8 19.4-5.1 28.2zm51.3 163.3l-41.9-33C378.8 425.4 350.7 432 320 432c-65.2 0-118.8-29.6-159.9-67.7C121.6 328.5 95 286 81.4 256c8.3-18.4 21.5-41.5 39.4-64.8L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5zm-88-69.3L302 334c-23.5-5.4-43.1-21.2-53.7-42.3l-56.1-44.2c-.2 2.8-.3 5.6-.3 8.5c0 70.7 57.3 128 128 128c13.3 0 26.1-2 38.2-5.8z"
+                    fill={
+                      {
+                        "payload": 4294967295,
+                        "type": 0,
+                      }
+                    }
+                    opacity={1}
+                    propList={
+                      [
+                        "fill",
+                      ]
+                    }
+                  />
+                </RNSVGGroup>
+              </RNSVGGroup>
+            </RNSVGSvgView>
+          </View>
+        </View>
+      </View>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "marginBottom": 32,
+        "paddingHorizontal": 32,
+        "width": "100%",
+      }
+    }
+  >
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": true,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onBlur={[Function]}
+      onClick={[Function]}
+      onFocus={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        [
+          {
+            "backgroundColor": "#FFFFFF",
+            "color": "#13B58C",
+          },
+          {
+            "alignItems": "center",
+            "borderRadius": 24,
+            "justifyContent": "center",
+          },
+          {
+            "padding": 15,
+            "width": "100%",
+          },
+        ]
+      }
+    >
+      <ActivityIndicator />
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "row",
+        "gap": 5,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Regular",
+          },
+          {
+            "fontSize": 18,
+            "lineHeight": 20,
+          },
+          undefined,
+          {},
+        ]
+      }
+    >
+      Have an account?
+    </Text>
+    <View
+      accessibilityState={
+        {
+          "busy": undefined,
+          "checked": undefined,
+          "disabled": undefined,
+          "expanded": undefined,
+          "selected": undefined,
+        }
+      }
+      accessibilityValue={
+        {
+          "max": undefined,
+          "min": undefined,
+          "now": undefined,
+          "text": undefined,
+        }
+      }
+      accessible={true}
+      collapsable={false}
+      focusable={true}
+      onClick={[Function]}
+      onResponderGrant={[Function]}
+      onResponderMove={[Function]}
+      onResponderRelease={[Function]}
+      onResponderTerminate={[Function]}
+      onResponderTerminationRequest={[Function]}
+      onStartShouldSetResponder={[Function]}
+      style={
+        {
+          "opacity": 1,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Bold",
+            },
+            {
+              "fontSize": 18,
+              "lineHeight": 20,
+            },
+            undefined,
+            {},
+          ]
+        }
+      >
+        Sign in
+      </Text>
+    </View>
+  </View>
+</View>
+`;

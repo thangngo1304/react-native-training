@@ -1,0 +1,37 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ProfileItem component Should render properly 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "borderBottomWidth": 1,
+      "borderColor": "#DCDCDC",
+      "marginBottom": 12,
+      "paddingBottom": 12,
+      "paddingTop": 8,
+    }
+  }
+>
+  <Text
+    style={
+      [
+        {
+          "color": "#FFFFFF",
+          "fontFamily": "Montserrat-Medium",
+        },
+        {
+          "fontSize": 14,
+          "lineHeight": 14,
+        },
+        undefined,
+        {
+          "color": "#4F4F4F",
+        },
+      ]
+    }
+  >
+    test
+  </Text>
+</View>
+`;

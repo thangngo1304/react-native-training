@@ -1,0 +1,65 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`SlideItem component Should render properly 1`] = `
+<View>
+  <View
+    style={
+      {
+        "alignItems": "center",
+        "backgroundColor": "#33907C",
+        "height": 533.6,
+        "justifyContent": "center",
+        "marginBottom": 200,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignItems": "center",
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": 8,
+          "height": 334,
+          "justifyContent": "center",
+          "top": 160,
+          "width": 308,
+        }
+      }
+    >
+      <Image
+        source={
+          {
+            "testUri": "../../../src/assets/images/boarding-item-1.webp",
+          }
+        }
+      />
+    </View>
+  </View>
+  <View>
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Medium",
+          },
+          {
+            "fontSize": 20,
+            "lineHeight": 22,
+          },
+          {
+            "justifyContent": "center",
+            "paddingHorizontal": 66,
+            "textAlign": "center",
+          },
+          {
+            "color": "#33907C",
+          },
+        ]
+      }
+    >
+      test
+    </Text>
+  </View>
+</View>
+`;
