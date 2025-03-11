@@ -6,12 +6,11 @@ class APIHelper {
   private axiosClient;
 
   constructor(private readonly baseUrl: string) {
-    const accessToken = authStore(state => state.accessToken);
     this.axiosClient = axios.create({
       baseURL: baseUrl,
       headers: {
         Accept: 'application/json',
-        Authorization: accessToken,
+        Authorization: authStore.getState().accessToken,
       },
     });
   }

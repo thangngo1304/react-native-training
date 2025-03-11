@@ -17,6 +17,8 @@
 		08568585DE7C47F385686F28 /* Montserrat-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C015B765364E480D8353E6C6 /* Montserrat-Medium.ttf */; };
 		1A53189D33A1492F87DCD339 /* Montserrat-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 347755AB021940AC96586E24 /* Montserrat-Regular.ttf */; };
 		FD586D00D9734264A97AE343 /* .gitkeep in Resources */ = {isa = PBXBuildFile; fileRef = 0F27EA29722447C8BA634E93 /* .gitkeep */; };
+		B4A4483C49B3487B92A971C8 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F260844A7A90483399FFA0A9 /* BootSplash.storyboard */; };
+		8B38CFFED2294B2385D98FB2 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB99E88FCF3E495697EB4F21 /* Colors.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -40,6 +42,8 @@
 		C015B765364E480D8353E6C6 /* Montserrat-Medium.ttf */ = {isa = PBXFileReference; name = "Montserrat-Medium.ttf"; path = "../src/assets/fonts/Montserrat-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		347755AB021940AC96586E24 /* Montserrat-Regular.ttf */ = {isa = PBXFileReference; name = "Montserrat-Regular.ttf"; path = "../src/assets/fonts/Montserrat-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 		0F27EA29722447C8BA634E93 /* .gitkeep */ = {isa = PBXFileReference; name = ".gitkeep"; path = "../src/assets/fonts/.gitkeep"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F260844A7A90483399FFA0A9 /* BootSplash.storyboard */ = {isa = PBXFileReference; name = "BootSplash.storyboard"; path = "ReactNativeTemplate/BootSplash.storyboard"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		DB99E88FCF3E495697EB4F21 /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "ReactNativeTemplate/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,6 +69,8 @@
 				13B07FB71A68108700A75B9A /* main.m */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				9D6B2C4B0F15CC88CE07654E /* PrivacyInfo.xcprivacy */,
+				F260844A7A90483399FFA0A9 /* BootSplash.storyboard */,
+				DB99E88FCF3E495697EB4F21 /* Colors.xcassets */,
 			);
 			name = ReactNativeTemplate;
 			sourceTree = "<group>";
@@ -199,6 +205,8 @@
 				08568585DE7C47F385686F28 /* Montserrat-Medium.ttf in Resources */,
 				1A53189D33A1492F87DCD339 /* Montserrat-Regular.ttf in Resources */,
 				FD586D00D9734264A97AE343 /* .gitkeep in Resources */,
+				B4A4483C49B3487B92A971C8 /* BootSplash.storyboard in Resources */,
+				8B38CFFED2294B2385D98FB2 /* Colors.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
