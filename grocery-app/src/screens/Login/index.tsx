@@ -1,5 +1,6 @@
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import Toast from 'react-native-toast-message';
+import notifee from '@notifee/react-native';
 
 // Apis
 import { useAuthLogin } from '@/apis';
@@ -21,7 +22,8 @@ export const LoginScreen = () => {
 
   const handleSubmit = (param: IAuthParam) => {
     mutate(param, {
-      onSuccess: () => {
+      onSuccess: async () => {
+        await notifee.requestPermission();
         Toast.show({
           type: 'success',
           text1: 'Login success',

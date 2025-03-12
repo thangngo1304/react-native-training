@@ -1,4 +1,7 @@
-import notifee, { AndroidImportance } from '@notifee/react-native';
+import notifee, {
+  AndroidImportance,
+  AuthorizationStatus,
+} from '@notifee/react-native';
 
 interface Notification {
   title: string;
@@ -17,7 +20,16 @@ export const showNotification = async ({ title, body }: Notification) => {
     body,
     android: {
       channelId,
-      smallIcon: 'ic_launcher_foreground',
     },
   });
+};
+
+export const checkNotificationPermission = async () => {
+  const settings = await notifee.getNotificationSettings();
+
+  if (settings.authorizationStatus == AuthorizationStatus.AUTHORIZED) {
+    console.log('Notification permissions has been authorized');
+  } else if (settings.authorizationStatus == AuthorizationStatus.DENIED) {
+    console.log('Notification permissions has been denied');
+  }
 };
