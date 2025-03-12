@@ -1,5 +1,6 @@
 import Toast from 'react-native-toast-message';
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
+import notifee from '@notifee/react-native';
 
 // Apis
 import { useAuthSignup, useCreateCart } from '@/apis';
@@ -30,6 +31,7 @@ export const SignupScreen = () => {
         token: response.accessToken,
       });
 
+      await notifee.requestPermission();
       Toast.show({
         type: 'success',
         text1: 'Register success',
