@@ -32,22 +32,24 @@ const App = () => {
     }
   }, []);
 
-  if (showStorybook) {
+  if (__DEV__ && showStorybook) {
     const StorybookUI = require('./.storybook').default;
     return <StorybookUI />;
   }
 
-  return __DEV__ ? (
-    <PerformanceProfiler onReportPrepared={handleGetReportPrepared}>
-      <QueryClientProvider client={queryClient}>
-        <Navigation />
-        <Toast />
-      </QueryClientProvider>
-    </PerformanceProfiler>
-  ) : (
+  return (
     <QueryClientProvider client={queryClient}>
-      <Navigation />
-      <Toast />
+      {__DEV__ ? (
+        <PerformanceProfiler onReportPrepared={handleGetReportPrepared}>
+          <Navigation />
+          <Toast />
+        </PerformanceProfiler>
+      ) : (
+        <>
+          <Navigation />
+          <Toast />
+        </>
+      )}
     </QueryClientProvider>
   );
 };
