@@ -11,7 +11,7 @@ import { useGetProducts } from '@/apis';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { RootScreenNavigationProps } from '@/interfaces';
+import { Product, RootScreenNavigationProps } from '@/interfaces';
 
 // Styles
 import { styles } from './styles';
@@ -42,6 +42,23 @@ export const CategoryScreen = ({
     navigation.goBack();
   };
 
+  const renderItem = useCallback(
+    ({ item }: { item: Product }) => {
+      return (
+        <ProductCard
+          id={item.id}
+          title={item.title}
+          price={item.price}
+          image={item.image}
+          onNavigation={handleNavigateProductDetail}
+        />
+      );
+    },
+    [handleNavigateProductDetail],
+  );
+
+  const keyExtractor = (item: Product, index: number) => item.id;
+
   return (
     <View style={styles.container}>
       <HeaderNested title={category} onNavigateBack={handleNavigateBack} />
@@ -50,15 +67,8 @@ export const CategoryScreen = ({
         contentContainerStyle={styles.productList}
         columnWrapperStyle={styles.columnWrapper}
         numColumns={2}
-        renderItem={({ item }) => (
-          <ProductCard
-            id={item.id}
-            title={item.title}
-            price={item.price}
-            image={item.image}
-            onNavigation={handleNavigateProductDetail}
-          />
-        )}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
         ListEmptyComponent={
           !isPending ? (
             <Text variant="title" size="lg" style={styles.textWarning}>

@@ -100,10 +100,7 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     [handleNavigateProductDetail],
   );
 
-  const keyExtractor = useCallback(
-    (item: Product, index: number) => item.id.toString(),
-    [],
-  );
+  const keyExtractor = (item: Product, index: number) => item.id.toString();
 
   return (
     <PerformanceMeasureView
@@ -132,7 +129,7 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
           columnWrapperStyle={styles.columnWrapper}
           numColumns={2}
           showsVerticalScrollIndicator={false}
-          onEndReachedThreshold={0.8}
+          onEndReachedThreshold={0.3}
           updateCellsBatchingPeriod={100}
           onEndReached={handleLoadMore}
           refreshControl={
