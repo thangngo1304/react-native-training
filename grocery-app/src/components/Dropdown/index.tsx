@@ -46,6 +46,23 @@ export const Dropdown = ({
     };
   };
 
+  const keyExtractor = (item: ICategory, index: number) => item.id.toString();
+
+  const renderItem = useCallback(
+    ({ item }: { item: ICategory }) => {
+      return (
+        <TouchableOpacity
+          style={styles.dropdownItem}
+          onPress={handleSelect(item.value)}>
+          <Text variant="title" size="xs" style={styles.dropdownItemText}>
+            {item.title}
+          </Text>
+        </TouchableOpacity>
+      );
+    },
+    [handleSelect],
+  );
+
   return (
     <View>
       <TouchableOpacity
@@ -64,19 +81,8 @@ export const Dropdown = ({
           <View style={styles.dropdownList}>
             <FlatList
               data={options}
-              keyExtractor={(item, index) => index.toString()}
-              renderItem={({ item }) => (
-                <TouchableOpacity
-                  style={styles.dropdownItem}
-                  onPress={handleSelect(item.value)}>
-                  <Text
-                    variant="title"
-                    size="xs"
-                    style={styles.dropdownItemText}>
-                    {item.title}
-                  </Text>
-                </TouchableOpacity>
-              )}
+              keyExtractor={keyExtractor}
+              renderItem={renderItem}
             />
           </View>
         </TouchableOpacity>

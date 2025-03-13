@@ -54,19 +54,14 @@ export const ProductCategory = memo(({ onCategory }: TtProductCategory) => {
     [calcWidth, handleCategoryPress],
   );
 
-  const keyExtractor = useCallback(
-    (item: ICategoryScreen, index: number) => item.id.toString(),
-    [],
-  );
+  const keyExtractor = (item: ICategoryScreen, index: number) =>
+    item.id.toString();
 
   return (
     <FlatList
       data={categoryList}
       keyExtractor={keyExtractor}
       numColumns={4}
-      nestedScrollEnabled={true}
-      onEndReachedThreshold={0.8}
-      updateCellsBatchingPeriod={100}
       removeClippedSubviews={true}
       renderItem={renderItem}
     />

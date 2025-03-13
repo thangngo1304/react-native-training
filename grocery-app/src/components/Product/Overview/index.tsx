@@ -10,17 +10,18 @@ import { Product } from '@/interfaces';
 
 // Styles
 import { styles } from './styles';
-import { GestureResponderEvent } from '@shopify/react-native-performance';
 
 export type TProductOverviewProps = {
   title: string;
   productData: Product[];
+  onPress: () => void;
   onNavigation: (id: string) => void;
 };
 
 export const ProductOverview = ({
   title,
   productData,
+  onPress,
   onNavigation,
 }: TProductOverviewProps) => {
   const handleNavigation = (id: string) => {
@@ -33,7 +34,7 @@ export const ProductOverview = ({
         <Text variant="heading" size="xl" style={styles.title}>
           {title}
         </Text>
-        <Button variant="secondary" sizes="xs">
+        <Button variant="secondary" sizes="xs" onPress={onPress}>
           See all
         </Button>
       </View>

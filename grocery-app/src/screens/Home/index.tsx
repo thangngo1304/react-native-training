@@ -62,6 +62,10 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
   };
 
+  const handlePressSeeAll = () => {
+    navigation.navigate(SCREENS.BROWSE_TAB);
+  };
+
   return (
     <PerformanceMeasureView
       interactive={!isLoading}
@@ -78,6 +82,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
         <ProductOverview
           title="New product"
           productData={productData}
+          onPress={handlePressSeeAll}
           onNavigation={handleNavigateProductDetail}
         />
       </View>
