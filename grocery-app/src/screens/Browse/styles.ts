@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     gap: 10,
     paddingTop: 30,
     paddingBottom: 56,
-    paddingHorizontal: 20,
+    paddingHorizontal: 15,
   },
   columnWrapper: {
     justifyContent: 'space-between',
