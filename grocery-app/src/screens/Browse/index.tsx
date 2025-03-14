@@ -130,6 +130,7 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
           numColumns={2}
           showsVerticalScrollIndicator={false}
           onEndReachedThreshold={0.3}
+          maxToRenderPerBatch={4}
           updateCellsBatchingPeriod={100}
           initialNumToRender={6}
           onEndReached={handleLoadMore}
