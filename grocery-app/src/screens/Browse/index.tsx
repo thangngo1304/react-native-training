@@ -131,6 +131,7 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
           showsVerticalScrollIndicator={false}
           onEndReachedThreshold={0.3}
           updateCellsBatchingPeriod={100}
+          initialNumToRender={6}
           onEndReached={handleLoadMore}
           refreshControl={
             <RefreshControl refreshing={isRefetching} onRefresh={refresh} />
