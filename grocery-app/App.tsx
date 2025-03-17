@@ -3,12 +3,13 @@ import {
   PerformanceProfiler,
   RenderPassReport,
 } from '@shopify/react-native-performance';
-import { DevSettings } from 'react-native';
+import { DevSettings, StatusBar } from 'react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Toast from 'react-native-toast-message';
 
 // Components
 import { Navigation } from './src/navigation';
+import { AppTheme } from '@/themes';
 
 export const queryClient = new QueryClient({
   defaultOptions: {},
@@ -41,11 +42,13 @@ const App = () => {
     <QueryClientProvider client={queryClient}>
       {__DEV__ ? (
         <PerformanceProfiler onReportPrepared={handleGetReportPrepared}>
+          <StatusBar backgroundColor={AppTheme.backgroundBody} />
           <Navigation />
           <Toast />
         </PerformanceProfiler>
       ) : (
         <>
+          <StatusBar backgroundColor={AppTheme.backgroundBody} />
           <Navigation />
           <Toast />
         </>
