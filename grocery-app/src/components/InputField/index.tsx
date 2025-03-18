@@ -1,5 +1,5 @@
 import { TextInput, TouchableOpacity, View } from 'react-native';
-import { ReactNode, useCallback, useState } from 'react';
+import { LegacyRef, ReactNode, useState } from 'react';
 
 // Components
 import Text from '../Text';
@@ -16,6 +16,7 @@ import { EyeIcon, EyeOffIcon } from '../icons';
 
 export type InputFieldProps = {
   placeHolder: string;
+  ref?: LegacyRef<TextInput>;
   value?: string;
   variant?: InputVariant;
   errorMessages?: string;
@@ -28,10 +29,12 @@ export type InputFieldProps = {
   onPress?: () => void;
   onBlur?: () => void;
   onFocus?: () => void;
+  onSubmitEditing?: () => void;
 };
 
 export const InputField = ({
   placeHolder,
+  ref,
   value,
   variant = 'default',
   autoCorrect,
@@ -44,6 +47,7 @@ export const InputField = ({
   onChangeText,
   onBlur,
   onFocus,
+  onSubmitEditing,
 }: InputFieldProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [isShowPassword, setIsShowPassword] = useState(!secureTextEntry);
@@ -74,7 +78,10 @@ export const InputField = ({
                 : AppTheme.textPrimary,
             },
           ]}
+          ref={ref}
+          blurOnSubmit={false}
           onChangeText={onChangeText}
+          onSubmitEditing={onSubmitEditing}
           value={value}
           placeholder={placeHolder}
           placeholderTextColor={

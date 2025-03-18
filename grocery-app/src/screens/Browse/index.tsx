@@ -68,12 +68,10 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     [cartItems],
   );
 
-  const handleNavigateProductDetail = useCallback(
-    (id: string) => {
-      navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
-    },
-    [navigation],
-  );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const handleNavigateProductDetail = (id: string) => {
+    navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
+  };
 
   const handleNavigateCartScreen = () => {
     navigation.navigate(SCREENS.CART);
