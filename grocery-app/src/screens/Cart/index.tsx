@@ -67,7 +67,7 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
     [userId, cartItems, mutate],
   );
 
-  const handleCheckout = useCallback(async () => {
+  const handleCheckout = async () => {
     mutate({ userId: userId!, cartItems: [] });
     Toast.show({
       type: 'success',
@@ -80,7 +80,7 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
     });
 
     navigation.navigate(SCREENS.HOME_TAB);
-  }, [mutate, userId, navigation]);
+  };
 
   const handleNavigateBack = () => {
     navigation.goBack();

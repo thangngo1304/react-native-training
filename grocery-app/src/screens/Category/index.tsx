@@ -1,4 +1,3 @@
-import { useCallback } from 'react';
 import { ActivityIndicator, FlatList, View } from 'react-native';
 
 // Components
@@ -31,31 +30,25 @@ export const CategoryScreen = ({
     limit: 6,
   });
 
-  const handleNavigateProductDetail = useCallback(
-    (id: string) => {
-      navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
-    },
-    [navigation],
-  );
+  const handleNavigateProductDetail = (id: string) => {
+    navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
+  };
 
   const handleNavigateBack = () => {
     navigation.goBack();
   };
 
-  const renderItem = useCallback(
-    ({ item }: { item: Product }) => {
-      return (
-        <ProductCard
-          id={item.id}
-          title={item.title}
-          price={item.price}
-          image={item.image}
-          onNavigation={handleNavigateProductDetail}
-        />
-      );
-    },
-    [handleNavigateProductDetail],
-  );
+  const renderItem = ({ item }: { item: Product }) => {
+    return (
+      <ProductCard
+        id={item.id}
+        title={item.title}
+        price={item.price}
+        image={item.image}
+        onNavigation={handleNavigateProductDetail}
+      />
+    );
+  };
 
   const keyExtractor = (item: Product, index: number) => item.id;
 

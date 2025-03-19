@@ -1,5 +1,5 @@
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { useForm } from 'react-hook-form';
 
 // Component
@@ -12,10 +12,11 @@ import { NavLink } from '@/components/NavLink';
 import { AuthParamList, IAuthParam } from '@/interfaces';
 
 // Constants
-import { ERROR_MESSAGES, SCREENS } from '@/constants';
+import { AUTH_SCHEMA, ERROR_MESSAGES, SCREENS } from '@/constants';
 
 // Style
 import { styles } from './styles';
+import { useRef } from 'react';
 
 export interface AuthFormProps {
   error: string | null;
@@ -26,9 +27,16 @@ export interface AuthFormProps {
 export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const { navigate } =
     useNavigation<NavigationProp<AuthParamList, typeof SCREENS.LOGIN>>();
-  const { control, handleSubmit, clearErrors } = useForm<IAuthParam>({
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+    clearErrors,
+  } = useForm<IAuthParam>({
     defaultValues: { email: '', password: '' },
   });
+
+  const passwordRef = useRef<TextInput>(null);
 
   const handleNavigationSignup = () => {
     navigate(SCREENS.SIGNUP);
@@ -48,6 +56,10 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
           control={control}
           name="email"
           clearErrors={clearErrors}
+          rules={AUTH_SCHEMA.EMAIL}
+          isError={!!errors?.email}
+          errorMessages={errors?.email?.message}
+          onSubmitEditing={() => passwordRef.current?.focus()}
         />
         <InputController
           placeHolder="Password"
@@ -55,7 +67,11 @@ export const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
           name="password"
           clearErrors={clearErrors}
           autoCorrect={false}
+          rules={AUTH_SCHEMA.PASSWORD}
+          isError={!!errors.password}
+          errorMessages={errors.password?.message}
           secureTextEntry
+          ref={passwordRef}
         />
       </View>
       {error && (

@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import {
   Control,
   FieldValues,
@@ -8,13 +8,14 @@ import {
   UseFormClearErrors,
 } from 'react-hook-form';
 import { InputField } from '../InputField';
-import { ReactNode, useCallback } from 'react';
+import { LegacyRef, ReactNode, useCallback } from 'react';
 import { InputVariant } from '@/interfaces';
 
 interface InputControllerProps<T extends FieldValues, K extends Path<T>> {
   name: K;
   placeHolder: string;
   control: Control<T>;
+  ref?: LegacyRef<TextInput>;
   rules?: RegisterOptions<T, K>;
   variant?: InputVariant;
   errorMessages?: string;
@@ -28,12 +29,14 @@ interface InputControllerProps<T extends FieldValues, K extends Path<T>> {
   onPress?: () => void;
   onBlur?: () => void;
   onFocus?: () => void;
+  onSubmitEditing?: () => void;
 }
 
 export const InputController = <T extends FieldValues, K extends Path<T>>({
   name,
   control,
   rules,
+  ref,
   placeHolder,
   variant = 'default',
   autoCorrect,
@@ -47,6 +50,7 @@ export const InputController = <T extends FieldValues, K extends Path<T>>({
   onFocus,
   onInputChange,
   clearErrors,
+  onSubmitEditing,
 }: InputControllerProps<T, K>) => {
   const {
     field: { value, onChange },
@@ -64,6 +68,7 @@ export const InputController = <T extends FieldValues, K extends Path<T>>({
     <View>
       <InputField
         value={value}
+        ref={ref}
         onChangeText={handleInputChange}
         placeHolder={placeHolder}
         variant={variant}
@@ -76,6 +81,7 @@ export const InputController = <T extends FieldValues, K extends Path<T>>({
         onPress={onPress}
         onBlur={onBlur}
         onFocus={onFocus}
+        onSubmitEditing={onSubmitEditing}
       />
     </View>
   );
