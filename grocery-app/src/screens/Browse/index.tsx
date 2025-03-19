@@ -68,7 +68,6 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     [cartItems],
   );
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleNavigateProductDetail = (id: string) => {
     navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
   };
@@ -83,20 +82,17 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     }
   };
 
-  const renderItem = useCallback(
-    ({ item }: { item: Product }) => {
-      return (
-        <ProductCard
-          id={item.id}
-          title={item.title}
-          price={item.price}
-          image={item.image}
-          onNavigation={handleNavigateProductDetail}
-        />
-      );
-    },
-    [handleNavigateProductDetail],
-  );
+  const renderItem = ({ item }: { item: Product }) => {
+    return (
+      <ProductCard
+        id={item.id}
+        title={item.title}
+        price={item.price}
+        image={item.image}
+        onNavigation={handleNavigateProductDetail}
+      />
+    );
+  };
 
   const keyExtractor = (item: Product, index: number) => item.id.toString();
 
@@ -151,3 +147,5 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     </PerformanceMeasureView>
   );
 };
+
+BrowseScreen.whyDidYouRender = true;

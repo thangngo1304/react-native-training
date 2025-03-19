@@ -1,5 +1,5 @@
 import { Alert, Linking, TouchableOpacity, View } from 'react-native';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 
 // Components
 import { Header, ProfileItem, Text } from '@/components';
@@ -29,9 +29,9 @@ export const ProfileScreen = () => {
     [cartItems],
   );
 
-  const handleSignout = useCallback(() => {
+  const handleSignout = () => {
     signout();
-  }, []);
+  };
 
   const handleEmailPress = () => {
     Linking.openURL('mailto:info@tradly.co').catch(() => {

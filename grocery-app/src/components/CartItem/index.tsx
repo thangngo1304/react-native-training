@@ -1,7 +1,6 @@
 import { AppTheme } from '@/themes';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import Text from '../Text';
-import { useCallback } from 'react';
 import { styles } from './styles';
 
 export type CartItemProps = {
@@ -21,9 +20,9 @@ export const CartItem = ({
   quantity,
   onRemove,
 }: CartItemProps) => {
-  const handleRemoveItem = useCallback(() => {
+  const handleRemoveItem = () => {
     onRemove && onRemove(id as string);
-  }, [id, onRemove]);
+  };
 
   return (
     <View style={styles.wrapper}>
