@@ -77,3 +77,4 @@ yarn-error.log
 patches
 .vscode
 .env
+ReactotronConfig.ts
