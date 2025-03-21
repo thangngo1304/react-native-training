@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 import Toast from 'react-native-toast-message';
 
@@ -42,30 +42,27 @@ export const CartScreen = ({ navigation }: ProductCartScreenProps) => {
     [cartItems],
   );
 
-  const handleRemoveItem = useCallback(
-    async (productId: string) => {
-      const newCartItems = cartItems?.filter(Item => {
-        const { product } = Item || {};
-        const { id } = product || {};
+  const handleRemoveItem = async (productId: string) => {
+    const newCartItems = cartItems?.filter(Item => {
+      const { product } = Item || {};
+      const { id } = product || {};
 
-        return id !== productId;
-      });
+      return id !== productId;
+    });
 
-      mutate(
-        { userId: userId!, cartItems: newCartItems! },
-        {
-          onSuccess: () => {
-            Toast.show({
-              type: 'success',
-              text1: 'Remove Success',
-              text2: SUCCESS_MESSAGES.DELETE_CART_ITEM,
-            });
-          },
+    mutate(
+      { userId: userId!, cartItems: newCartItems! },
+      {
+        onSuccess: () => {
+          Toast.show({
+            type: 'success',
+            text1: 'Remove Success',
+            text2: SUCCESS_MESSAGES.DELETE_CART_ITEM,
+          });
         },
-      );
-    },
-    [userId, cartItems, mutate],
-  );
+      },
+    );
+  };
 
   const handleCheckout = async () => {
     mutate({ userId: userId!, cartItems: [] });

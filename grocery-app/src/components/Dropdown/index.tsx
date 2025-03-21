@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useState } from 'react';
+import { memo, ReactNode, useCallback, useState } from 'react';
 import { FlatList, Modal, TouchableOpacity, View } from 'react-native';
 
 // Components
@@ -19,7 +19,7 @@ export type DropdownProps = {
   onSelect?: (value: string) => void;
 };
 
-export const Dropdown = ({
+const Dropdown = ({
   defaultValue,
   options = [],
   rightIcon,
@@ -90,3 +90,5 @@ export const Dropdown = ({
     </View>
   );
 };
+
+export default memo(Dropdown);

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
@@ -8,7 +8,7 @@ import Text from '@/components/Text';
 import { Button } from '@/components/Button';
 import { NavLink } from '@/components/NavLink';
 import { InputController } from '@/components/InputController';
-import { ArrowIcon, EyeIcon, EyeOffIcon } from '@/components/icons';
+import { ArrowIcon } from '@/components/icons';
 
 // Interface
 import { AuthParamList, ISignupParam } from '@/interfaces';
@@ -48,10 +48,7 @@ export const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
     },
   });
 
-  const handleSignUp = useCallback(
-    (data: ISignupParam) => onSubmit(data),
-    [onSubmit],
-  );
+  const handleSignUp = (data: ISignupParam) => onSubmit(data);
 
   const handleNavigateBack = () => {
     navigate(SCREENS.LOGIN);

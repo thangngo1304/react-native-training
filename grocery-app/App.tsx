@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   PerformanceProfiler,
   RenderPassReport,
@@ -11,22 +11,15 @@ import Toast from 'react-native-toast-message';
 import { Navigation } from './src/navigation';
 import { AppTheme } from '@/themes';
 
-if (__DEV__) {
-  const whyDidYouRender = require('@welldone-software/why-did-you-render');
-  whyDidYouRender(React, {
-    trackAllPureComponents: true,
-  });
-}
-
 export const queryClient = new QueryClient({
   defaultOptions: {},
 });
 
 const App = () => {
   const [showStorybook, setShowStorybook] = useState(false);
-  const handleGetReportPrepared = useCallback((report: RenderPassReport) => {
+  const handleGetReportPrepared = (report: RenderPassReport) => {
     console.log('Performance Report:', report);
-  }, []);
+  };
 
   useEffect(() => {
     if (__DEV__) {
@@ -63,7 +56,5 @@ const App = () => {
     </QueryClientProvider>
   );
 };
-
-App.whyDidYouRender = true;
 
 export default App;

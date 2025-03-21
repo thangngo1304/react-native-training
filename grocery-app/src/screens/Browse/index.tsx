@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -147,5 +147,3 @@ export const BrowseScreen = ({ navigation }: BrowseScreenProps) => {
     </PerformanceMeasureView>
   );
 };
-
-BrowseScreen.whyDidYouRender = true;
