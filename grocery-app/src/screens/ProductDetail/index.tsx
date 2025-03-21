@@ -1,4 +1,3 @@
-import { useCallback } from 'react';
 import Toast from 'react-native-toast-message';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 
@@ -49,7 +48,7 @@ export const ProductDetailScreen = ({
     navigation.goBack();
   };
 
-  const handleAddToCart = useCallback(async () => {
+  const handleAddToCart = async () => {
     const currentCartItems = getCart?.cartItems || [];
     const newCartItems = [...(currentCartItems || [])];
 
@@ -92,7 +91,7 @@ export const ProductDetailScreen = ({
     );
 
     navigation.navigate(SCREENS.CART);
-  }, [getCart, userId, updateCart, navigation, id, productDetails]);
+  };
 
   const {
     title,
