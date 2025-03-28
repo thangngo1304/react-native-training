@@ -21,11 +21,11 @@ export const AUTH_SCHEMA = {
     validate: (value: string) => {
       if (!REGEX.LENGTH_IS_EIGHT.test(value)) {
         return ERROR_MESSAGES.PASS_WORD_SHORT;
-      }
+      };
 
       if (!REGEX.PASSWORD.test(value)) {
         return ERROR_MESSAGES.PASS_WORD_WEAK;
-      }
+      };
 
       return true;
     },
@@ -35,7 +35,7 @@ export const AUTH_SCHEMA = {
     validate: (val: string, { password }: { password: string }) => {
       if (password && val !== password) {
         return ERROR_MESSAGES.PASSWORD_NOT_MATCH;
-      }
+      };
     },
   },
 };

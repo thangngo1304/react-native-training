@@ -3,11 +3,11 @@ import { ICartItem } from '@/interfaces';
 export const formatAmountNumber = (value: string): string => {
   if (!value) {
     return value;
-  }
+  };
 
   if (Number.isNaN(parseFloat(value))) {
     return '';
-  }
+  };
 
   const dotIndex = value.indexOf('.');
   const newValue =

@@ -23,11 +23,11 @@ export const useCreateCart = () => {
     mutationFn: async ({ cartItems, userId, token }) => {
       if (!userId) {
         throw new Error('User ID is missing');
-      }
+      };
 
       if (!token) {
         throw new Error('Authorization token is missing');
-      }
+      };
 
       const payload = {
         cartItems,

@@ -13,4 +13,4 @@ export default function OrderHistoryScreen() {
       <Text>Order history</Text>
     </View>
   );
-}
+};

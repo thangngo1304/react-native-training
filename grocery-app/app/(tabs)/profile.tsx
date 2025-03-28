@@ -13,4 +13,4 @@ export default function ProfileScreen() {
       <Text>Profile Screen</Text>
     </View>
   );
-}
+};

@@ -44,7 +44,7 @@ export const authStore = createWithEqualityFn(
       onRehydrateStorage: () => state => {
         if (state?.accessToken) {
           state.accessToken = decryptToken(state.accessToken);
-        }
+        };
       },
     },
   ),

@@ -1,12 +1,10 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
 import { HomeIcon, OrderIcon, ProfileIcon, SearchIcon } from '@/components';
 import { AppTheme } from '@/themes';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
   return (
     <Tabs

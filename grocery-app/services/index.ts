@@ -23,7 +23,7 @@ class APIHelper {
       .catch((error: AxiosError) => {
         if (!error.response) {
           throw new Error('Network error. Please try again later.');
-        }
+        };
 
         throw error.response.data;
       });
