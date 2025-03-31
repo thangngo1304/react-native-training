@@ -1,12 +1,12 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   createJSONStorage,
   persist,
   subscribeWithSelector,
-} from 'zustand/middleware';
-import { shallow } from 'zustand/shallow';
-import { createWithEqualityFn } from 'zustand/traditional';
-import { User } from '@/interfaces';
+} from "zustand/middleware";
+import { shallow } from "zustand/shallow";
+import { createWithEqualityFn } from "zustand/traditional";
+import { User } from "@/interfaces";
 
 export type UserStore = User & {
   setUserInfo: (userInfo: Partial<User>) => void;
@@ -14,16 +14,16 @@ export type UserStore = User & {
 };
 
 export const INITIAL_USER_STATE: User = {
-  id: '',
-  firstName: '',
-  lastName: '',
-  email: '',
-  password: '',
+  id: "",
+  firstName: "",
+  lastName: "",
+  email: "",
+  password: "",
 };
 
 export const userStore = createWithEqualityFn(
   persist<UserStore>(
-    set => ({
+    (set) => ({
       ...INITIAL_USER_STATE,
       setUserInfo: (userInfo: Partial<User>) => {
         set((state: User) => ({
@@ -36,7 +36,7 @@ export const userStore = createWithEqualityFn(
       },
     }),
     {
-      name: 'user',
+      name: "user",
       storage: createJSONStorage(() => AsyncStorage),
     },
   ),

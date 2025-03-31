@@ -1,11 +1,11 @@
-import { AppTheme } from '@/themes';
-import { StyleSheet } from 'react-native';
+import { AppTheme } from "@/themes";
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   wrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 10,
   },
   avatar: {
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     height: 32,
     borderRadius: 150,
     backgroundColor: AppTheme.backgroundBody,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

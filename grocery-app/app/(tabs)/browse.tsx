@@ -1,5 +1,4 @@
-import { View, Text } from 'react-native';
-
+import { View, Text } from "react-native";
 
 export default function BrowseScreen() {
   return (
@@ -13,4 +12,4 @@ export default function BrowseScreen() {
       <Text>Browse</Text>
     </View>
   );
-};
+}

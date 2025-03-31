@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { G, Mask, Path, Defs, ClipPath } from 'react-native-svg';
+import * as React from "react";
+import Svg, { G, Mask, Path, Defs, ClipPath } from "react-native-svg";
 
 type TProfileIconProps = {
   color: string;
@@ -16,8 +16,9 @@ export const ProfileIcon = ({ color }: TProfileIconProps) => (
         y={0}
         maskUnits="userSpaceOnUse"
         style={{
-          maskType: 'luminance',
-        }}>
+          maskType: "luminance",
+        }}
+      >
         <Path fill="#fff" d="M0 0h24v24H0z" />
       </Mask>
       <G mask="url(#b)">
@@ -29,8 +30,9 @@ export const ProfileIcon = ({ color }: TProfileIconProps) => (
           y={-2}
           maskUnits="userSpaceOnUse"
           style={{
-            maskType: 'luminance',
-          }}>
+            maskType: "luminance",
+          }}
+        >
           <Path fill="#fff" d="M2-2h22v29H2z" />
         </Mask>
         <G mask="url(#c)">

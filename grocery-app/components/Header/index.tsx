@@ -1,8 +1,8 @@
-import { TouchableOpacity, View } from 'react-native';
-import { memo } from 'react';
+import { TouchableOpacity, View } from "react-native";
+import { memo } from "react";
 
 // Components
-import Text from '../Text';
+import Text from "../Text";
 import {
   CartIcon,
   CategoryIcon,
@@ -10,18 +10,18 @@ import {
   SearchIcon,
   SortIcon,
   WishListIcon,
-} from '../icons';
-import InputField from '../InputField';
-import Dropdown from '../Dropdown';
+} from "../icons";
+import InputField from "../InputField";
+import Dropdown from "../Dropdown";
 
 // Themes
-import { AppTheme } from '@/themes';
+import { AppTheme } from "@/themes";
 
 // Interface
-import { ICategory } from '@/interfaces';
+import { ICategory } from "@/interfaces";
 
 // Style
-import { styles } from './styles';
+import { styles } from "./styles";
 
 export type HeaderProps = {
   title: string;
@@ -69,7 +69,8 @@ const HeaderComponent = ({
           <TouchableOpacity
             style={styles.navLink}
             testID="cart-button"
-            onPress={handleNavigation}>
+            onPress={handleNavigation}
+          >
             <View style={styles.totalQuantity}>
               <Text size="xs" color={AppTheme.textPrimary}>
                 {totalQuantity}

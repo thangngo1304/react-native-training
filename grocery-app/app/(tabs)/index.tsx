@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useMemo } from "react";
+import { StyleSheet, View } from "react-native";
 
 // Apis
-import { useGetCart, useGetProducts } from '@/apis';
+import { useGetCart, useGetProducts } from "@/apis";
 
 // Components
 import {
@@ -10,28 +10,26 @@ import {
   OverviewCard,
   ProductCategory,
   ProductOverview,
-} from '@/components';
+} from "@/components";
 
 // Constants
-import { SCREENS } from '@/constants';
+import { SCREENS } from "@/constants";
 
 // Interface
 
 // Utils
-import { calculateTotalQuantity } from '@/utils';
+import { calculateTotalQuantity } from "@/utils";
 
 // Style
-import { AppTheme } from '@/themes';
-
+import { AppTheme } from "@/themes";
 
 const PerformanceMeasureView = __DEV__
-  ? require('@shopify/react-native-performance').PerformanceMeasureView
+  ? require("@shopify/react-native-performance").PerformanceMeasureView
   : View;
 
 const useStartProfiler = __DEV__
-  ? require('@shopify/react-native-performance').useStartProfiler
-  : () => () => { };
-
+  ? require("@shopify/react-native-performance").useStartProfiler
+  : () => () => {};
 
 export default function HomeScreen() {
   const { productData, isLoading } = useGetProducts();
@@ -68,21 +66,22 @@ export default function HomeScreen() {
   return (
     <PerformanceMeasureView
       interactive={!isLoading}
-      screenName={SCREENS.HOME_TAB}>
+      screenName={SCREENS.HOME_TAB}
+    >
       <View style={styles.container}>
         <Header
           title="Groceries"
           totalQuantity={totalQuantity}
-          onNavigate={() => { }}
+          onNavigate={() => {}}
           isSearch
         />
         <OverviewCard />
-        <ProductCategory onCategory={() => { }} />
+        <ProductCategory onCategory={() => {}} />
         <ProductOverview
           title="New product"
           productData={productData}
-          onPress={() => { }}
-          onNavigation={() => { }}
+          onPress={() => {}}
+          onNavigation={() => {}}
         />
       </View>
     </PerformanceMeasureView>

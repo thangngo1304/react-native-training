@@ -1,18 +1,18 @@
-import { TextInput, TouchableOpacity, View } from 'react-native';
-import { LegacyRef, ReactNode, useState } from 'react';
+import { TextInput, TouchableOpacity, View } from "react-native";
+import { LegacyRef, ReactNode, useState } from "react";
 
 // Components
-import Text from '../Text';
+import Text from "../Text";
 
 // Themes
-import { AppTheme } from '@/themes';
+import { AppTheme } from "@/themes";
 
 // Interfaces
-import { InputVariant } from '@/interfaces';
+import { InputVariant } from "@/interfaces";
 
 // Styles
-import { inputVariant, styles } from './styles';
-import { EyeIcon, EyeOffIcon } from '../icons';
+import { inputVariant, styles } from "./styles";
+import { EyeIcon, EyeOffIcon } from "../icons";
 
 export type InputFieldProps = {
   placeHolder: string;
@@ -36,7 +36,7 @@ const InputField = ({
   placeHolder,
   ref,
   value,
-  variant = 'default',
+  variant = "default",
   autoCorrect,
   rightIcon,
   leftIcon,
@@ -85,7 +85,7 @@ const InputField = ({
           value={value}
           placeholder={placeHolder}
           placeholderTextColor={
-            variant === 'default'
+            variant === "default"
               ? AppTheme.textBottomTab
               : AppTheme.textSeptenary
           }
@@ -99,7 +99,8 @@ const InputField = ({
           <TouchableOpacity
             style={styles.rightIcon}
             testID="button"
-            onPress={handleShowPassword}>
+            onPress={handleShowPassword}
+          >
             {isShowPassword ? <EyeIcon /> : <EyeOffIcon />}
           </TouchableOpacity>
         ) : (
@@ -119,4 +120,4 @@ const InputField = ({
   );
 };
 
-export default InputField
+export default InputField;

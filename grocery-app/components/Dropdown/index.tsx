@@ -1,15 +1,15 @@
-import { memo, ReactNode, useCallback, useState } from 'react';
-import { FlatList, Modal, TouchableOpacity, View } from 'react-native';
+import { memo, ReactNode, useCallback, useState } from "react";
+import { FlatList, Modal, TouchableOpacity, View } from "react-native";
 
 // Components
-import Text from '../Text';
+import Text from "../Text";
 
 // Interfaces
-import { ICategory } from '@/interfaces';
+import { ICategory } from "@/interfaces";
 
 // Styles
-import { styles } from './styles';
-import { GestureResponderEvent } from '@shopify/react-native-performance';
+import { styles } from "./styles";
+import { GestureResponderEvent } from "@shopify/react-native-performance";
 
 export type DropdownProps = {
   defaultValue: string;
@@ -53,7 +53,8 @@ const Dropdown = ({
       return (
         <TouchableOpacity
           style={styles.dropdownItem}
-          onPress={handleSelect(item.value)}>
+          onPress={handleSelect(item.value)}
+        >
           <Text variant="title" size="xs" style={styles.dropdownItemText}>
             {item.title}
           </Text>
@@ -68,10 +69,11 @@ const Dropdown = ({
       <TouchableOpacity
         style={styles.dropdownButton}
         onPress={handlePress(true)}
-        disabled={isDisabled}>
+        disabled={isDisabled}
+      >
         {rightIcon && <View>{rightIcon}</View>}
-        <Text size="xs" style={{ textTransform: 'capitalize' }}>
-          {selectedValue === '' ? defaultValue : selectedValue}
+        <Text size="xs" style={{ textTransform: "capitalize" }}>
+          {selectedValue === "" ? defaultValue : selectedValue}
         </Text>
       </TouchableOpacity>
 

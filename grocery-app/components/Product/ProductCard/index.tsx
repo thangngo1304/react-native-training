@@ -1,16 +1,16 @@
-import { Image, TouchableOpacity, View } from 'react-native';
-import { GestureResponderEvent } from '@shopify/react-native-performance';
+import { Image, TouchableOpacity, View } from "react-native";
+import { GestureResponderEvent } from "@shopify/react-native-performance";
 
 // Components
-import Text from '../../Text';
-import { textSizes } from '../../Text/styles';
-import Avatar from '@/components/Avatar';
+import Text from "../../Text";
+import { textSizes } from "../../Text/styles";
+import Avatar from "@/components/Avatar";
 
 // Themes
-import { AppTheme } from '@/themes';
+import { AppTheme } from "@/themes";
 
 // Styles
-import { styles } from './styles';
+import { styles } from "./styles";
 
 export type ProductCardProps = {
   id: string;
@@ -38,7 +38,7 @@ const ProductCard = ({
           source={
             image
               ? { uri: image }
-              : require('../../../assets/images/default-thumbnail.jpg')
+              : require("../../../assets/images/default-thumbnail.jpg")
           }
           style={[styles.productImage]}
           resizeMode="cover"
@@ -49,7 +49,8 @@ const ProductCard = ({
             color={AppTheme.textTertiary}
             style={[styles.productTitle, textSizes.base]}
             numberOfLines={1}
-            ellipsizeMode="tail">
+            ellipsizeMode="tail"
+          >
             {title}
           </Text>
           <View style={[styles.productInfo]}>

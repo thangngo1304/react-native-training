@@ -1,4 +1,4 @@
-import { ImageSourcePropType } from 'react-native';
+import { ImageSourcePropType } from "react-native";
 
 export interface ICategoryScreen {
   id: number;
@@ -13,12 +13,12 @@ export interface ICategory {
 }
 
 export enum FilterProduct {
-  BEVERAGES = 'beverages',
-  BREAD_BAKERY = 'read & bakery',
-  VEGETABLES = 'vegetables',
-  FRUIT = 'fruit',
-  EGG = 'egg',
-  FROZEN_VEG = 'frozen veg',
-  HOMECARE = 'homecare',
-  PET_CARE = 'pet care',
+  BEVERAGES = "beverages",
+  BREAD_BAKERY = "read & bakery",
+  VEGETABLES = "vegetables",
+  FRUIT = "fruit",
+  EGG = "egg",
+  FROZEN_VEG = "frozen veg",
+  HOMECARE = "homecare",
+  PET_CARE = "pet care",
 }

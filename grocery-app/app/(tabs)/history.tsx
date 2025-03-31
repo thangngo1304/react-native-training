@@ -1,5 +1,4 @@
-import { View, Text } from 'react-native';
-
+import { View, Text } from "react-native";
 
 export default function OrderHistoryScreen() {
   return (
@@ -13,4 +12,4 @@ export default function OrderHistoryScreen() {
       <Text>Order history</Text>
     </View>
   );
-};
+}

@@ -1,1 +1,1 @@
-export type InputVariant = 'default' | 'search';
+export type InputVariant = "default" | "search";

@@ -1,16 +1,16 @@
-import { useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import AppIntroSlider from 'react-native-app-intro-slider';
-import { Link } from 'expo-router';
+import React, { useRef, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import AppIntroSlider from "react-native-app-intro-slider";
+import { Link } from "expo-router";
 
 // Components
-import { Button, SlideItem } from '@/components';
+import { Button, SlideItem } from "@/components";
 
 // Constants
-import { slides } from '@/constants';
+import { slides } from "@/constants";
 
 // Themes
-import { AppTheme } from '@/themes';
+import { AppTheme } from "@/themes";
 
 const BoardingScreen = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -19,9 +19,8 @@ const BoardingScreen = () => {
     if (slideRef.current) {
       slideRef.current.goToSlide(currentIndex + 1);
       setCurrentIndex(currentIndex + 1);
-    };
+    }
   };
-
 
   const handleRenderNextButton = () => {
     return (
@@ -32,9 +31,7 @@ const BoardingScreen = () => {
   };
 
   const handleRenderDoneButton = () => {
-    return (
-      <Link href="/login">Finish</Link>
-    );
+    return <Link href="/login">Finish</Link>;
   };
 
   return (
@@ -48,7 +45,7 @@ const BoardingScreen = () => {
           <SlideItem image={item.image} title={item.title} />
         )}
         bottomButton
-        onSlideChange={index => setCurrentIndex(index)}
+        onSlideChange={(index) => setCurrentIndex(index)}
         renderNextButton={handleRenderNextButton}
         renderDoneButton={handleRenderDoneButton}
       />
@@ -61,7 +58,7 @@ export default BoardingScreen;
 const styles = StyleSheet.create({
   container: {
     backgroundColor: AppTheme.backgroundPrimary,
-    height: '100%',
+    height: "100%",
   },
   productList: {
     gap: 10,
@@ -70,12 +67,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   columnWrapper: {
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     gap: 10,
   },
   textWarning: {
     color: AppTheme.textQuinary,
-    textAlign: 'center',
+    textAlign: "center",
   },
   dotStyle: {
     backgroundColor: AppTheme.backgroundBody,

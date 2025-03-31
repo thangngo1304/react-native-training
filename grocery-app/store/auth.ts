@@ -1,12 +1,12 @@
-import { createWithEqualityFn } from 'zustand/traditional';
-import { createJSONStorage, persist } from 'zustand/middleware';
-import { shallow } from 'zustand/shallow';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import CryptoJS from 'react-native-crypto-js';
+import { createWithEqualityFn } from "zustand/traditional";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { shallow } from "zustand/shallow";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import CryptoJS from "react-native-crypto-js";
 
 // Types
-import { AuthState, AuthStore } from '@/interfaces';
-import { SECRET_KEY } from '@/constants';
+import { AuthState, AuthStore } from "@/interfaces";
+import { SECRET_KEY } from "@/constants";
 
 export const INITIAL_AUTH_STATE: AuthState = {};
 
@@ -28,7 +28,7 @@ export const decryptToken = (
 
 export const authStore = createWithEqualityFn(
   persist<AuthStore>(
-    set => ({
+    (set) => ({
       ...INITIAL_AUTH_STATE,
       setAccessToken: (token: string) => {
         const encryptedToken = encryptToken(token);
@@ -39,12 +39,12 @@ export const authStore = createWithEqualityFn(
       },
     }),
     {
-      name: 'auth',
+      name: "auth",
       storage: createJSONStorage(() => AsyncStorage),
-      onRehydrateStorage: () => state => {
+      onRehydrateStorage: () => (state) => {
         if (state?.accessToken) {
           state.accessToken = decryptToken(state.accessToken);
-        };
+        }
       },
     },
   ),

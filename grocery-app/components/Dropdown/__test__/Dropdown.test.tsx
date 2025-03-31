@@ -1,29 +1,29 @@
-import { fireEvent, render, screen } from 'test-utils';
-import { Dropdown, DropdownProps } from '..';
-import { ICategory } from '@/interfaces';
+import { fireEvent, render, screen } from "test-utils";
+import { Dropdown, DropdownProps } from "..";
+import { ICategory } from "@/interfaces";
 
 const mockOnSelect = jest.fn();
 
 const options: ICategory[] = [
-  { id: 1, title: 'Option 1', value: 'option1' },
-  { id: 2, title: 'Option 2', value: 'option2' },
+  { id: 1, title: "Option 1", value: "option1" },
+  { id: 2, title: "Option 2", value: "option2" },
 ];
 
-describe('Dropwdown component', () => {
+describe("Dropwdown component", () => {
   const mockProps: DropdownProps = {
-    defaultValue: '',
+    defaultValue: "",
   };
 
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  it('Should render properly', () => {
+  it("Should render properly", () => {
     const { toJSON } = render(<Dropdown {...mockProps} />);
     expect(toJSON).toMatchSnapshot();
   });
 
-  test('renders with default value', () => {
+  test("renders with default value", () => {
     render(
       <Dropdown
         defaultValue="Select an option"
@@ -31,10 +31,10 @@ describe('Dropwdown component', () => {
         onSelect={mockOnSelect}
       />,
     );
-    expect(screen.getByText('Select an option')).toBeTruthy();
+    expect(screen.getByText("Select an option")).toBeTruthy();
   });
 
-  test('opens dropdown when pressed', () => {
+  test("opens dropdown when pressed", () => {
     render(
       <Dropdown
         defaultValue="Select an option"
@@ -42,12 +42,12 @@ describe('Dropwdown component', () => {
         onSelect={mockOnSelect}
       />,
     );
-    fireEvent.press(screen.getByText('Select an option'));
-    expect(screen.getByText('Option 1')).toBeTruthy();
-    expect(screen.getByText('Option 2')).toBeTruthy();
+    fireEvent.press(screen.getByText("Select an option"));
+    expect(screen.getByText("Option 1")).toBeTruthy();
+    expect(screen.getByText("Option 2")).toBeTruthy();
   });
 
-  test('calls onSelect and updates value when an option is selected', () => {
+  test("calls onSelect and updates value when an option is selected", () => {
     render(
       <Dropdown
         defaultValue="Select an option"
@@ -55,13 +55,13 @@ describe('Dropwdown component', () => {
         onSelect={mockOnSelect}
       />,
     );
-    fireEvent.press(screen.getByText('Select an option'));
-    fireEvent.press(screen.getByText('Option 1'));
-    expect(mockOnSelect).toHaveBeenCalledWith('option1');
-    expect(screen.getByText('Option 1')).toBeTruthy();
+    fireEvent.press(screen.getByText("Select an option"));
+    fireEvent.press(screen.getByText("Option 1"));
+    expect(mockOnSelect).toHaveBeenCalledWith("option1");
+    expect(screen.getByText("Option 1")).toBeTruthy();
   });
 
-  test('closes dropdown after selecting an option', () => {
+  test("closes dropdown after selecting an option", () => {
     render(
       <Dropdown
         defaultValue="Select an option"
@@ -69,8 +69,8 @@ describe('Dropwdown component', () => {
         onSelect={mockOnSelect}
       />,
     );
-    fireEvent.press(screen.getByText('Select an option'));
-    fireEvent.press(screen.getByText('Option 1'));
-    expect(screen.queryByText('Option 2')).toBeNull();
+    fireEvent.press(screen.getByText("Select an option"));
+    fireEvent.press(screen.getByText("Option 1"));
+    expect(screen.queryByText("Option 2")).toBeNull();
   });
 });

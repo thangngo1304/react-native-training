@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { Mask, Path, G, Circle, Defs, ClipPath } from 'react-native-svg';
+import * as React from "react";
+import Svg, { Mask, Path, G, Circle, Defs, ClipPath } from "react-native-svg";
 
 export const MoreIcon = () => (
   <Svg fill="none" width={24} height={24}>
@@ -11,8 +11,9 @@ export const MoreIcon = () => (
       y={0}
       maskUnits="userSpaceOnUse"
       style={{
-        maskType: 'luminance',
-      }}>
+        maskType: "luminance",
+      }}
+    >
       <Path fill="#fff" d="M0 0h24v24H0z" />
     </Mask>
     <G fill="#fff" clipPath="url(#b)">

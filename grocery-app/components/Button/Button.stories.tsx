@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from "@storybook/react";
 
-import { Button } from './index';
+import { Button } from "./index";
 
 const meta = {
-  title: 'components/Button',
+  title: "components/Button",
   component: Button,
 } satisfies Meta<typeof Button>;
 
@@ -13,40 +13,40 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    children: 'Contact',
-    variant: 'primary',
+    children: "Contact",
+    variant: "primary",
     onPress: () => {},
   },
 };
 
 export const Secondary: Story = {
   args: {
-    children: 'Contact',
-    variant: 'secondary',
+    children: "Contact",
+    variant: "secondary",
     onPress: () => {},
   },
 };
 
 export const Tertiary: Story = {
   args: {
-    children: 'Contact',
-    variant: 'tertiary',
+    children: "Contact",
+    variant: "tertiary",
     onPress: () => {},
   },
 };
 
 export const Quaternary: Story = {
   args: {
-    children: 'Contact',
-    variant: 'quaternary',
+    children: "Contact",
+    variant: "quaternary",
     onPress: () => {},
   },
 };
 
 export const Quinary: Story = {
   args: {
-    children: 'Contact',
-    variant: 'quinary',
+    children: "Contact",
+    variant: "quinary",
     onPress: () => {},
   },
 };

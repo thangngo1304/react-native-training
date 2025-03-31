@@ -1,4 +1,4 @@
 export enum Sort {
-  DESC = 'desc',
-  ASC = 'asc',
+  DESC = "desc",
+  ASC = "asc",
 }

@@ -1,5 +1,5 @@
-import { User } from './auth';
-import { ICartItem } from './cart';
+import { User } from "./auth";
+import { ICartItem } from "./cart";
 
 export type ResponseData<T> = {
   user: Partial<User>;

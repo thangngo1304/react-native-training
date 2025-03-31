@@ -4,26 +4,26 @@ import {
   Image,
   TouchableOpacity,
   View,
-} from 'react-native';
-import { memo } from 'react';
-import { GestureResponderEvent } from '@shopify/react-native-performance';
+} from "react-native";
+import { memo } from "react";
+import { GestureResponderEvent } from "@shopify/react-native-performance";
 
 // Components
-import Text from '@/components/Text';
+import Text from "@/components/Text";
 
 // Constants
-import { categoryList } from '@/constants';
+import { categoryList } from "@/constants";
 
 // Style
-import { styles } from './styles';
-import { ICategoryScreen } from '@/interfaces';
+import { styles } from "./styles";
+import { ICategoryScreen } from "@/interfaces";
 
 export type TtProductCategory = {
   onCategory: (category: string) => void;
 };
 
 const ProductCategory = ({ onCategory }: TtProductCategory) => {
-  const screenWith = Dimensions.get('window').width;
+  const screenWith = Dimensions.get("window").width;
   const calcWidth = screenWith / 4;
 
   const handleCategoryPress = (category: string) => {
@@ -37,7 +37,8 @@ const ProductCategory = ({ onCategory }: TtProductCategory) => {
       <TouchableOpacity
         key={item.id}
         style={[styles.item, { width: calcWidth }]}
-        onPress={handleCategoryPress(item.title)}>
+        onPress={handleCategoryPress(item.title)}
+      >
         <Image source={item.image} resizeMode="cover" style={styles.image} />
         <View style={styles.overlay}>
           <Text variant="title" size="xs">

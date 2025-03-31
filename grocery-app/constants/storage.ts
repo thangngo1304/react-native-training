@@ -1,4 +1,4 @@
 export enum STORAGE_KEY {
-  TOKEN = 'accessToken',
-  USER = 'user',
+  TOKEN = "accessToken",
+  USER = "user",
 }

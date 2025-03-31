@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { Mask, Path, G } from 'react-native-svg';
+import * as React from "react";
+import Svg, { Mask, Path, G } from "react-native-svg";
 
 export const SortIcon = () => (
   <Svg fill="none" width={16} height={16}>
@@ -11,8 +11,9 @@ export const SortIcon = () => (
       y={0}
       maskUnits="userSpaceOnUse"
       style={{
-        maskType: 'luminance',
-      }}>
+        maskType: "luminance",
+      }}
+    >
       <Path fill="#fff" d="M0 0h16v16H0z" />
     </Mask>
     <G mask="url(#a)">

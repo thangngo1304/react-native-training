@@ -1,27 +1,27 @@
-import { MOCK_PRODUCT_DATA } from '@/mocks';
-import { APIs } from '@/services';
-import { useGetProductDetails, useGetProducts } from '../product';
-import { renderHook, waitFor } from 'test-utils';
-import { API_PATH } from '@/constants';
+import { MOCK_PRODUCT_DATA } from "@/mocks";
+import { APIs } from "@/services";
+import { useGetProductDetails, useGetProducts } from "../product";
+import { renderHook, waitFor } from "test-utils";
+import { API_PATH } from "@/constants";
 
-jest.mock('@/services', () => ({
+jest.mock("@/services", () => ({
   APIs: {
     get: jest.fn(),
     getById: jest.fn(),
   },
 }));
 
-jest.mock('@/store', () => ({
+jest.mock("@/store", () => ({
   authStore: jest.fn(() => ({
     setAccessToken: jest.fn(),
     getState: jest.fn(() => ({ clearAccessToken: jest.fn() })),
   })),
 }));
 
-describe('useGetProducts', () => {
-  it('should call API to fetch product', async () => {
+describe("useGetProducts", () => {
+  it("should call API to fetch product", async () => {
     const mockProductResponse = { productData: MOCK_PRODUCT_DATA };
-    jest.spyOn(APIs, 'get').mockResolvedValue(mockProductResponse);
+    jest.spyOn(APIs, "get").mockResolvedValue(mockProductResponse);
 
     const { result } = renderHook(() => useGetProducts(), {
       withQueryClient: true,
@@ -34,10 +34,10 @@ describe('useGetProducts', () => {
   });
 });
 
-describe('useGetProductsDetail', () => {
-  it('should call API to fetch product detail', async () => {
+describe("useGetProductsDetail", () => {
+  it("should call API to fetch product detail", async () => {
     const mockProductResponse = { productData: MOCK_PRODUCT_DATA };
-    jest.spyOn(APIs, 'getById').mockResolvedValue(mockProductResponse);
+    jest.spyOn(APIs, "getById").mockResolvedValue(mockProductResponse);
 
     const { result } = renderHook(
       () => useGetProductDetails(MOCK_PRODUCT_DATA.id),

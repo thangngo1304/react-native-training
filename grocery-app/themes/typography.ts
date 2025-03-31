@@ -1,7 +1,7 @@
 export const FONTS = {
-  bold: 'Montserrat-Bold',
-  regular: 'Montserrat-Regular',
-  medium: 'Montserrat-Medium',
+  bold: "Montserrat-Bold",
+  regular: "Montserrat-Regular",
+  medium: "Montserrat-Medium",
 };
 
 export const fontSizes = {
@@ -20,7 +20,7 @@ export const lineHeights = {
   md: 20,
   lg: 22,
   xl: 24,
-  '2xl': 28,
-  '3xl': 30,
-  '4xl': 32,
+  "2xl": 28,
+  "3xl": 30,
+  "4xl": 32,
 } as const;
