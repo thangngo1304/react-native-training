@@ -1,14 +1,14 @@
-import { API_PATH } from "@/constants";
+import { API_PATH } from '@/constants';
 import {
   AuthLoginPayload,
   AuthLoginResponse,
   User,
   AuthRegisterResponse,
   ResponseData,
-} from "@/interfaces";
-import { APIs } from "@/services";
-import { authStore, userStore } from "@/store";
-import { useMutation } from "@tanstack/react-query";
+} from '@/interfaces';
+import { APIs } from '@/services';
+import { authStore, userStore } from '@/store';
+import { useMutation } from '@tanstack/react-query';
 
 export const useAuthSignup = () => {
   const setAccessToken = authStore((state) => state.setAccessToken);
@@ -24,6 +24,7 @@ export const useAuthSignup = () => {
         lastName,
         password,
       };
+      console.log('newUser', newUser);
 
       return APIs.post(API_PATH.USER, { data: newUser });
     },

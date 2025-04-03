@@ -11,3 +11,4 @@ export { default as OverviewCard } from "./OverviewCard";
 export { default as SlideItem } from "./SlideItem";
 export { default as InputController } from "./InputController";
 export { default as NavLink } from "./NavLink";
+export { default as ProfileItem } from "./ProfileItem";

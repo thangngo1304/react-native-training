@@ -36,6 +36,10 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "API_URL": "https://react-native-service.onrender.com/",
+      "ENV": "production"
     }
   }
 }

@@ -12,10 +12,11 @@ import { LoginForm } from "@/components";
 import { IAuthParam } from "@/interfaces";
 
 // Constants
-import { SUCCESS_MESSAGES } from "@/constants";
+import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 
 // Themes
 import { AppTheme } from "@/themes";
+import { router } from "expo-router";
 
 export default function LoginScreen() {
   const { mutate, isPending, error } = useAuthLogin();
@@ -29,6 +30,7 @@ export default function LoginScreen() {
           text1: 'Login success',
           text2: SUCCESS_MESSAGES.LOGIN,
         });
+        router.push(ROUTES.HOME)
       },
       onError: err => {
         Toast.show({

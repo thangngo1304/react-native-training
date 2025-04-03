@@ -21,6 +21,7 @@ import { styles } from "./styles";
 import InputController from '../../InputController/index';
 import Button from "@/components/Button";
 import NavLink from "@/components/NavLink";
+import { router } from "expo-router";
 
 interface SignupFormProps {
   isLoading?: boolean;
@@ -63,7 +64,7 @@ const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
   return (
     <View style={styles.container}>
       <Pressable
-        onPress={() => { }}
+        onPress={() => router.back()}
         testID="back-icon"
         style={styles.buttonIcon}
       >
@@ -140,7 +141,7 @@ const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
       <NavLink
         text="Have an account?"
         link="Sign in"
-        onPress={() => { }}
+        onPress={() => router.back()}
       />
     </View>
   );

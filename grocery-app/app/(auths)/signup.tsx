@@ -6,7 +6,7 @@ import { Keyboard, StyleSheet, TouchableWithoutFeedback, View } from 'react-nati
 import { useAuthSignup, useCreateCart } from '@/apis';
 
 // Constants
-import { SUCCESS_MESSAGES } from '@/constants';
+import { ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Components
 import { SignupForm } from '@/components';
@@ -14,6 +14,7 @@ import { SignupForm } from '@/components';
 // Interface
 import { ISignupParam } from '@/interfaces';
 import { AppTheme } from '@/themes';
+import { router } from 'expo-router';
 
 
 const SignupScreen = () => {
@@ -36,6 +37,7 @@ const SignupScreen = () => {
         text1: 'Register success',
         text2: SUCCESS_MESSAGES.REGISTER,
       });
+      router.push(ROUTES.HOME)
     } catch (error) {
       Toast.show({
         type: 'error',
