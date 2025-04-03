@@ -8,3 +8,4 @@ export * from './category';
 export * from './filter';
 export * from './profile';
 export * from './slide';
+export * from './routes';

@@ -19,11 +19,11 @@ class APIHelper {
     callback: () => Promise<AxiosResponse<T>>,
   ): Promise<T> {
     return callback()
-      .then(res => res.data)
+      .then((res) => res.data)
       .catch((error: AxiosError) => {
         if (!error.response) {
           throw new Error('Network error. Please try again later.');
-        };
+        }
 
         throw error.response.data;
       });
@@ -55,6 +55,8 @@ class APIHelper {
 
   post<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
     const endpoint = `${this.baseUrl}${url}`;
+    console.log('endpoint', endpoint);
+    console.log('options', options);
     return this.request<T>('POST', endpoint, options);
   }
 

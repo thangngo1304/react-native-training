@@ -1,12 +1,12 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren } from "react";
 import {
   ActivityIndicator,
   Pressable,
   PressableProps,
   Text,
-} from 'react-native';
-import { buttonBaseStyles, buttonSizes, buttonStyles } from './styles';
-import { ButtonSize, ButtonVariant } from '@/interfaces';
+} from "react-native";
+import { buttonBaseStyles, buttonSizes, buttonStyles } from "./styles";
+import { ButtonSize, ButtonVariant } from "@/interfaces";
 
 type ButtonProps = PropsWithChildren<PressableProps> & {
   variant?: ButtonVariant;
@@ -15,8 +15,8 @@ type ButtonProps = PropsWithChildren<PressableProps> & {
 };
 
 const Button = ({
-  variant = 'primary',
-  sizes = 'base',
+  variant = "primary",
+  sizes = "base",
   isLoading,
   children,
   ...rest
@@ -28,7 +28,8 @@ const Button = ({
         buttonBaseStyles,
         buttonSizes[sizes].button,
       ]}
-      {...rest}>
+      {...rest}
+    >
       {!isLoading ? (
         <Text style={[buttonStyles[variant].text, buttonSizes[sizes].title]}>
           {children}

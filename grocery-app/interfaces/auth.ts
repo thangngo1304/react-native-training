@@ -41,7 +41,7 @@ export type AuthLoginResponse = {
   accessToken: string;
 };
 
-export type AuthRegisterResponse = Omit<User, 'password'>;
+export type AuthRegisterResponse = Omit<User, "password">;
 
 export type AuthState = {
   accessToken?: string;

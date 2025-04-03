@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { Mask, Path, G } from 'react-native-svg';
+import * as React from "react";
+import Svg, { Mask, Path, G } from "react-native-svg";
 export const ShareIcon = () => (
   <Svg fill="none" width={24} height={24}>
     <Mask
@@ -11,7 +11,8 @@ export const ShareIcon = () => (
       maskUnits="userSpaceOnUse"
       style={{
         maskType: "luminance",
-      }}>
+      }}
+    >
       <Path fill="#fff" d="M0 0h24v24H0z" />
     </Mask>
     <G mask="url(#a)">

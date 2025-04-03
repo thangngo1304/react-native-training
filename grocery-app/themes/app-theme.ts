@@ -1,4 +1,4 @@
-import { colors } from './color';
+import { colors } from "./color";
 
 export const AppTheme = {
   // Background

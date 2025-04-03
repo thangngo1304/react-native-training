@@ -1,60 +1,60 @@
 export const productCategory = [
   {
     id: 1,
-    title: 'All',
-    value: '',
+    title: "All",
+    value: "",
   },
   {
     id: 2,
-    title: 'Beverages',
-    value: 'beverages',
+    title: "Beverages",
+    value: "beverages",
   },
   {
     id: 3,
-    title: 'Bread & bakery',
-    value: 'bread & bakery',
+    title: "Bread & bakery",
+    value: "bread & bakery",
   },
   {
     id: 4,
-    title: 'Vegetables',
-    value: 'vegetables',
+    title: "Vegetables",
+    value: "vegetables",
   },
   {
     id: 5,
-    title: 'Fruit',
-    value: 'fruit',
+    title: "Fruit",
+    value: "fruit",
   },
   {
     id: 6,
-    title: 'Egg',
-    value: 'egg',
+    title: "Egg",
+    value: "egg",
   },
   {
     id: 7,
-    title: 'Frozen veg',
-    value: 'frozen veg',
+    title: "Frozen veg",
+    value: "frozen veg",
   },
   {
     id: 8,
-    title: 'Homecare',
-    value: 'homecare',
+    title: "Homecare",
+    value: "homecare",
   },
   {
     id: 9,
-    title: 'Pet care',
-    value: 'pet care',
+    title: "Pet care",
+    value: "pet care",
   },
 ];
 
 export const sortByPrice = [
   {
     id: 1,
-    title: 'Desc',
-    value: 'desc',
+    title: "Desc",
+    value: "desc",
   },
   {
     id: 2,
-    title: 'Asc',
-    value: 'asc',
+    title: "Asc",
+    value: "asc",
   },
 ];

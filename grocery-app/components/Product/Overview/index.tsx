@@ -1,15 +1,15 @@
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View } from "react-native";
 
 // Components
-import Text from '@/components/Text';
+import Text from "@/components/Text";
 
 // Interfaces
-import { Product } from '@/interfaces';
+import { Product } from "@/interfaces";
 
 // Styles
-import { styles } from './styles';
-import Button from '@/components/Button';
-import ProductCard from '../ProductCard';
+import { styles } from "./styles";
+import Button from "@/components/Button";
+import ProductCard from "../ProductCard";
 
 export type TProductOverviewProps = {
   title: string;
@@ -41,8 +41,9 @@ const ProductOverview = ({
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.productCard}>
-        {productData.map(item => (
+        contentContainerStyle={styles.productCard}
+      >
+        {productData.map((item) => (
           <ProductCard
             key={item.title}
             title={item.title}

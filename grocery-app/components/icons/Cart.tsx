@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { G, Mask, Path, Defs, ClipPath } from 'react-native-svg';
+import * as React from "react";
+import Svg, { G, Mask, Path, Defs, ClipPath } from "react-native-svg";
 
 export const CartIcon = React.forwardRef((props, ref) => (
   <Svg ref={ref} fill="none" {...props}>
@@ -12,7 +12,7 @@ export const CartIcon = React.forwardRef((props, ref) => (
         y={0}
         maskUnits="userSpaceOnUse"
         style={{
-          maskType: 'luminance',
+          maskType: "luminance",
         }}
       >
         <Path fill="#fff" d="M0 0h24v24H0z" />
@@ -26,7 +26,7 @@ export const CartIcon = React.forwardRef((props, ref) => (
           y={0}
           maskUnits="userSpaceOnUse"
           style={{
-            maskType: 'luminance',
+            maskType: "luminance",
           }}
         >
           <Path fill="#fff" d="M0 0h24v24H0z" />

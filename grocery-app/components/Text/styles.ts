@@ -1,6 +1,6 @@
-import { TextSize, TextVariant } from '@/interfaces';
-import { AppTheme, FONTS, fontSizes, lineHeights } from '@/themes';
-import { StyleSheet, TextStyle } from 'react-native';
+import { TextSize, TextVariant } from "@/interfaces";
+import { AppTheme, FONTS, fontSizes, lineHeights } from "@/themes";
+import { StyleSheet, TextStyle } from "react-native";
 
 export const textVariant: Record<TextVariant, TextStyle> = StyleSheet.create({
   heading: {

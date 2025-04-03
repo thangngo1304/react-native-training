@@ -1,20 +1,20 @@
-import { act, renderHook, waitFor } from 'test-utils';
-import { APIs } from '@/services';
-import { API_PATH } from '@/constants';
-import { signout, useAuthLogin, useAuthSignup } from '../auth';
+import { act, renderHook, waitFor } from "test-utils";
+import { APIs } from "@/services";
+import { API_PATH } from "@/constants";
+import { signout, useAuthLogin, useAuthSignup } from "../auth";
 import {
   MOCK_LOGIN_SUCCESS_RES,
   MOCK_SIGN_UP_FORM_DATA,
   MOCK_SIGN_UP_SUCCESS_RES,
-} from '@/mocks';
+} from "@/mocks";
 
-jest.mock('@/services', () => ({
+jest.mock("@/services", () => ({
   APIs: {
     post: jest.fn(),
   },
 }));
 
-jest.mock('@/store', () => ({
+jest.mock("@/store", () => ({
   authStore: jest.fn(() => ({
     setAccessToken: jest.fn(),
     clearAccessToken: jest.fn(),
@@ -27,9 +27,9 @@ jest.mock('@/store', () => ({
   })),
 }));
 
-describe('useAuthSignup', () => {
-  it('should call API and update stores on success', async () => {
-    jest.spyOn(APIs, 'post').mockResolvedValue(MOCK_SIGN_UP_SUCCESS_RES);
+describe("useAuthSignup", () => {
+  it("should call API and update stores on success", async () => {
+    jest.spyOn(APIs, "post").mockResolvedValue(MOCK_SIGN_UP_SUCCESS_RES);
 
     const { result } = renderHook(() => useAuthSignup(), {
       withQueryClient: true,
@@ -45,17 +45,17 @@ describe('useAuthSignup', () => {
   });
 });
 
-describe('useAuthLogin', () => {
-  it('should call API and update stores on success', async () => {
-    jest.spyOn(APIs, 'post').mockResolvedValue(MOCK_LOGIN_SUCCESS_RES);
+describe("useAuthLogin", () => {
+  it("should call API and update stores on success", async () => {
+    jest.spyOn(APIs, "post").mockResolvedValue(MOCK_LOGIN_SUCCESS_RES);
 
     const { result } = renderHook(() => useAuthLogin(), {
       withQueryClient: true,
     });
     act(() => {
       result.current.mutate({
-        email: 'test@example.com',
-        password: 'password',
+        email: "test@example.com",
+        password: "password",
       });
     });
 

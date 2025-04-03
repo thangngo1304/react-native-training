@@ -1,7 +1,5 @@
-import Config from 'react-native-config';
-
 export const BASE_API = '';
-export const STATISTICAL_API = Config.ENVIRONMENT || BASE_API;
+export const STATISTICAL_API = process.env.EXPO_PUBLIC_API_URL || BASE_API;
 export const SECRET_KEY = 'MySecretKey123!';
 
 export const API_PATH = {

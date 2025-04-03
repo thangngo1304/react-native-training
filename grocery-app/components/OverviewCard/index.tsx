@@ -1,12 +1,12 @@
-import { memo } from 'react';
-import { View } from 'react-native';
+import { memo } from "react";
+import { View } from "react-native";
 
 // Components
-import Text from '../Text';
+import Text from "../Text";
 
 // Styles
-import { styles } from './styles';
-import Button from '../Button';
+import { styles } from "./styles";
+import Button from "../Button";
 
 const OverviewCard = memo(() => (
   <View style={styles.wrapper}>

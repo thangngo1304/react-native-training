@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { Mask, Path, G } from 'react-native-svg';
+import * as React from "react";
+import Svg, { Mask, Path, G } from "react-native-svg";
 
 type THomeIconProps = {
   color: string;
@@ -16,8 +16,9 @@ export const HomeIcon = ({ color }: THomeIconProps) => (
         y={0}
         maskUnits="userSpaceOnUse"
         style={{
-          maskType: 'luminance',
-        }}>
+          maskType: "luminance",
+        }}
+      >
         <Path fill="#fff" d="M0 0h24v24H0z" />
       </Mask>
       <G mask="url(#a)">
@@ -29,8 +30,9 @@ export const HomeIcon = ({ color }: THomeIconProps) => (
           y={0}
           maskUnits="userSpaceOnUse"
           style={{
-            maskType: 'luminance',
-          }}>
+            maskType: "luminance",
+          }}
+        >
           <Path fill="#fff" d="M0 0h24v24H0z" />
         </Mask>
         <G mask="url(#b)">

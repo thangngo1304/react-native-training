@@ -1,7 +1,7 @@
-import { Image, ImageSourcePropType, View } from 'react-native';
-import Text from '../Text';
-import { AppTheme } from '@/themes';
-import { styles } from './styles';
+import { Image, ImageSourcePropType, View } from "react-native";
+import Text from "../Text";
+import { AppTheme } from "@/themes";
+import { styles } from "./styles";
 
 export interface SlideItemProps {
   image: ImageSourcePropType;
@@ -21,7 +21,8 @@ const SlideItem = ({ image, title }: SlideItemProps) => {
           color={AppTheme.textQuaternary}
           variant="title"
           size="lg"
-          style={styles.title}>
+          style={styles.title}
+        >
           {title}
         </Text>
       </View>

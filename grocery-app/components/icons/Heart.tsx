@@ -1,5 +1,5 @@
-import * as React from 'react';
-import Svg, { Mask, Path, G } from 'react-native-svg';
+import * as React from "react";
+import Svg, { Mask, Path, G } from "react-native-svg";
 
 export const HeartIcon = () => (
   <Svg fill="none" width={24} height={24}>
@@ -11,8 +11,9 @@ export const HeartIcon = () => (
       y={0}
       maskUnits="userSpaceOnUse"
       style={{
-        maskType: 'luminance',
-      }}>
+        maskType: "luminance",
+      }}
+    >
       <Path fill="#fff" d="M0 0h24v24H0z" />
     </Mask>
     <G mask="url(#a)">
@@ -24,8 +25,9 @@ export const HeartIcon = () => (
         y={0}
         maskUnits="userSpaceOnUse"
         style={{
-          maskType: 'luminance',
-        }}>
+          maskType: "luminance",
+        }}
+      >
         <Path fill="#fff" d="M1 0h23v23H1z" />
       </Mask>
       <G mask="url(#b)">

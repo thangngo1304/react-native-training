@@ -17,6 +17,7 @@ export const ERROR_MESSAGES = {
 export const SUCCESS_MESSAGES = {
   ADD_CART: 'Adding product to your cart successfully.',
   LOGIN: 'Congratulations, you have successfully logged in.',
+  LOGOUT: 'Congratulations, you have successfully logout.',
   REGISTER: 'Congratulations, you have successfully created an account.',
   DELETE_CART_ITEM: 'Delete cart item successfully.',
   CHECKOUT: 'Checkout successfully.',

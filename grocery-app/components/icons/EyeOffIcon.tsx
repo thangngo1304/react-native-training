@@ -1,5 +1,5 @@
-import React from 'react';
-import Svg, { G, Path } from 'react-native-svg';
+import React from "react";
+import Svg, { G, Path } from "react-native-svg";
 
 export const EyeOffIcon = () => (
   <Svg height="25" width="25" viewBox="0 0 640 512" testID="EyeOffIcon">

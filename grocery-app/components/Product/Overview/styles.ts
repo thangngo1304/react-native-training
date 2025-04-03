@@ -1,5 +1,5 @@
-import { AppTheme } from '@/themes';
-import { StyleSheet } from 'react-native';
+import { AppTheme } from "@/themes";
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -8,14 +8,14 @@ export const styles = StyleSheet.create({
     marginBottom: 36,
   },
   subHeading: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingRight: 20,
     marginBottom: 16,
   },
   productCard: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
   },
   title: {

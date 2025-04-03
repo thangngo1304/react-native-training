@@ -1,6 +1,6 @@
-import { ButtonSize, ButtonVariant } from '@/interfaces';
-import { AppTheme, FONTS, fontSizes } from '@/themes';
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
+import { ButtonSize, ButtonVariant } from "@/interfaces";
+import { AppTheme, FONTS, fontSizes } from "@/themes";
+import { StyleSheet, TextStyle, ViewStyle } from "react-native";
 
 export const buttonStyles: Record<
   ButtonVariant,
@@ -26,7 +26,7 @@ export const buttonStyles: Record<
   }),
   tertiary: StyleSheet.create({
     button: {
-      backgroundColor: 'transparent',
+      backgroundColor: "transparent",
     },
     text: {
       color: AppTheme.textPrimary,
@@ -34,8 +34,8 @@ export const buttonStyles: Record<
   }),
   quaternary: StyleSheet.create({
     button: {
-      alignSelf: 'flex-start',
-      backgroundColor: 'transparent',
+      alignSelf: "flex-start",
+      backgroundColor: "transparent",
       borderColor: AppTheme.borderPrimary,
       borderWidth: 1,
     },
@@ -45,8 +45,8 @@ export const buttonStyles: Record<
   }),
   quinary: {
     button: {
-      alignSelf: 'flex-start',
-      backgroundColor: 'rgba(255,255,255, 40%)',
+      alignSelf: "flex-start",
+      backgroundColor: "rgba(255,255,255, 40%)",
       borderRadius: 150,
     },
     text: {},
@@ -65,7 +65,7 @@ export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
     },
     title: {
       fontSize: fontSizes.xs,
-      textTransform: 'capitalize',
+      textTransform: "capitalize",
     },
   }),
 
@@ -80,13 +80,13 @@ export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
 
   base: StyleSheet.create({
     button: {
-      width: '100%',
+      width: "100%",
       padding: 15,
     },
     title: {
       fontFamily: FONTS.medium,
       fontSize: fontSizes.md,
-      textTransform: 'capitalize',
+      textTransform: "capitalize",
     },
   }),
 
@@ -106,7 +106,7 @@ export const buttonSizes: Record<ButtonSize, Record<string, TextStyle>> = {
 };
 
 export const buttonBaseStyles: ViewStyle = {
-  alignItems: 'center',
-  justifyContent: 'center',
+  alignItems: "center",
+  justifyContent: "center",
   borderRadius: 24,
 };

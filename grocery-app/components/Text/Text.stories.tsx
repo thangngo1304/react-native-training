@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from "@storybook/react";
 
-import Text from '.';
+import Text from ".";
 
 const meta = {
-  title: 'components/Text',
+  title: "components/Text",
   component: Text,
 } satisfies Meta<typeof Text>;
 
@@ -13,32 +13,32 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    children: 'Default',
-    variant: 'default',
-    size: 'xl',
+    children: "Default",
+    variant: "default",
+    size: "xl",
   },
 };
 
 export const Heading: Story = {
   args: {
-    children: 'Heading',
-    variant: 'default',
-    size: 'lg',
+    children: "Heading",
+    variant: "default",
+    size: "lg",
   },
 };
 
 export const Title: Story = {
   args: {
-    children: 'Title',
-    variant: 'default',
-    size: 'md',
+    children: "Title",
+    variant: "default",
+    size: "md",
   },
 };
 
 export const Error: Story = {
   args: {
-    children: 'Error',
-    variant: 'default',
-    size: 'sm',
+    children: "Error",
+    variant: "default",
+    size: "sm",
   },
 };

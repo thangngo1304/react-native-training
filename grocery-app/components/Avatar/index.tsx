@@ -1,6 +1,6 @@
-import { View } from 'react-native';
-import Text from '../Text';
-import { styles } from './styles';
+import { View } from "react-native";
+import Text from "../Text";
+import { styles } from "./styles";
 
 type AvatarProps = {
   title: string;

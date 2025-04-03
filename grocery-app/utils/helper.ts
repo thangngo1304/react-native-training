@@ -1,21 +1,21 @@
-import { ICartItem } from '@/interfaces';
+import { ICartItem } from "@/interfaces";
 
 export const formatAmountNumber = (value: string): string => {
   if (!value) {
     return value;
-  };
+  }
 
   if (Number.isNaN(parseFloat(value))) {
-    return '';
-  };
+    return "";
+  }
 
-  const dotIndex = value.indexOf('.');
+  const dotIndex = value.indexOf(".");
   const newValue =
     dotIndex > -1
-      ? value.slice(0, dotIndex).replaceAll(',', '')
-      : value.replaceAll(',', '');
+      ? value.slice(0, dotIndex).replaceAll(",", "")
+      : value.replaceAll(",", "");
 
-  const newValueFormat = newValue.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const newValueFormat = newValue.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
   return newValueFormat;
 };

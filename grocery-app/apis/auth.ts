@@ -11,11 +11,11 @@ import { authStore, userStore } from '@/store';
 import { useMutation } from '@tanstack/react-query';
 
 export const useAuthSignup = () => {
-  const setAccessToken = authStore(state => state.setAccessToken);
-  const setUserInfo = userStore(state => state.setUserInfo);
+  const setAccessToken = authStore((state) => state.setAccessToken);
+  const setUserInfo = userStore((state) => state.setUserInfo);
 
   return useMutation<ResponseData<AuthRegisterResponse>, string, User>({
-    mutationFn: async payload => {
+    mutationFn: async (payload) => {
       const { email, firstName, lastName, password } = payload;
 
       const newUser = {
@@ -24,10 +24,11 @@ export const useAuthSignup = () => {
         lastName,
         password,
       };
+      console.log('newUser', newUser);
 
       return APIs.post(API_PATH.USER, { data: newUser });
     },
-    onSuccess: async data => {
+    onSuccess: async (data) => {
       setAccessToken(data.accessToken);
       setUserInfo(data.user);
     },
@@ -35,15 +36,15 @@ export const useAuthSignup = () => {
 };
 
 export const useAuthLogin = () => {
-  const setAccessToken = authStore(state => state.setAccessToken);
-  const setUserInfo = userStore(state => state.setUserInfo);
+  const setAccessToken = authStore((state) => state.setAccessToken);
+  const setUserInfo = userStore((state) => state.setUserInfo);
 
   return useMutation<ResponseData<AuthLoginResponse>, string, AuthLoginPayload>(
     {
-      mutationFn: async payload => {
+      mutationFn: async (payload) => {
         return APIs.post(API_PATH.LOGIN, { data: payload });
       },
-      onSuccess: async data => {
+      onSuccess: async (data) => {
         setAccessToken(data.accessToken);
         setUserInfo(data.user);
       },

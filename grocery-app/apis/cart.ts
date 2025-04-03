@@ -1,16 +1,16 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 // Service
-import { APIs } from '@/services';
+import { APIs } from "@/services";
 
 // Store
-import { authStore, decryptToken, userStore } from '@/store';
+import { authStore, decryptToken, userStore } from "@/store";
 
 // Constants
-import { API_PATH } from '@/constants';
+import { API_PATH } from "@/constants";
 
 //
-import { ICart, ICartItem } from '@/interfaces';
+import { ICart, ICartItem } from "@/interfaces";
 
 interface CreateCartPayload {
   cartItems: ICartItem[];
@@ -19,15 +19,15 @@ interface CreateCartPayload {
 }
 
 export const useCreateCart = () => {
-  return useMutation<ICart, String, CreateCartPayload>({
+  return useMutation<ICart, string, CreateCartPayload>({
     mutationFn: async ({ cartItems, userId, token }) => {
       if (!userId) {
-        throw new Error('User ID is missing');
-      };
+        throw new Error("User ID is missing");
+      }
 
       if (!token) {
-        throw new Error('Authorization token is missing');
-      };
+        throw new Error("Authorization token is missing");
+      }
 
       const payload = {
         cartItems,
@@ -46,8 +46,8 @@ export const useCreateCart = () => {
 };
 
 export const useGetCart = () => {
-  const token = authStore(state => decryptToken(state.accessToken));
-  const userId = userStore(state => state.id);
+  const token = authStore((state) => decryptToken(state.accessToken));
+  const userId = userStore((state) => state.id);
 
   const { data } = useQuery<ICart>({
     queryKey: [API_PATH.CART],
@@ -64,7 +64,7 @@ export const useGetCart = () => {
 
 export const usePatchCart = () => {
   const queryClient = useQueryClient();
-  const token = authStore(state => decryptToken(state.accessToken));
+  const token = authStore((state) => decryptToken(state.accessToken));
 
   return useMutation<
     ICartItem[],
@@ -82,7 +82,7 @@ export const usePatchCart = () => {
 
       return response;
     },
-    onSuccess: async data => {
+    onSuccess: async (data) => {
       // require re-fetch data
       await queryClient.invalidateQueries({ queryKey: [API_PATH.CART] });
     },

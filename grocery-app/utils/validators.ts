@@ -3,7 +3,7 @@ export const isEnableSubmitButton = (
   dirtyFields: string[],
   errors: Record<string, unknown>,
 ): boolean => {
-  const isMatchAllRequiredFields: boolean = requiredFields.every(field =>
+  const isMatchAllRequiredFields: boolean = requiredFields.every((field) =>
     dirtyFields.includes(field),
   );
 

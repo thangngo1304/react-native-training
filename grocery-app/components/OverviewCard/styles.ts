@@ -1,5 +1,5 @@
-import { AppTheme } from '@/themes';
-import { StyleSheet } from 'react-native';
+import { AppTheme } from "@/themes";
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     gap: 18,
   },
   text: {
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     maxWidth: 200,
   },
 });
