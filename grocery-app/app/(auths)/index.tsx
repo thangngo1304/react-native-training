@@ -1,13 +1,13 @@
 import React, { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import AppIntroSlider from "react-native-app-intro-slider";
-import { Link } from "expo-router";
+import { router } from "expo-router";
 
 // Components
 import { Button, SlideItem } from "@/components";
 
 // Constants
-import { slides } from "@/constants";
+import { ROUTES, slides } from "@/constants";
 
 // Themes
 import { AppTheme } from "@/themes";
@@ -22,6 +22,11 @@ const BoardingScreen = () => {
     }
   };
 
+  const handleDone = () => {
+    router.push(ROUTES.LOGIN)
+  };
+
+
   const handleRenderNextButton = () => {
     return (
       <Button variant="secondary" onPress={handleNext}>
@@ -31,7 +36,11 @@ const BoardingScreen = () => {
   };
 
   const handleRenderDoneButton = () => {
-    return <Link href="/login">Finish</Link>;
+    return (
+      <Button variant="secondary" onPress={handleDone}>
+        Finish
+      </Button>
+    )
   };
 
   return (

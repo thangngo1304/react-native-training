@@ -13,7 +13,7 @@ import {
 } from "@/components";
 
 // Constants
-import { SCREENS } from "@/constants";
+import { ROUTES, SCREENS } from "@/constants";
 
 // Interface
 
@@ -22,6 +22,7 @@ import { calculateTotalQuantity } from "@/utils";
 
 // Style
 import { AppTheme } from "@/themes";
+import { router } from "expo-router";
 
 const PerformanceMeasureView = __DEV__
   ? require("@shopify/react-native-performance").PerformanceMeasureView
@@ -55,9 +56,9 @@ export default function HomeScreen() {
   //   navigation.navigate(SCREENS.CART);
   // };
 
-  // const handleNavigateCategoryScreen = (selectCategory: string) => {
-  //   navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
-  // };
+  const handleNavigateCategoryScreen = (id: number) => {
+    router.push(ROUTES.CATEGORY(id))
+  };
 
   // const handlePressSeeAll = () => {
   //   navigation.navigate(SCREENS.BROWSE_TAB);
@@ -76,7 +77,7 @@ export default function HomeScreen() {
           isSearch
         />
         <OverviewCard />
-        <ProductCategory onCategory={() => { }} />
+        <ProductCategory onCategory={handleNavigateCategoryScreen} />
         <ProductOverview
           title="New product"
           productData={productData}

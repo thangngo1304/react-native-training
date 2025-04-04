@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { memo } from "react";
+import React, { memo } from "react";
 import { GestureResponderEvent } from "@shopify/react-native-performance";
 
 // Components
@@ -19,16 +19,17 @@ import { styles } from "./styles";
 import { ICategoryScreen } from "@/interfaces";
 
 export type TtProductCategory = {
-  onCategory: (category: string) => void;
+  onCategory: (id: number) => void;
 };
 
 const ProductCategory = ({ onCategory }: TtProductCategory) => {
   const screenWith = Dimensions.get("window").width;
   const calcWidth = screenWith / 4;
 
-  const handleCategoryPress = (category: string) => {
+  const handleCategoryPress = (id: number) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     return (_event: GestureResponderEvent) => {
-      onCategory(category);
+      onCategory(id);
     };
   };
 
@@ -37,7 +38,7 @@ const ProductCategory = ({ onCategory }: TtProductCategory) => {
       <TouchableOpacity
         key={item.id}
         style={[styles.item, { width: calcWidth }]}
-        onPress={handleCategoryPress(item.title)}
+        onPress={handleCategoryPress(item.id)}
       >
         <Image source={item.image} resizeMode="cover" style={styles.image} />
         <View style={styles.overlay}>
@@ -49,7 +50,7 @@ const ProductCategory = ({ onCategory }: TtProductCategory) => {
     );
   };
 
-  const keyExtractor = (item: ICategoryScreen, index: number) =>
+  const keyExtractor = (item: ICategoryScreen) =>
     item.id.toString();
 
   return (

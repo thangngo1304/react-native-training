@@ -1,5 +1,6 @@
 import Toast from 'react-native-toast-message';
 import React from 'react';
+import { router } from 'expo-router';
 import { Keyboard, StyleSheet, TouchableWithoutFeedback, View } from 'react-native';
 
 // Apis
@@ -13,8 +14,9 @@ import { SignupForm } from '@/components';
 
 // Interface
 import { ISignupParam } from '@/interfaces';
+
+// Themes
 import { AppTheme } from '@/themes';
-import { router } from 'expo-router';
 
 
 const SignupScreen = () => {

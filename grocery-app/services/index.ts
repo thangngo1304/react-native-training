@@ -55,8 +55,6 @@ class APIHelper {
 
   post<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
     const endpoint = `${this.baseUrl}${url}`;
-    console.log('endpoint', endpoint);
-    console.log('options', options);
     return this.request<T>('POST', endpoint, options);
   }
 

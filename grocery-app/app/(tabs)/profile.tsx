@@ -32,7 +32,7 @@ export default function ProfileScreen() {
     signout();
     Toast.show({
       type: 'success',
-      text1: 'Login success',
+      text1: 'Logout success',
       text2: SUCCESS_MESSAGES.LOGOUT,
     })
     router.push(ROUTES.LOGIN)

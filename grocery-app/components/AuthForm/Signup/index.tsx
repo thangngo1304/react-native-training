@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
-import { Pressable, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { useForm } from "react-hook-form";
+import { router } from "expo-router";
 
 // Component
 import Text from "@/components/Text";
@@ -21,7 +22,6 @@ import { styles } from "./styles";
 import InputController from '../../InputController/index';
 import Button from "@/components/Button";
 import NavLink from "@/components/NavLink";
-import { router } from "expo-router";
 
 interface SignupFormProps {
   isLoading?: boolean;
@@ -49,10 +49,6 @@ const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
 
   const handleSignUp = (data: ISignupParam) => onSubmit(data);
 
-  // const handleNavigateBack = () => {
-  //   navigate(SCREENS.LOGIN);
-  // };
-
   const dirtyItems = Object.keys(dirtyFields);
 
   const enableSubmit: boolean = useMemo(
@@ -63,13 +59,13 @@ const SignupForm = ({ isLoading, onSubmit }: SignupFormProps) => {
 
   return (
     <View style={styles.container}>
-      <Pressable
+      <TouchableOpacity
         onPress={() => router.back()}
         testID="back-icon"
         style={styles.buttonIcon}
       >
         <ArrowIcon />
-      </Pressable>
+      </TouchableOpacity>
       <View style={styles.headerText}>
         <Text variant="title" size="xl">
           Welcome to tradly

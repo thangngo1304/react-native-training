@@ -1,4 +1,4 @@
-import { memo, PropsWithChildren } from "react";
+import React, { memo, PropsWithChildren } from "react";
 import {
   Text,
   TextProps as TextBaseProps,
