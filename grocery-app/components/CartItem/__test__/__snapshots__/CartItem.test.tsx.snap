@@ -1,0 +1,230 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CartItem component should render properly 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "marginBottom": 60,
+      "marginTop": 10,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "flexDirection": "row",
+        "gap": 15,
+        "paddingBottom": 12,
+        "paddingHorizontal": 16,
+        "paddingTop": 30,
+      }
+    }
+  >
+    <Image
+      resizeMode="cover"
+      source={
+        {
+          "uri": "img.png",
+        }
+      }
+      style={
+        [
+          {
+            "borderRadius": 10,
+            "height": 102,
+            "width": 102,
+          },
+        ]
+      }
+    />
+    <View
+      style={
+        {
+          "flexDirection": "column",
+          "gap": 12,
+          "paddingHorizontal": 15,
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Medium",
+            },
+            {
+              "fontSize": 14,
+              "lineHeight": 14,
+            },
+            {
+              "maxWidth": 260,
+            },
+            {
+              "color": "#4F4F4F",
+            },
+          ]
+        }
+      >
+        test
+      </Text>
+      <View
+        style={
+          {
+            "alignItems": "flex-end",
+            "flexDirection": "row",
+            "gap": 4,
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Montserrat-Bold",
+              },
+              {
+                "fontSize": 18,
+                "lineHeight": 20,
+              },
+              undefined,
+              {
+                "color": "#13B58C",
+              },
+            ]
+          }
+        >
+          $
+          1
+        </Text>
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "Montserrat-Medium",
+              },
+              {
+                "fontSize": 14,
+                "lineHeight": 14,
+              },
+              undefined,
+              {
+                "color": "#4F4F4F",
+              },
+            ]
+          }
+        >
+          <Text
+            style={
+              [
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": "Montserrat-Regular",
+                },
+                {
+                  "fontSize": 14,
+                  "lineHeight": 14,
+                },
+                {
+                  "textDecorationLine": "line-through",
+                },
+                {
+                  "color": "#4F4F4F",
+                },
+              ]
+            }
+          >
+            $50
+          </Text>
+           
+          50% off
+        </Text>
+      </View>
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Medium",
+            },
+            {
+              "fontSize": 14,
+              "lineHeight": 14,
+            },
+            undefined,
+            {
+              "color": "#4F4F4F",
+            },
+          ]
+        }
+      >
+        Quantity: 
+        2
+      </Text>
+    </View>
+  </View>
+  <View
+    accessibilityState={
+      {
+        "busy": undefined,
+        "checked": undefined,
+        "disabled": undefined,
+        "expanded": undefined,
+        "selected": undefined,
+      }
+    }
+    accessibilityValue={
+      {
+        "max": undefined,
+        "min": undefined,
+        "now": undefined,
+        "text": undefined,
+      }
+    }
+    accessible={true}
+    collapsable={false}
+    focusable={true}
+    onClick={[Function]}
+    onResponderGrant={[Function]}
+    onResponderMove={[Function]}
+    onResponderRelease={[Function]}
+    onResponderTerminate={[Function]}
+    onResponderTerminationRequest={[Function]}
+    onStartShouldSetResponder={[Function]}
+    style={
+      {
+        "alignItems": "center",
+        "borderColor": "#DCDCDC",
+        "borderTopWidth": 1,
+        "justifyContent": "center",
+        "opacity": 1,
+        "padding": 12,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Medium",
+          },
+          {
+            "fontSize": 14,
+            "lineHeight": 14,
+          },
+          undefined,
+          {
+            "color": "#4F4F4F",
+          },
+        ]
+      }
+    >
+      Remove
+    </Text>
+  </View>
+</View>
+`;

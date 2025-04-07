@@ -1,11 +1,11 @@
-import { API_PATH } from "@/constants";
-import { Product } from "@/interfaces";
-import { APIs } from "@/services";
+import { API_PATH } from '@/constants';
+import { Product } from '@/interfaces';
+import { APIs } from '@/services';
 import {
   useInfiniteQuery,
   useQuery,
   useQueryClient,
-} from "@tanstack/react-query";
+} from '@tanstack/react-query';
 
 type GetProductParams = {
   category?: string;
@@ -17,16 +17,16 @@ type GetProductParams = {
 
 export const useGetProducts = (params?: GetProductParams) => {
   const { category, searchProducts, order, limit } = params || {
-    order: "",
-    category: "",
-    searchProducts: "",
+    order: '',
+    category: '',
+    searchProducts: '',
     limit: 6,
   };
   const queryClient = useQueryClient();
 
   const fetchProducts = async ({ pageParam = 1 }: { pageParam: number }) => {
     const queryParams = {
-      _sort: "price",
+      _sort: 'price',
       ...(order && { _order: order }),
       ...(category && { category }),
       ...(searchProducts && { title_like: searchProducts }),
@@ -83,7 +83,7 @@ export const useGetProducts = (params?: GetProductParams) => {
   };
 };
 
-export const useGetProductDetails = (id: string) => {
+export const useGetProductDetails = (id: string | string[]) => {
   const { data } = useQuery<Product>({
     queryKey: [API_PATH.PRODUCT, id],
     queryFn: async () => APIs.getById(API_PATH.PRODUCT, id),

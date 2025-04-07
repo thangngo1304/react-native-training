@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -11,7 +11,7 @@ import {
 import { Header, ProductCard, Text } from '@/components';
 
 // Constants
-import { productCategory, SCREENS, sortByPrice } from '@/constants';
+import { productCategory, ROUTES, SCREENS, sortByPrice } from '@/constants';
 
 // Interface
 import { Product } from '@/interfaces';
@@ -22,6 +22,7 @@ import { useGetCart, useGetProducts } from '@/apis';
 // Utils
 import { calculateTotalQuantity } from '@/utils';
 import { AppTheme } from '@/themes';
+import { router } from 'expo-router';
 
 const PerformanceMeasureView = __DEV__
   ? require('@shopify/react-native-performance').PerformanceMeasureView
@@ -29,7 +30,7 @@ const PerformanceMeasureView = __DEV__
 
 const useStartProfiler = __DEV__
   ? require('@shopify/react-native-performance').useStartProfiler
-  : () => () => { };
+  : () => () => {};
 
 export default function BrowseScreen() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -65,13 +66,13 @@ export default function BrowseScreen() {
     [cartItems],
   );
 
-  // const handleNavigateProductDetail = (id: string) => {
-  //   navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
-  // };
+  const handleNavigateProductDetail = (id: string) => {
+    router.push(ROUTES.PRODUCT_DETAILS(id));
+  };
 
-  // const handleNavigateCartScreen = () => {
-  //   navigation.navigate(SCREENS.CART);
-  // };
+  const handleNavigateCartScreen = () => {
+    router.push(ROUTES.CART);
+  };
 
   const handleLoadMore = () => {
     if (hasNextPage) {
@@ -86,31 +87,34 @@ export default function BrowseScreen() {
         title={item.title}
         price={item.price}
         image={item.image}
-        onNavigation={() => { }}
+        onNavigation={handleNavigateProductDetail}
       />
     );
   };
 
-  const keyExtractor = (item: Product, index: number) => item.id.toString();
+  const keyExtractor = (item: Product) => item.id.toString();
 
   return (
     <PerformanceMeasureView
       interactive={!isFetching}
-      screenName={SCREENS.BROWSE_TAB}>
+      screenName={SCREENS.BROWSE_TAB}
+    >
       <View style={styles.container}>
         <Header
           title="Browse"
           isBrowse
           isSearch
-          onChangeText={text => setSearchQuery(text)}
+          onChangeText={(text) => setSearchQuery(text)}
           optionSort={sortByPrice}
           optionCategory={productCategory}
           totalQuantity={totalQuantity}
-          onSelect={option => setFilter(prev => ({ ...prev, order: option }))}
-          onCategorySelect={category =>
-            setFilter(prev => ({ ...prev, category }))
+          onSelect={(option) =>
+            setFilter((prev) => ({ ...prev, order: option }))
           }
-          onNavigate={() => { }}
+          onCategorySelect={(category) =>
+            setFilter((prev) => ({ ...prev, category }))
+          }
+          onNavigate={handleNavigateCartScreen}
         />
         <FlatList
           data={productData}
@@ -166,4 +170,3 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 });
-

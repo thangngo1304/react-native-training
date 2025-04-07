@@ -1,0 +1,200 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`TotalCart component Shoul render properly 1`] = `
+<View
+  style={
+    {
+      "backgroundColor": "#FFFFFF",
+      "marginBottom": 40,
+      "paddingHorizontal": 10,
+    }
+  }
+>
+  <View
+    style={
+      {
+        "flexDirection": "column",
+        "gap": 15,
+        "padding": 15,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Bold",
+          },
+          {
+            "fontSize": 18,
+            "lineHeight": 20,
+          },
+          undefined,
+          {
+            "color": "#000",
+          },
+        ]
+      }
+    >
+      Price Details
+    </Text>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Regular",
+            },
+            {
+              "fontSize": 14,
+              "lineHeight": 14,
+            },
+            undefined,
+            {
+              "color": "#000",
+            },
+          ]
+        }
+      >
+        Price (
+        2
+         
+        items
+        )
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Regular",
+            },
+            {
+              "fontSize": 14,
+              "lineHeight": 14,
+            },
+            undefined,
+            {
+              "color": "#000",
+            },
+          ]
+        }
+      >
+        $
+        1
+      </Text>
+    </View>
+    <View
+      style={
+        {
+          "flexDirection": "row",
+          "justifyContent": "space-between",
+        }
+      }
+    >
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Regular",
+            },
+            {
+              "fontSize": 14,
+              "lineHeight": 14,
+            },
+            undefined,
+            {
+              "color": "#000",
+            },
+          ]
+        }
+      >
+        Delivery fee
+      </Text>
+      <Text
+        style={
+          [
+            {
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Regular",
+            },
+            {
+              "fontSize": 14,
+              "lineHeight": 14,
+            },
+            undefined,
+            {
+              "color": "#000",
+            },
+          ]
+        }
+      >
+        Info
+      </Text>
+    </View>
+  </View>
+  <View
+    style={
+      {
+        "borderColor": "#DCDCDC",
+        "borderTopWidth": 1,
+        "flexDirection": "row",
+        "justifyContent": "space-between",
+        "padding": 15,
+      }
+    }
+  >
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Bold",
+          },
+          {
+            "fontSize": 18,
+            "lineHeight": 20,
+          },
+          undefined,
+          {
+            "color": "#000",
+          },
+        ]
+      }
+    >
+      Total Amount
+    </Text>
+    <Text
+      style={
+        [
+          {
+            "color": "#FFFFFF",
+            "fontFamily": "Montserrat-Bold",
+          },
+          {
+            "fontSize": 18,
+            "lineHeight": 20,
+          },
+          undefined,
+          {
+            "color": "#000",
+          },
+        ]
+      }
+    >
+      $
+      1
+    </Text>
+  </View>
+</View>
+`;

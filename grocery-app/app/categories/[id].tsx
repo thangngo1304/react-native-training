@@ -9,34 +9,33 @@ import { HeaderNested, ProductCard, Text } from '@/components';
 import { useGetProducts } from '@/apis';
 
 // Constants
-import { ROUTES } from '@/constants';
+import { CATEGORIES, ROUTES } from '@/constants';
 
 // Interfaces
 import { Product } from '@/interfaces';
 import { AppTheme } from '@/themes';
 
-
 export default function CategoryScreen() {
-  const { category } = useLocalSearchParams<{ category: string }>();
+  const { id } = useLocalSearchParams();
 
   const { productData, isPending } = useGetProducts({
-    category: category.toLowerCase(),
+    category: CATEGORIES[Number(id)].toLowerCase(),
     limit: 6,
   });
 
   const handleNavigateProductDetail = (id: string) => {
-    router.push(ROUTES.PRODUCT_DETAILS(id))
+    router.push(ROUTES.PRODUCT_DETAILS(id));
   };
 
   const handleNavigateBack = () => {
-    router.back()
+    router.back();
   };
 
   const renderItem = ({ item }: { item: Product }) => {
     return (
       <ProductCard
         id={item.id}
-        title={item.title}
+        title={CATEGORIES[Number(id)]}
         price={item.price}
         image={item.image}
         onNavigation={handleNavigateProductDetail}
@@ -44,11 +43,14 @@ export default function CategoryScreen() {
     );
   };
 
-  const keyExtractor = (item: Product, index: number) => item.id;
+  const keyExtractor = (item: Product) => item.id;
 
   return (
     <View style={styles.container}>
-      <HeaderNested title={category} onNavigateBack={handleNavigateBack} />
+      <HeaderNested
+        title={CATEGORIES[Number(id)]}
+        onNavigateBack={handleNavigateBack}
+      />
       <FlatList
         data={productData}
         contentContainerStyle={styles.productList}
@@ -68,7 +70,7 @@ export default function CategoryScreen() {
       />
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {

@@ -41,7 +41,7 @@ class APIHelper {
 
   getById<T>(
     url: string,
-    id: string,
+    id: string | string[],
     options?: AxiosRequestConfig,
   ): Promise<T> {
     const endpoint = `${this.baseUrl}${url}/${id}`;
