@@ -5,14 +5,14 @@ export const styles = StyleSheet.create({
   wrapper: {
     backgroundColor: AppTheme.backgroundBody,
     paddingHorizontal: 16,
-    paddingVertical: 32,
+    paddingVertical: 50,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
   },
   buttonIcon: {
     position: 'absolute',
-    top: 30,
+    top: 50,
     left: 16,
   },
 });

@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 12,
-    top: 20,
+    top: 50,
     zIndex: 100,
   },
   groupNav: {
