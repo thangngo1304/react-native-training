@@ -9,3 +9,4 @@ export * from './filter';
 export * from './profile';
 export * from './slide';
 export * from './routes';
+export * from './notification';

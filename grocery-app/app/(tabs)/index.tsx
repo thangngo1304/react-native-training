@@ -30,7 +30,7 @@ const PerformanceMeasureView = __DEV__
 
 const useStartProfiler = __DEV__
   ? require('@shopify/react-native-performance').useStartProfiler
-  : () => () => {};
+  : () => () => { };
 
 export default function HomeScreen() {
   const { productData, isLoading } = useGetProducts();
@@ -67,7 +67,7 @@ export default function HomeScreen() {
   return (
     <PerformanceMeasureView
       interactive={!isLoading}
-      screenName={SCREENS.HOME_TAB}
+      screenName={ROUTES.HOME}
     >
       <View style={styles.container}>
         <Header
