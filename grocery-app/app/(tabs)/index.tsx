@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import React, { useEffect, useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 // Apis
-import { useGetCart, useGetProducts } from "@/apis";
+import { useGetCart, useGetProducts } from '@/apis';
 
 // Components
 import {
@@ -10,25 +10,26 @@ import {
   OverviewCard,
   ProductCategory,
   ProductOverview,
-} from "@/components";
+} from '@/components';
 
 // Constants
-import { SCREENS } from "@/constants";
+import { ROUTES, SCREENS } from '@/constants';
 
 // Interface
 
 // Utils
-import { calculateTotalQuantity } from "@/utils";
+import { calculateTotalQuantity } from '@/utils';
 
 // Style
-import { AppTheme } from "@/themes";
+import { AppTheme } from '@/themes';
+import { router } from 'expo-router';
 
 const PerformanceMeasureView = __DEV__
-  ? require("@shopify/react-native-performance").PerformanceMeasureView
+  ? require('@shopify/react-native-performance').PerformanceMeasureView
   : View;
 
 const useStartProfiler = __DEV__
-  ? require("@shopify/react-native-performance").useStartProfiler
+  ? require('@shopify/react-native-performance').useStartProfiler
   : () => () => {};
 
 export default function HomeScreen() {
@@ -47,21 +48,21 @@ export default function HomeScreen() {
     [cartItems],
   );
 
-  // const handleNavigateProductDetail = (id: string) => {
-  //   navigation.navigate(SCREENS.PRODUCT_DETAIL, { id });
-  // };
+  const handleNavigateProductDetail = (id: string) => {
+    router.push(ROUTES.PRODUCT_DETAILS(id));
+  };
 
-  // const handleNavigateCartScreen = () => {
-  //   navigation.navigate(SCREENS.CART);
-  // };
+  const handleNavigateCartScreen = () => {
+    router.push(ROUTES.CART);
+  };
 
-  // const handleNavigateCategoryScreen = (selectCategory: string) => {
-  //   navigation.navigate(SCREENS.CATEGORY, { category: selectCategory });
-  // };
+  const handleNavigateCategoryScreen = (id: number) => {
+    router.push(ROUTES.CATEGORY(id));
+  };
 
-  // const handlePressSeeAll = () => {
-  //   navigation.navigate(SCREENS.BROWSE_TAB);
-  // };
+  const handlePressSeeAll = () => {
+    router.push(ROUTES.BROWSE);
+  };
 
   return (
     <PerformanceMeasureView
@@ -72,16 +73,16 @@ export default function HomeScreen() {
         <Header
           title="Groceries"
           totalQuantity={totalQuantity}
-          onNavigate={() => {}}
+          onNavigate={handleNavigateCartScreen}
           isSearch
         />
         <OverviewCard />
-        <ProductCategory onCategory={() => {}} />
+        <ProductCategory onCategory={handleNavigateCategoryScreen} />
         <ProductOverview
           title="New product"
           productData={productData}
-          onPress={() => {}}
-          onNavigation={() => {}}
+          onPress={handlePressSeeAll}
+          onNavigation={handleNavigateProductDetail}
         />
       </View>
     </PerformanceMeasureView>

@@ -1,4 +1,10 @@
-import { Alert, Linking, StyleSheet, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  Linking,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React, { useMemo } from 'react';
 
 // Components
@@ -32,10 +38,10 @@ export default function ProfileScreen() {
     signout();
     Toast.show({
       type: 'success',
-      text1: 'Login success',
+      text1: 'Logout success',
       text2: SUCCESS_MESSAGES.LOGOUT,
-    })
-    router.push(ROUTES.LOGIN)
+    });
+    router.push(ROUTES.LOGIN);
   };
 
   const handleEmailPress = () => {
@@ -43,9 +49,18 @@ export default function ProfileScreen() {
       Alert.alert('Error', 'Could not open email app. Please try again.');
     });
   };
+
+  const handleNavigateCartScreen = () => {
+    router.push(ROUTES.CART);
+  };
+
   return (
     <View style={styles.container}>
-      <Header title="Profile" totalQuantity={totalQuantity} />
+      <Header
+        title="Profile"
+        totalQuantity={totalQuantity}
+        onNavigate={handleNavigateCartScreen}
+      />
       <View style={styles.wrapper}>
         <View style={styles.subHeader}>
           <View style={styles.avatar}>
@@ -66,7 +81,7 @@ export default function ProfileScreen() {
           </View>
         </View>
         <View style={styles.card}>
-          {profileItem.map(item => (
+          {profileItem.map((item) => (
             <View key={item.id}>
               <ProfileItem text={item.title} />
             </View>

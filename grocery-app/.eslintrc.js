@@ -7,5 +7,6 @@ module.exports = {
     'prettier/prettier': 'error',
     'import/no-unresolved': 'off',
     'react/react-in-jsx-scope': 'off',
+    '@typescript-eslint/no-require-imports': 'off',
   },
 };

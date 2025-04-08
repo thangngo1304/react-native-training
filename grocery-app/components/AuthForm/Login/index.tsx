@@ -89,8 +89,8 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
       </View>
       <View style={styles.forgotPassword}>
         <Text size="md">Forgot your password?</Text>
+        <Link href="/signup" style={styles.link}>Sign up</Link>
       </View>
-      <Link href="/signup">Sign up</Link>
     </View>
   );
 };
