@@ -1,12 +1,19 @@
-import { StyleSheet } from "react-native";
-import { AppTheme } from "@/themes";
+import { Platform, StyleSheet } from 'react-native';
+import { AppTheme } from '@/themes';
 
 export const styles = StyleSheet.create({
   dropdownButton: {
-    flexDirection: "row",
-    alignItems: "center",
+    ...Platform.select({
+      ios: {
+        paddingHorizontal: 12,
+      },
+      android: {
+        paddingHorizontal: 20,
+      },
+    }),
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 20,
     paddingVertical: 6,
     borderWidth: 1,
     borderColor: AppTheme.borderPrimary,
@@ -18,14 +25,14 @@ export const styles = StyleSheet.create({
   },
   overlay: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   dropdownList: {
     backgroundColor: AppTheme.backgroundPrimary,
     borderRadius: 8,
-    width: "80%",
+    width: '80%',
     maxHeight: 200,
     padding: 10,
     elevation: 5,

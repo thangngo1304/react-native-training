@@ -15,3 +15,4 @@ export { default as ProfileItem } from './ProfileItem';
 export { default as HeaderNested } from './HeaderNested';
 export { default as CartItem } from './CartItem';
 export { default as TotalCart } from './TotalCart';
+export { default as CategoryItem } from './CategoryItem';

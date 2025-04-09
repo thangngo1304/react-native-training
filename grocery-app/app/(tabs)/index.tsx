@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 // Apis
 import { useGetCart, useGetProducts } from '@/apis';
@@ -69,7 +69,7 @@ export default function HomeScreen() {
       interactive={!isLoading}
       screenName={ROUTES.HOME}
     >
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
         <Header
           title="Groceries"
           totalQuantity={totalQuantity}
@@ -84,7 +84,7 @@ export default function HomeScreen() {
           onPress={handlePressSeeAll}
           onNavigation={handleNavigateProductDetail}
         />
-      </View>
+      </ScrollView>
     </PerformanceMeasureView>
   );
 }

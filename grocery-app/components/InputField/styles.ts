@@ -17,7 +17,7 @@ export const inputVariant: Record<InputVariant, TextStyle> = StyleSheet.create({
   search: {
     paddingHorizontal: 18,
     paddingVertical: 11,
-    paddingLeft: 64,
+    paddingLeft: 45,
     color: AppTheme.textQuaternary,
     backgroundColor: AppTheme.backgroundPrimary,
     borderRadius: 24,
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     position: "absolute",
     width: 24,
     height: 24,
-    top: 12,
-    left: 24,
+    top: 8,
+    left: 15,
   },
 });

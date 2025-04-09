@@ -1,4 +1,4 @@
-import { memo, ReactNode, useCallback, useState } from "react";
+import React, { memo, ReactNode, useCallback, useState } from "react";
 import { FlatList, Modal, TouchableOpacity, View } from "react-native";
 
 // Components

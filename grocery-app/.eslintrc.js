@@ -8,5 +8,6 @@ module.exports = {
     'import/no-unresolved': 'off',
     'react/react-in-jsx-scope': 'off',
     '@typescript-eslint/no-require-imports': 'off',
+    '@typescript-eslint/no-unused-expressions': 'off',
   },
 };

@@ -50,6 +50,6 @@ export const CATEGORIES: Record<number, string> = {
   4: 'Fruit',
   5: 'Egg',
   6: 'Frozen veg',
-  7: 'Home Care',
+  7: 'Homecare',
   8: 'Pet Care',
 };

@@ -119,7 +119,7 @@ export default function BrowseScreen() {
         <FlatList
           data={productData}
           keyExtractor={keyExtractor}
-          keyboardShouldPersistTaps={true}
+          keyboardShouldPersistTaps={'always'}
           contentContainerStyle={styles.productList}
           columnWrapperStyle={styles.columnWrapper}
           numColumns={2}

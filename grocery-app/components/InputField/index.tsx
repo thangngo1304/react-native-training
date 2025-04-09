@@ -1,5 +1,5 @@
 import { TextInput, TouchableOpacity, View } from "react-native";
-import { LegacyRef, ReactNode, useState } from "react";
+import React, { LegacyRef, ReactNode, useState } from "react";
 
 // Components
 import Text from "../Text";
@@ -79,7 +79,6 @@ const InputField = ({
             },
           ]}
           ref={ref}
-          blurOnSubmit={false}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmitEditing}
           value={value}
