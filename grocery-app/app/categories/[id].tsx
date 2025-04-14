@@ -1,6 +1,6 @@
 import React from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, Platform, StyleSheet, View } from 'react-native';
 
 // Components
 import { HeaderNested, ProductCard, Text } from '@/components';
@@ -78,10 +78,17 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   productList: {
+    ...Platform.select({
+      ios: {
+        paddingHorizontal: 10,
+      },
+      android: {
+        paddingHorizontal: 20,
+      }
+    }),
     gap: 10,
     paddingTop: 30,
     paddingBottom: 256,
-    paddingHorizontal: 20,
   },
   columnWrapper: {
     justifyContent: 'space-between',

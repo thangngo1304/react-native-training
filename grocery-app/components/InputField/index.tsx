@@ -1,5 +1,5 @@
 import { TextInput, TouchableOpacity, View } from "react-native";
-import React, { LegacyRef, ReactNode, useState } from "react";
+import React, { LegacyRef, memo, ReactNode, useState } from "react";
 
 // Components
 import Text from "../Text";
@@ -119,4 +119,4 @@ const InputField = ({
   );
 };
 
-export default InputField;
+export default memo(InputField);

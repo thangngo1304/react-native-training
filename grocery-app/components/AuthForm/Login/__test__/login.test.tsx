@@ -1,8 +1,7 @@
-import { render, screen, fireEvent } from "test-utils";
-import { useNavigation } from "@react-navigation/native";
 import React from "react";
-import { LoginForm } from "..";
-import { ERROR_MESSAGES, SCREENS } from "@/constants";
+import { render, screen, fireEvent } from "test-utils";
+import { ERROR_MESSAGES } from "@/constants";
+import LoginForm from "..";
 
 jest.mock("@react-navigation/native", () => ({
   useNavigation: jest.fn(() => ({ navigate: jest.fn() })),
@@ -28,7 +27,6 @@ jest.mock("react-hook-form", () => ({
 
 describe("LoginForm Component", () => {
   const mockOnSubmit = jest.fn();
-  const mockNavigate = useNavigation().navigate;
 
   beforeEach(() => {
     jest.clearAllMocks();

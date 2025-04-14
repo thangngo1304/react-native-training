@@ -1,5 +1,5 @@
 // https://docs.expo.dev/guides/using-eslint/
-module.exports = {
+export default {
   extends: ['expo', 'plugin:react/jsx-runtime', 'prettier'],
   ignorePatterns: ['/dist/*'],
   plugins: ['prettier'],

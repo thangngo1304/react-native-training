@@ -67,6 +67,7 @@ export default function ProductDetailScreen() {
       {
         onSuccess: async () => {
           await checkAndRequestNotificationPermission()
+          router.push(ROUTES.CART);
           Toast.show({
             type: 'success',
             text1: 'Add product success',
@@ -74,15 +75,10 @@ export default function ProductDetailScreen() {
           });
           scheduleNotification(
             'Add product success',
-            SUCCESS_MESSAGES.ADD_PRODUCT,
+            `${SUCCESS_MESSAGES.ADD_PRODUCT}: ${title}`,
             NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
+            { url: ROUTES.CART }
           )
-
-
-          // showNotification({
-          //   title: 'Add product success',
-          //   body: SUCCESS_MESSAGES.ADD_PRODUCT,
-          // });
         },
         onError: (err) => {
           Toast.show({
@@ -93,9 +89,6 @@ export default function ProductDetailScreen() {
         },
       },
     );
-
-    // navigation.navigate(SCREENS.CART);
-    router.push(ROUTES.CART);
   };
 
   const {

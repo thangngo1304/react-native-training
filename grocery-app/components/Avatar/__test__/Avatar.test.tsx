@@ -1,6 +1,6 @@
-import { Avatar } from "../index";
-import { render, screen } from "test-utils";
+import { render } from "test-utils";
 import React from "react";
+import Avatar from "..";
 
 describe("Happy Paths", () => {
   it("should render properly", () => {
