@@ -23,7 +23,6 @@
     "@types/react-native-crypto-js": "^1.0.3",
     "@typescript-eslint/eslint-plugin": "^8.29.1",
     "@typescript-eslint/parser": "^8.29.1",
-    "@welldone-software/why-did-you-render": "^10.0.1",
     "axios": "^1.8.4",
     "expo": "~52.0.40",
     "expo-blur": "~14.0.3",
