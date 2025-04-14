@@ -1,0 +1,51 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`InputController Component renders correctly 1`] = `
+<View>
+  <View
+    style={
+      {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": 2,
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "position": "relative",
+        }
+      }
+    >
+      <TextInput
+        onBlur={[Function]}
+        onChangeText={[Function]}
+        onFocus={[Function]}
+        placeholder="Enter email"
+        placeholderTextColor="#B9B9B9"
+        secureTextEntry={false}
+        style={
+          [
+            {
+              "backgroundColor": "transparent",
+              "borderColor": "#FFFFFF",
+              "borderRadius": 24,
+              "borderWidth": 1,
+              "color": "#FFFFFF",
+              "fontFamily": "Montserrat-Regular",
+              "fontSize": 18,
+              "paddingHorizontal": 16,
+              "paddingVertical": 13,
+            },
+            {
+              "borderColor": "#FFFFFF",
+            },
+          ]
+        }
+        value=""
+      />
+    </View>
+  </View>
+</View>
+`;

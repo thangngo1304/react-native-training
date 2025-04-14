@@ -1,74 +1,97 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+// Apis
+import { useGetCart, useGetProducts } from '@/apis';
+
+// Components
+import {
+  Header,
+  OverviewCard,
+  ProductCategory,
+  ProductOverview,
+} from '@/components';
+
+// Constants
+import { ROUTES, SCREENS } from '@/constants';
+
+// Interface
+
+// Utils
+import { calculateTotalQuantity } from '@/utils';
+
+// Style
+import { AppTheme } from '@/themes';
+import { router } from 'expo-router';
+
+const PerformanceMeasureView = __DEV__
+  ? require('@shopify/react-native-performance').PerformanceMeasureView
+  : View;
+
+const useStartProfiler = __DEV__
+  ? require('@shopify/react-native-performance').useStartProfiler
+  : () => () => { };
 
 export default function HomeScreen() {
+  const { productData, isLoading } = useGetProducts();
+  const { getCart } = useGetCart();
+  const { cartItems } = getCart || {};
+
+  const startProfiler = useStartProfiler();
+
+  useEffect(() => {
+    startProfiler({ source: SCREENS.HOME_TAB });
+  }, [startProfiler]);
+
+  const totalQuantity = useMemo(
+    () => calculateTotalQuantity(cartItems),
+    [cartItems],
+  );
+
+  const handleNavigateProductDetail = (id: string) => {
+    router.push(ROUTES.PRODUCT_DETAILS(id));
+  };
+
+  const handleNavigateCartScreen = () => {
+    router.push(ROUTES.CART);
+  };
+
+  const handleNavigateCategoryScreen = (id: number) => {
+    router.push(ROUTES.CATEGORY(id));
+  };
+
+  const handlePressSeeAll = () => {
+    router.push(ROUTES.BROWSE);
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+    <PerformanceMeasureView
+      interactive={!isLoading}
+      screenName={ROUTES.HOME}
+    >
+      <ScrollView style={styles.container}>
+        <Header
+          title="Groceries"
+          totalQuantity={totalQuantity}
+          onNavigate={handleNavigateCartScreen}
+          isSearch
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12'
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          Tap the Explore tab to learn more about what's included in this starter app.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          When you're ready, run{' '}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <OverviewCard />
+        <ProductCategory onCategory={handleNavigateCategoryScreen} />
+        <ProductOverview
+          title="New product"
+          productData={productData}
+          onPress={handlePressSeeAll}
+          onNavigation={handleNavigateProductDetail}
+        />
+      </ScrollView>
+    </PerformanceMeasureView>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+export const styles = StyleSheet.create({
+  container: {
+    paddingBottom: 172,
+    backgroundColor: AppTheme.backgroundTertiary,
   },
 });

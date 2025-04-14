@@ -9,13 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.thangngo99.groceryapp",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
+        "backgroundColor": "#33907C"
+      },
+      "package": "com.thangngo99.groceryapp"
     },
     "web": {
       "bundler": "metro",
@@ -30,12 +35,22 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#33907C"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "API_URL": "https://react-native-service.onrender.com/",
+      "ENV": "production",
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "9a6395b2-ae01-4398-b031-d06968fbfacf"
+      }
     }
   }
 }
