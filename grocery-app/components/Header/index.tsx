@@ -1,5 +1,5 @@
 import { TouchableOpacity, View } from "react-native";
-import { memo } from "react";
+import React, { memo } from "react";
 
 // Components
 import Text from "../Text";
@@ -72,7 +72,7 @@ const HeaderComponent = ({
             onPress={handleNavigation}
           >
             <View style={styles.totalQuantity}>
-              <Text size="xs" color={AppTheme.textPrimary}>
+              <Text size="xs" color={AppTheme.textPrimary} style={styles.textQuantity}>
                 {totalQuantity}
               </Text>
             </View>

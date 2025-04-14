@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 // Apis
 import { useGetCart, useGetProducts } from '@/apis';
@@ -30,7 +30,7 @@ const PerformanceMeasureView = __DEV__
 
 const useStartProfiler = __DEV__
   ? require('@shopify/react-native-performance').useStartProfiler
-  : () => () => {};
+  : () => () => { };
 
 export default function HomeScreen() {
   const { productData, isLoading } = useGetProducts();
@@ -67,9 +67,9 @@ export default function HomeScreen() {
   return (
     <PerformanceMeasureView
       interactive={!isLoading}
-      screenName={SCREENS.HOME_TAB}
+      screenName={ROUTES.HOME}
     >
-      <View style={styles.container}>
+      <ScrollView style={styles.container}>
         <Header
           title="Groceries"
           totalQuantity={totalQuantity}
@@ -84,7 +84,7 @@ export default function HomeScreen() {
           onPress={handlePressSeeAll}
           onNavigation={handleNavigateProductDetail}
         />
-      </View>
+      </ScrollView>
     </PerformanceMeasureView>
   );
 }

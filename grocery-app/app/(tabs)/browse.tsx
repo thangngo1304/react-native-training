@@ -30,7 +30,7 @@ const PerformanceMeasureView = __DEV__
 
 const useStartProfiler = __DEV__
   ? require('@shopify/react-native-performance').useStartProfiler
-  : () => () => {};
+  : () => () => { };
 
 export default function BrowseScreen() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -97,7 +97,7 @@ export default function BrowseScreen() {
   return (
     <PerformanceMeasureView
       interactive={!isFetching}
-      screenName={SCREENS.BROWSE_TAB}
+      screenName={ROUTES.BROWSE}
     >
       <View style={styles.container}>
         <Header
@@ -119,7 +119,7 @@ export default function BrowseScreen() {
         <FlatList
           data={productData}
           keyExtractor={keyExtractor}
-          keyboardShouldPersistTaps={true}
+          keyboardShouldPersistTaps={'always'}
           contentContainerStyle={styles.productList}
           columnWrapperStyle={styles.columnWrapper}
           numColumns={2}

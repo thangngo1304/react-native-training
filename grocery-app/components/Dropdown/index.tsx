@@ -1,4 +1,4 @@
-import { memo, ReactNode, useCallback, useState } from "react";
+import React, { memo, ReactNode, useCallback, useState } from "react";
 import { FlatList, Modal, TouchableOpacity, View } from "react-native";
 
 // Components
@@ -29,16 +29,14 @@ const Dropdown = ({
   const [selectedValue, setSelectedValue] = useState(defaultValue);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const handleSelect = useCallback(
+  const handleSelect =
     (value: string) => {
       return (event: GestureResponderEvent) => {
         onSelect && onSelect(value);
         setSelectedValue(value);
         setIsDropdownOpen(false);
       };
-    },
-    [onSelect],
-  );
+    };
 
   const handlePress = (press: boolean) => {
     return (event: GestureResponderEvent) => {
@@ -48,7 +46,7 @@ const Dropdown = ({
 
   const keyExtractor = (item: ICategory, index: number) => item.id.toString();
 
-  const renderItem = useCallback(
+  const renderItem =
     ({ item }: { item: ICategory }) => {
       return (
         <TouchableOpacity
@@ -60,9 +58,7 @@ const Dropdown = ({
           </Text>
         </TouchableOpacity>
       );
-    },
-    [handleSelect],
-  );
+    };
 
   return (
     <View>

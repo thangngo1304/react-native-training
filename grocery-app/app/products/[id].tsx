@@ -23,7 +23,7 @@ import {
 } from '@/components';
 
 // Constants
-import { ROUTES, SUCCESS_MESSAGES } from '@/constants';
+import { NOTIFICATION_ACTION_KEYS, ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Themes
 import { AppTheme } from '@/themes';
@@ -31,7 +31,7 @@ import { AppTheme } from '@/themes';
 // Style
 import { userStore } from '@/store';
 import { router, useLocalSearchParams } from 'expo-router';
-// import { showNotification } from '@/utils';
+import { checkAndRequestNotificationPermission, scheduleNotification } from '@/utils';
 
 export default function ProductDetailScreen() {
   const { id } = useLocalSearchParams();
@@ -65,17 +65,20 @@ export default function ProductDetailScreen() {
     updateCart(
       { userId: userId!, cartItems: newCartItems! },
       {
-        onSuccess: () => {
+        onSuccess: async () => {
+          await checkAndRequestNotificationPermission()
+          router.push(ROUTES.CART);
           Toast.show({
             type: 'success',
             text1: 'Add product success',
             text2: SUCCESS_MESSAGES.ADD_PRODUCT,
           });
-
-          // showNotification({
-          //   title: 'Add product success',
-          //   body: SUCCESS_MESSAGES.ADD_PRODUCT,
-          // });
+          scheduleNotification(
+            'Add product success',
+            `${SUCCESS_MESSAGES.ADD_PRODUCT}: ${title}`,
+            NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
+            { url: ROUTES.CART }
+          )
         },
         onError: (err) => {
           Toast.show({
@@ -86,9 +89,6 @@ export default function ProductDetailScreen() {
         },
       },
     );
-
-    // navigation.navigate(SCREENS.CART);
-    router.push(ROUTES.CART);
   };
 
   const {
