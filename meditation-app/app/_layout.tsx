@@ -17,6 +17,9 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     HelveticaNeue: require('../assets/fonts/HelveticaNeueMedium.otf'),
+    'HelveticaNeue-Light': require('../assets/fonts/HelveticaNeueLight.otf'),
+    'HelveticaNeue-Bold': require('../assets/fonts/HelveticaNeueBold.otf'),
+
   });
 
   useEffect(() => {

@@ -1,10 +1,30 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   // NOTE: Update this to include the paths to all of your component files.
+  darkMode: "class",
   content: ["./app/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        "primary-color": "#3F414E",
+        "secondary-color": "#A1A4B2",
+        "tertiary-color": "#8E97FD",
+      },
+      fontFamily: {
+        helveticaneue: ["HelveticaNeue", "sans-serif"],
+      },
+      fontSize: {
+        xs: "11px",
+        sm: "14px",
+        md: "16px",
+        lg: "18px",
+        xl: "20px",
+        "2xl": "24px",
+        "3xl": "28px",
+        "4xl": "30px",
+      },
+    },
   },
   plugins: [],
-}
+};
