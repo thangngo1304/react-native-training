@@ -1,4 +1,4 @@
-import { ButtonSize, ButtonVariant } from "@/constants";
+import { ButtonVariant, TextButtonVariant } from "@/constants";
 import { PropsWithChildren } from "react";
 import {
   ActivityIndicator,
@@ -8,35 +8,37 @@ import {
 } from "react-native";
 
 type ButtonProps = PropsWithChildren<PressableProps> & {
-  variant: ButtonVariant;
-  sizes?: ButtonSize;
+  buttonVariant: ButtonVariant;
+  textVariant: TextButtonVariant;
+  className?: string;
   isLoading?: boolean;
 };
 
 const ButtonStyles = {
-  default: "rounded",
-  primary: "bg-blue-500 text-white",
-  secondary: "bg-white-500 text-black",
+  primary: "bg-tertiary-color ",
+  secondary: "bg-gray-100 ",
 }
 
-const buttonSize = {
-
+const TextStyle = {
+  primary: "text-gray-50 ",
+  secondary: "text-primary-color"
 }
 
 const Button = ({
-  variant,
-  sizes = "base",
+  buttonVariant,
+  textVariant,
+  className,
   isLoading,
   children,
   ...rest
 }: ButtonProps) => {
   return (
     <Pressable
-      className={`${ButtonStyles.default}${ButtonStyles[variant]}`}
+      className={`${ButtonStyles[buttonVariant]}${className} w-full rounded-4xl justify-center items-center p-6`}
       {...rest}
     >
       {!isLoading ? (
-        <Text className="">
+        <Text className={`${TextStyle[textVariant]} text-sm font-medium uppercase`}>
           {children}
         </Text>
       ) : (

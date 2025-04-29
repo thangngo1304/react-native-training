@@ -2,7 +2,7 @@
 module.exports = {
   // NOTE: Update this to include the paths to all of your component files.
   darkMode: "class",
-  content: ["./app/**/*.{js,jsx,ts,tsx}"],
+  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
@@ -10,6 +10,8 @@ module.exports = {
         "primary-color": "#3F414E",
         "secondary-color": "#A1A4B2",
         "tertiary-color": "#8E97FD",
+        "gray-50": "#F6F1FB",
+        "gray-100": "#EBEAEC",
       },
       fontFamily: {
         helveticaneue: ["HelveticaNeue", "sans-serif"],
@@ -23,6 +25,9 @@ module.exports = {
         "2xl": "24px",
         "3xl": "28px",
         "4xl": "30px",
+      },
+      borderRadius: {
+        "4xl": "38px",
       },
     },
   },
