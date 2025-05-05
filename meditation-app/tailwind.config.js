@@ -12,6 +12,7 @@ module.exports = {
         "tertiary-color": "#8E97FD",
         "gray-50": "#F6F1FB",
         "gray-100": "#EBEAEC",
+        "gray-150": "#F2F3F7",
       },
       fontFamily: {
         helveticaneue: ["HelveticaNeue", "sans-serif"],
