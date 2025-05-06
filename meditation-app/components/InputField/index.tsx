@@ -17,9 +17,6 @@ export type InputFieldProps = {
   secureTextEntry?: boolean;
   isError?: boolean;
   onChangeText?: (value: string) => void;
-  onPress?: () => void;
-  onBlur?: () => void;
-  onFocus?: () => void;
   onSubmitEditing?: () => void;
 };
 
@@ -32,31 +29,20 @@ const InputField = ({
   secureTextEntry = false,
   errorMessages,
   isError = false,
-  onPress,
   onChangeText,
-  onBlur,
-  onFocus,
   onSubmitEditing,
 }: InputFieldProps) => {
   const [isShowPassword, setIsShowPassword] = useState(!secureTextEntry);
-
-  const handleFocus = () => {
-    onFocus && onFocus();
-  };
-
-  const handleBlur = () => {
-    onBlur && onBlur();
-  };
 
   const handleShowPassword = () => {
     setIsShowPassword(!isShowPassword);
   };
 
   return (
-    <View className="flex flex-col gap-0.5 bg-gray-150 rounded-2xl focus:bg-gray-50">
+    <View className="flex flex-col w-full gap-0.5 bg-gray-150 rounded-2xl">
       <View className="relative">
         <TextInput
-          className="p-5"
+          className="rounded-2xl px-5 py-6 focus:bg-gray-50 font-light text-md"
           ref={ref}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmitEditing}
@@ -65,12 +51,12 @@ const InputField = ({
           placeholderTextColor="#3F414E"
           autoCorrect={autoCorrect}
           secureTextEntry={!isShowPassword}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
+          // onFocus={handleFocus}
+          // onBlur={handleBlur}
         />
         {secureTextEntry ? (
           <TouchableOpacity
-            className="absolute w-6 h-6 top-4 right-4"
+            className="absolute w-6 h-6 top-6 right-6"
             testID="button"
             onPress={handleShowPassword}
           >
@@ -78,9 +64,9 @@ const InputField = ({
           </TouchableOpacity>
         ) : (
           rightIcon && (
-            <TouchableOpacity className="absolute w-6 h-6 top-4 right-4" onPress={onPress}>
+            <View className="absolute w-6 h-6 top-6 right-6">
               {rightIcon}
-            </TouchableOpacity>
+            </View>
           )
         )}
       </View>

@@ -1,11 +1,15 @@
-import { Button, Text } from "@/components";
 import { router } from "expo-router";
 import { Image, TouchableOpacity, View } from "react-native";
+import { Button, Text } from "@/components";
+import { ROUTES } from "@/constants";
 
 
 
 const BoardingScreen = () => {
 
+  const handleNavigate = () => {
+    router.push(ROUTES.LOGIN)
+  }
 
   return (
     <View className="flex-1 bg-white">
@@ -16,7 +20,7 @@ const BoardingScreen = () => {
         <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>sign up</Button>
         <View className="flex-row gap-1">
           <Text className="font-medium" variant="subTitle">ALREADY HAVE AN ACCOUT?</Text>
-          <TouchableOpacity onPress={() => { }}>
+          <TouchableOpacity onPress={handleNavigate}>
             <Text className="uppercase text-tertiary-color font-medium" variant="subTitle">log in</Text>
           </TouchableOpacity>
         </View>
