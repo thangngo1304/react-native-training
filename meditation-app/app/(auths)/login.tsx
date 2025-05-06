@@ -1,4 +1,4 @@
-import { InputField } from "@/components";
+import { LoginForm } from "@/components";
 import React from "react";
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 
@@ -33,7 +33,7 @@ export default function LoginScreen() {
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <View className="flex-1 px-5 justify-center items-center bg-white">
-        <InputField placeHolder="Email address" secureTextEntry />
+        <LoginForm onSubmit={() => { }} error={""} />
       </View>
     </TouchableWithoutFeedback>
   );

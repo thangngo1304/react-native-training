@@ -18,7 +18,7 @@ type TextProps = PropsWithChildren<TextBaseProps> & {
 const textStyle = {
   heading: "font-bold text-3xl text-primary-color ",
   title: "font-bold text-2xl text-primary-color  ",
-  subTitle: "font-light text-md text-secondary-color ",
+  subTitle: "font-bold text-md text-secondary-color ",
   normal: "font-light text-md text-secondary-color ",
 }
 

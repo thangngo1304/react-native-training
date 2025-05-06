@@ -10,9 +10,11 @@ module.exports = {
         "primary-color": "#3F414E",
         "secondary-color": "#A1A4B2",
         "tertiary-color": "#8E97FD",
+        "quaternary-color": "#ffffff",
         "gray-50": "#F6F1FB",
         "gray-100": "#EBEAEC",
         "gray-150": "#F2F3F7",
+        "blue-50": "#7583CA",
       },
       fontFamily: {
         helveticaneue: ["HelveticaNeue", "sans-serif"],

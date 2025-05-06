@@ -1,0 +1,96 @@
+import React, { useRef } from "react";
+import { TextInput, TouchableOpacity, View } from "react-native";
+import { useForm } from "react-hook-form";
+
+// Component
+import Text from "@/components/Text";
+import InputController from "@/components/InputController";
+import Button from "@/components/Button";
+
+// Interface
+import { IAuthParam } from "@/interfaces";
+
+// Constants
+import { AUTH_SCHEMA, ERROR_MESSAGES, ROUTES } from "@/constants";
+
+// Style
+import { router } from "expo-router";
+
+export interface AuthFormProps {
+  error: string | null;
+  isLoading?: boolean;
+  onSubmit: (param: IAuthParam) => void;
+}
+
+const SignupForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
+  const {
+    control,
+    formState: { errors },
+    handleSubmit,
+    clearErrors,
+  } = useForm<IAuthParam>({
+    defaultValues: { email: "", password: "" },
+  });
+
+  const passwordRef = useRef<TextInput>(null);
+
+  const handleNavigate = () => {
+    router.push(ROUTES.LOGIN)
+  }
+  // const handleNavigationSignup = () => {
+  //   navigate(SCREENS.SIGNUP);
+  // };
+
+  return (
+    <View className="flex-1 w-full items-center justify-center">
+      <View className="w-full items-center justify-center mb-10">
+        <Text className="mb-8" variant="heading">
+          Welcome Back!
+        </Text>
+        <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" onPress={() => { }}>continue with facebook</Button>
+        <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" onPress={() => { }}>continue with google</Button>
+        <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
+      </View>
+      <View className="w-full gap-4 mb-7">
+        <InputController
+          placeHolder="Email/Mobile Number"
+          control={control}
+          name="email"
+          clearErrors={clearErrors}
+          rules={AUTH_SCHEMA.EMAIL}
+          isError={!!errors?.email}
+          errorMessages={errors?.email?.message}
+          onSubmitEditing={() => passwordRef.current?.focus()}
+        />
+        <InputController
+          placeHolder="Password"
+          control={control}
+          name="password"
+          clearErrors={clearErrors}
+          autoCorrect={false}
+          rules={AUTH_SCHEMA.PASSWORD}
+          isError={!!errors.password}
+          errorMessages={errors.password?.message}
+          secureTextEntry
+          ref={passwordRef}
+        />
+      </View>
+      {error && (
+        <Text variant="normal" className="text-red-600 text-xs">
+          {ERROR_MESSAGES.AUTH_INCORRECT}
+        </Text>
+      )}
+      <View className="w-full">
+        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>log in</Button>
+      </View>
+      <View className="flex-row gap-1">
+        <Text className="font-medium uppercase" variant="subTitle">you don't have an account?</Text>
+        <TouchableOpacity onPress={handleNavigate}>
+          <Text className="uppercase text-tertiary-color font-medium" variant="subTitle">sign up</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+export default SignupForm;
