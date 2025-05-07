@@ -1,37 +1,46 @@
-import { SignupForm } from "@/components";
-import React from "react";
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
+import Toast from 'react-native-toast-message';
+import React from "react";
+import { router } from "expo-router";
+
+// Components
+import { SignupForm } from "@/components";
+
+// Constants
+import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
+import { ISignupParam } from "@/interfaces";
+
+// apis
+import { useAuthSignup } from "@/apis";
 
 
 export default function SignupScreen() {
-  // const { mutate, isPending, error } = useAuthLogin();
+  const { mutateAsync: createUser, isPending } = useAuthSignup();
 
-  // const handleSubmit = (param: IAuthParam) => {
-  //   mutate(param, {
-  //     onSuccess: async () => {
-  //       // await notifee.requestPermission();
-  //       Toast.show({
-  //         type: 'success',
-  //         text1: 'Login success',
-  //         text2: SUCCESS_MESSAGES.LOGIN,
-  //       });
-  //       router.push(ROUTES.HOME)
-  //     },
-  //     onError: err => {
-  //       Toast.show({
-  //         type: 'error',
-  //         text1: 'Login failed',
-  //         text2: err,
-  //       });
-  //     },
-  //   });
-  //   Keyboard.dismiss();
-  // };
+  const handleSubmit = async (value: ISignupParam) => {
+    try {
+      const response = await createUser(value);
+      // await notifee.requestPermission();
+      Toast.show({
+        type: 'success',
+        text1: 'Register success',
+        text2: SUCCESS_MESSAGES.REGISTER,
+      });
+      router.push(ROUTES.HOME)
+    } catch (error) {
+      Toast.show({
+        type: 'error',
+        text1: 'Register failed',
+        text2: error as string,
+      });
+    }
+    Keyboard.dismiss();
+  };
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View className="flex-1 px-5 justify-center items-center bg-white">
-        <SignupForm onSubmit={() => { }} error={""} />
+      <View className="justify-center items-center bg-white">
+        <SignupForm onSubmit={handleSubmit} isLoading={isPending} />
       </View>
     </TouchableWithoutFeedback>
   );

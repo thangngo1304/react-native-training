@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { Image, TextInput, TouchableOpacity, View } from "react-native";
+import { Image, Pressable, TextInput, TouchableOpacity, View } from "react-native";
 import { useForm } from "react-hook-form";
 
 // Component
@@ -15,7 +15,7 @@ import { AUTH_SCHEMA, ERROR_MESSAGES, ROUTES } from "@/constants";
 
 // Style
 import { router } from "expo-router";
-import { FacebookIcon, GoogleIcon } from "@/components/icons";
+import { BackIcon, FacebookIcon, GoogleIcon } from "@/components/icons";
 
 export interface AuthFormProps {
   error: string | null;
@@ -38,12 +38,15 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const handleNavigate = () => {
     router.push(ROUTES.SIGNUP)
   }
-  // const handleNavigationSignup = () => {
-  //   navigate(SCREENS.SIGNUP);
-  // };
+  const handleNavigateBack = () => {
+    router.back()
+  };
 
   return (
     <View className="w-full h-full relative">
+      <Pressable className="w-16 h-16 absolute top-14 left-5 z-10" onPress={handleNavigateBack}>
+        <BackIcon />
+      </Pressable>
       <Image className="w-full absolute top-0" source={require("../../../assets/images/background-authentication.png")} resizeMode="cover" />
       <View className="flex-1 w-full h-full p-5 items-center justify-center">
         <View className="w-full items-center justify-center mb-10">

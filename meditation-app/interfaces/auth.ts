@@ -5,11 +5,9 @@ export interface IAuthParam {
 }
 export interface ISignupParam {
   id: string;
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   password: string;
-  confirmPassword: string;
 }
 export interface IUser {
   id: string;
@@ -24,8 +22,7 @@ export interface IAuthResponse {
 // New interface
 export interface User {
   id: string;
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   password: string;
 }

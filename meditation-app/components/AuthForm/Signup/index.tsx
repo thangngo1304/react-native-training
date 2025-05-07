@@ -1,93 +1,128 @@
-import React, { useRef } from "react";
-import { TextInput, TouchableOpacity, View } from "react-native";
+import React, { useMemo, useRef, useState } from "react";
+import { Image, Pressable, TextInput, TouchableOpacity, View } from "react-native";
 import { useForm } from "react-hook-form";
 
 // Component
 import Text from "@/components/Text";
 import InputController from "@/components/InputController";
 import Button from "@/components/Button";
+import { BackIcon, FacebookIcon, GoogleIcon, SuccessIcon } from "@/components/icons";
 
 // Interface
-import { IAuthParam } from "@/interfaces";
+import { IAuthParam, ISignupParam } from "@/interfaces";
 
 // Constants
-import { AUTH_SCHEMA, ERROR_MESSAGES, ROUTES } from "@/constants";
+import { AUTH_SCHEMA, ERROR_MESSAGES, REQUIRED_FIELDS_REGISTER, ROUTES } from "@/constants";
 
 // Style
 import { router } from "expo-router";
+import { isEnableSubmitButton } from "@/utils";
 
 export interface AuthFormProps {
-  error: string | null;
   isLoading?: boolean;
-  onSubmit: (param: IAuthParam) => void;
+  onSubmit: (param: ISignupParam) => void;
 }
 
-const SignupForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
+const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
+  const [checked, setChecked] = useState(false);
+
   const {
     control,
-    formState: { errors },
+    formState: { dirtyFields, errors },
     handleSubmit,
     clearErrors,
-  } = useForm<IAuthParam>({
-    defaultValues: { email: "", password: "" },
+  } = useForm<ISignupParam>({
+    mode: "onBlur",
+    reValidateMode: "onBlur",
+    defaultValues: {
+      email: "",
+      password: "",
+      name: "",
+    },
   });
 
   const passwordRef = useRef<TextInput>(null);
 
-  const handleNavigate = () => {
-    router.push(ROUTES.LOGIN)
-  }
-  // const handleNavigationSignup = () => {
-  //   navigate(SCREENS.SIGNUP);
-  // };
+  const handleSignUp = (data: ISignupParam) => onSubmit(data);
+
+  const dirtyItems = Object.keys(dirtyFields);
+
+  const enableSubmit: boolean = useMemo(
+    () => isEnableSubmitButton(REQUIRED_FIELDS_REGISTER, dirtyItems, errors),
+    [dirtyItems, errors],
+  );
+  const isDisableSubmit = !enableSubmit;
+
+  const handleNavigateBack = () => {
+    router.back()
+  };
 
   return (
-    <View className="flex-1 w-full items-center justify-center">
-      <View className="w-full items-center justify-center mb-10">
-        <Text className="mb-8" variant="heading">
-          Welcome Back!
-        </Text>
-        <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" onPress={() => { }}>continue with facebook</Button>
-        <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" onPress={() => { }}>continue with google</Button>
-        <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
-      </View>
-      <View className="w-full gap-4 mb-7">
-        <InputController
-          placeHolder="Email/Mobile Number"
-          control={control}
-          name="email"
-          clearErrors={clearErrors}
-          rules={AUTH_SCHEMA.EMAIL}
-          isError={!!errors?.email}
-          errorMessages={errors?.email?.message}
-          onSubmitEditing={() => passwordRef.current?.focus()}
-        />
-        <InputController
-          placeHolder="Password"
-          control={control}
-          name="password"
-          clearErrors={clearErrors}
-          autoCorrect={false}
-          rules={AUTH_SCHEMA.PASSWORD}
-          isError={!!errors.password}
-          errorMessages={errors.password?.message}
-          secureTextEntry
-          ref={passwordRef}
-        />
-      </View>
-      {error && (
-        <Text variant="normal" className="text-red-600 text-xs">
-          {ERROR_MESSAGES.AUTH_INCORRECT}
-        </Text>
-      )}
-      <View className="w-full">
-        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>log in</Button>
-      </View>
-      <View className="flex-row gap-1">
-        <Text className="font-medium uppercase" variant="subTitle">you don't have an account?</Text>
-        <TouchableOpacity onPress={handleNavigate}>
-          <Text className="uppercase text-tertiary-color font-medium" variant="subTitle">sign up</Text>
-        </TouchableOpacity>
+    <View className="w-full h-full relative">
+      <Pressable className="w-16 h-16 absolute top-14 left-5 z-10" onPress={handleNavigateBack}>
+        <BackIcon />
+      </Pressable>
+      <Image className="w-full absolute top-0" source={require("../../../assets/images/background-authentication.png")} resizeMode="cover" />
+      <View className="flex-1 w-full h-full p-5 items-center justify-center">
+        <View className="w-full items-center justify-center mb-10">
+          <Text className="mb-8" variant="heading">
+            Create your account
+          </Text>
+          <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" leftIcon={<FacebookIcon />} disabled>continue with facebook</Button>
+          <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" leftIcon={<GoogleIcon />} disabled>continue with google</Button>
+          <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
+        </View>
+        <View className="w-full gap-4 mb-7">
+          <InputController
+            placeHolder="Name"
+            control={control}
+            name="name"
+            clearErrors={clearErrors}
+            rules={AUTH_SCHEMA.NAME}
+            isError={!!errors?.name}
+            errorMessages={errors?.name?.message}
+            onSubmitEditing={() => passwordRef.current?.focus()}
+          />
+          <InputController
+            placeHolder="Email/Mobile Number"
+            control={control}
+            name="email"
+            clearErrors={clearErrors}
+            rules={AUTH_SCHEMA.EMAIL}
+            isError={!!errors?.email}
+            errorMessages={errors?.email?.message}
+            onSubmitEditing={() => passwordRef.current?.focus()}
+          />
+          <InputController
+            placeHolder="Password"
+            control={control}
+            name="password"
+            clearErrors={clearErrors}
+            autoCorrect={false}
+            rules={AUTH_SCHEMA.PASSWORD}
+            isError={!!errors.password}
+            errorMessages={errors.password?.message}
+            secureTextEntry
+            ref={passwordRef}
+          />
+        </View>
+        <View className="w-full pr-4 flex-row items-center justify-between mb-8">
+          <View className="flex-row">
+            <Text className="text-sm font-medium" variant="normal">i have read the </Text>
+            <Text className="text-sm !text-blue-50 font-medium" variant="normal">Privace Policy</Text>
+          </View>
+          <Pressable
+            onPress={() => setChecked(!checked)}
+            className="w-6 h-6 border-2 border-gray-400 rounded justify-center items-center"
+          >
+            {checked && (
+              <SuccessIcon />
+            )}
+          </Pressable>
+        </View>
+        <View className="w-full">
+          <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={handleSubmit(handleSignUp)} disabled={isDisableSubmit} isLoading={isLoading}>get started</Button>
+        </View>
       </View>
     </View>
   );

@@ -7,7 +7,11 @@ import { ROUTES } from "@/constants";
 
 const BoardingScreen = () => {
 
-  const handleNavigate = () => {
+  const handleNavigateSignup = () => {
+    router.push(ROUTES.SIGNUP)
+  }
+
+  const handleNavigateLogin = () => {
     router.push(ROUTES.LOGIN)
   }
 
@@ -17,10 +21,10 @@ const BoardingScreen = () => {
       <View className="items-center  px-5">
         <Text className="text-4xl mb-4" variant="heading">We are what we do</Text>
         <Text className="text-center px-14 mb-14" variant="subTitle">Thousand of people are usign silent moon for smalls meditation</Text>
-        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>sign up</Button>
+        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={handleNavigateSignup}>sign up</Button>
         <View className="flex-row gap-1">
           <Text className="font-medium" variant="subTitle">ALREADY HAVE AN ACCOUT?</Text>
-          <TouchableOpacity onPress={handleNavigate}>
+          <TouchableOpacity onPress={handleNavigateLogin}>
             <Text className="uppercase text-tertiary-color font-medium" variant="subTitle">log in</Text>
           </TouchableOpacity>
         </View>

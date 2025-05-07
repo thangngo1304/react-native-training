@@ -41,10 +41,4 @@ export const AUTH_SCHEMA = {
 };
 
 export const REQUIRED_FIELDS_LOGIN = ["email", "password"];
-export const REQUIRED_FIELDS_REGISTER = [
-  "email",
-  "firstName",
-  "lastName",
-  "password",
-  "confirmPassword",
-];
+export const REQUIRED_FIELDS_REGISTER = ["email", "name", "password"];
