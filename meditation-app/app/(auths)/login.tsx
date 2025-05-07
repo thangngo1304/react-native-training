@@ -32,7 +32,7 @@ export default function LoginScreen() {
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View className="flex-1 px-5 justify-center items-center bg-white">
+      <View className="justify-center items-center bg-white">
         <LoginForm onSubmit={() => { }} error={""} />
       </View>
     </TouchableWithoutFeedback>

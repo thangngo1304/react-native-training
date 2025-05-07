@@ -42,7 +42,7 @@ const Button = ({
       className={`${ButtonStyles[buttonVariant]}${className} w-full rounded-4xl justify-center items-center p-6 relative`}
       {...rest}
     >
-      {leftIcon && <View className="absolute w-6 h-6 top-4 left-4">{leftIcon}</View>}
+      {leftIcon && <View className="absolute w-8 h-8 top-5 left-8">{leftIcon}</View>}
       {!isLoading ? (
         <Text className={`${TextStyle[textVariant]} text-sm font-medium uppercase`}>
           {children}

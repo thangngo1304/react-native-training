@@ -1,6 +1,7 @@
 import * as React from "react"
 import Svg, { Path } from "react-native-svg"
-export const SuccessIcon = () => (
+
+const SuccessIcon = () => (
   <Svg fill="none">
     <Path
       stroke="#6CB28E"
@@ -11,3 +12,5 @@ export const SuccessIcon = () => (
     />
   </Svg>
 )
+
+export default SuccessIcon;

@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { TextInput, TouchableOpacity, View } from "react-native";
+import { Image, TextInput, TouchableOpacity, View } from "react-native";
 import { useForm } from "react-hook-form";
 
 // Component
@@ -15,6 +15,7 @@ import { AUTH_SCHEMA, ERROR_MESSAGES, ROUTES } from "@/constants";
 
 // Style
 import { router } from "expo-router";
+import { FacebookIcon, GoogleIcon } from "@/components/icons";
 
 export interface AuthFormProps {
   error: string | null;
@@ -42,48 +43,52 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   // };
 
   return (
-    <View className="flex-1 w-full items-center justify-center">
-      <View className="w-full items-center justify-center mb-10">
-        <Text className="mb-8" variant="heading">
-          Welcome Back!
-        </Text>
-        <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" onPress={() => { }}>continue with facebook</Button>
-        <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" onPress={() => { }}>continue with google</Button>
-        <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
+    <View className="w-full h-full relative">
+      <Image className="w-full absolute top-0" source={require("../../../assets/images/background-authentication.png")} resizeMode="cover" />
+      <View className="flex-1 w-full h-full p-5 items-center justify-center">
+        <View className="w-full items-center justify-center mb-10">
+          <Text className="mb-8" variant="heading">
+            Welcome Back!
+          </Text>
+          <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" leftIcon={<FacebookIcon />} disabled>continue with facebook</Button>
+          <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" leftIcon={<GoogleIcon />} disabled>continue with google</Button>
+          <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
+        </View>
+        <View className="w-full gap-4 mb-7">
+          <InputController
+            placeHolder="Email/Mobile Number"
+            control={control}
+            name="email"
+            clearErrors={clearErrors}
+            rules={AUTH_SCHEMA.EMAIL}
+            isError={!!errors?.email}
+            errorMessages={errors?.email?.message}
+            onSubmitEditing={() => passwordRef.current?.focus()}
+          />
+          <InputController
+            placeHolder="Password"
+            control={control}
+            name="password"
+            clearErrors={clearErrors}
+            autoCorrect={false}
+            rules={AUTH_SCHEMA.PASSWORD}
+            isError={!!errors.password}
+            errorMessages={errors.password?.message}
+            secureTextEntry
+            ref={passwordRef}
+          />
+        </View>
+        {error && (
+          <Text variant="normal" className="text-red-600 text-xs">
+            {ERROR_MESSAGES.AUTH_INCORRECT}
+          </Text>
+        )}
+        <View className="w-full justify-center items-center mb-24">
+          <Button className="mb-5 mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>log in</Button>
+          <Text className="!text-primary-color font-medium" variant="subTitle">Forgot Password?</Text>
+        </View>
       </View>
-      <View className="w-full gap-4 mb-7">
-        <InputController
-          placeHolder="Email/Mobile Number"
-          control={control}
-          name="email"
-          clearErrors={clearErrors}
-          rules={AUTH_SCHEMA.EMAIL}
-          isError={!!errors?.email}
-          errorMessages={errors?.email?.message}
-          onSubmitEditing={() => passwordRef.current?.focus()}
-        />
-        <InputController
-          placeHolder="Password"
-          control={control}
-          name="password"
-          clearErrors={clearErrors}
-          autoCorrect={false}
-          rules={AUTH_SCHEMA.PASSWORD}
-          isError={!!errors.password}
-          errorMessages={errors.password?.message}
-          secureTextEntry
-          ref={passwordRef}
-        />
-      </View>
-      {error && (
-        <Text variant="normal" className="text-red-600 text-xs">
-          {ERROR_MESSAGES.AUTH_INCORRECT}
-        </Text>
-      )}
-      <View className="w-full">
-        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>log in</Button>
-      </View>
-      <View className="flex-row gap-1">
+      <View className="flex-row gap-1 items-center justify-center pb-12">
         <Text className="font-medium uppercase" variant="subTitle">you don't have an account?</Text>
         <TouchableOpacity onPress={handleNavigate}>
           <Text className="uppercase text-tertiary-color font-medium" variant="subTitle">sign up</Text>
