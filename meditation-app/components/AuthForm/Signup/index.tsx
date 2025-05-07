@@ -1,18 +1,33 @@
 import React, { useMemo, useRef, useState } from "react";
-import { Image, Pressable, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useForm } from "react-hook-form";
 
 // Component
 import Text from "@/components/Text";
 import InputController from "@/components/InputController";
 import Button from "@/components/Button";
-import { BackIcon, FacebookIcon, GoogleIcon, SuccessIcon } from "@/components/icons";
+import {
+  BackIcon,
+  FacebookIcon,
+  GoogleIcon,
+  SuccessIcon,
+} from "@/components/icons";
 
 // Interface
-import { IAuthParam, ISignupParam } from "@/interfaces";
+import { ISignupParam } from "@/interfaces";
 
 // Constants
-import { AUTH_SCHEMA, ERROR_MESSAGES, REQUIRED_FIELDS_REGISTER, ROUTES } from "@/constants";
+import {
+  AUTH_SCHEMA,
+  REQUIRED_FIELDS_REGISTER,
+  ROUTES,
+} from "@/constants";
 
 // Style
 import { router } from "expo-router";
@@ -49,28 +64,53 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
 
   const enableSubmit: boolean = useMemo(
     () => isEnableSubmitButton(REQUIRED_FIELDS_REGISTER, dirtyItems, errors),
-    [dirtyItems, errors],
+    [dirtyItems, errors]
   );
-  const isDisableSubmit = !enableSubmit;
+  const isDisableSubmit = !(enableSubmit && checked);
 
   const handleNavigateBack = () => {
-    router.back()
+    router.back();
   };
 
   return (
     <View className="w-full h-full relative">
-      <Pressable className="w-16 h-16 absolute top-14 left-5 z-10" onPress={handleNavigateBack}>
+      <Pressable
+        className="w-16 h-16 absolute top-14 left-5 z-10"
+        onPress={handleNavigateBack}
+      >
         <BackIcon />
       </Pressable>
-      <Image className="w-full absolute top-0" source={require("../../../assets/images/background-authentication.png")} resizeMode="cover" />
+      <Image
+        className="w-full absolute top-0"
+        source={require("../../../assets/images/background-authentication.png")}
+        resizeMode="cover"
+      />
       <View className="flex-1 w-full h-full p-5 items-center justify-center">
         <View className="w-full items-center justify-center mb-10">
           <Text className="mb-8" variant="heading">
             Create your account
           </Text>
-          <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" leftIcon={<FacebookIcon />} disabled>continue with facebook</Button>
-          <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" leftIcon={<GoogleIcon />} disabled>continue with google</Button>
-          <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
+          <Button
+            className="mb-5"
+            buttonVariant="quaternary"
+            textVariant="primary"
+            leftIcon={<FacebookIcon />}
+            disabled
+          >
+            continue with facebook
+          </Button>
+          <Button
+            className="mb-10"
+            buttonVariant="tertiary"
+            textVariant="secondary"
+            leftIcon={<GoogleIcon />}
+            disabled
+          >
+            continue with google
+          </Button>
+          <Text className="uppercase text-sm" variant="subTitle">
+            or log in with email
+          </Text>
         </View>
         <View className="w-full gap-4 mb-7">
           <InputController
@@ -108,20 +148,34 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
         </View>
         <View className="w-full pr-4 flex-row items-center justify-between mb-8">
           <View className="flex-row">
-            <Text className="text-sm font-medium" variant="normal">i have read the </Text>
-            <Text className="text-sm !text-blue-50 font-medium" variant="normal">Privace Policy</Text>
+            <Text className="text-sm font-medium" variant="normal">
+              i have read the{" "}
+            </Text>
+            <Text
+              className="text-sm !text-blue-50 font-medium"
+              variant="normal"
+            >
+              Privace Policy
+            </Text>
           </View>
           <Pressable
             onPress={() => setChecked(!checked)}
             className="w-6 h-6 border-2 border-gray-400 rounded justify-center items-center"
           >
-            {checked && (
-              <SuccessIcon />
-            )}
+            {checked && <SuccessIcon />}
           </Pressable>
         </View>
         <View className="w-full">
-          <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={handleSubmit(handleSignUp)} disabled={isDisableSubmit} isLoading={isLoading}>get started</Button>
+          <Button
+            className="mb-5"
+            buttonVariant="primary"
+            textVariant="primary"
+            onPress={handleSubmit(handleSignUp)}
+            disabled={isDisableSubmit}
+            isLoading={isLoading}
+          >
+            get started
+          </Button>
         </View>
       </View>
     </View>

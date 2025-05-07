@@ -1,5 +1,11 @@
 import React, { useRef } from "react";
-import { Image, Pressable, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useForm } from "react-hook-form";
 
 // Component
@@ -36,26 +42,51 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
   const passwordRef = useRef<TextInput>(null);
 
   const handleNavigate = () => {
-    router.push(ROUTES.SIGNUP)
-  }
+    router.push(ROUTES.SIGNUP);
+  };
   const handleNavigateBack = () => {
-    router.back()
+    router.back();
   };
 
   return (
     <View className="w-full h-full relative">
-      <Pressable className="w-16 h-16 absolute top-14 left-5 z-10" onPress={handleNavigateBack}>
+      <Pressable
+        className="w-16 h-16 absolute top-14 left-5 z-10"
+        onPress={handleNavigateBack}
+      >
         <BackIcon />
       </Pressable>
-      <Image className="w-full absolute top-0" source={require("../../../assets/images/background-authentication.png")} resizeMode="cover" />
+      <Image
+        className="w-full absolute top-0"
+        source={require("../../../assets/images/background-authentication.png")}
+        resizeMode="cover"
+      />
       <View className="flex-1 w-full h-full p-5 items-center justify-center">
         <View className="w-full items-center justify-center mb-10">
           <Text className="mb-8" variant="heading">
             Welcome Back!
           </Text>
-          <Button className="mb-5" buttonVariant="quaternary" textVariant="primary" leftIcon={<FacebookIcon />} disabled>continue with facebook</Button>
-          <Button className="mb-10" buttonVariant="tertiary" textVariant="secondary" leftIcon={<GoogleIcon />} disabled>continue with google</Button>
-          <Text className="uppercase text-sm" variant="subTitle">or log in with email</Text>
+          <Button
+            className="mb-5"
+            buttonVariant="quaternary"
+            textVariant="primary"
+            leftIcon={<FacebookIcon />}
+            disabled
+          >
+            continue with facebook
+          </Button>
+          <Button
+            className="mb-10"
+            buttonVariant="tertiary"
+            textVariant="secondary"
+            leftIcon={<GoogleIcon />}
+            disabled
+          >
+            continue with google
+          </Button>
+          <Text className="uppercase text-sm" variant="subTitle">
+            or log in with email
+          </Text>
         </View>
         <View className="w-full gap-4 mb-7">
           <InputController
@@ -87,14 +118,31 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
           </Text>
         )}
         <View className="w-full justify-center items-center mb-24">
-          <Button className="mb-5 mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>log in</Button>
-          <Text className="!text-primary-color font-medium" variant="subTitle">Forgot Password?</Text>
+          <Button
+            className="mb-5 mb-5"
+            buttonVariant="primary"
+            textVariant="primary"
+            onPress={handleSubmit(onSubmit)}
+            isLoading={isLoading}
+          >
+            log in
+          </Button>
+          <Text className="!text-primary-color font-medium" variant="subTitle">
+            Forgot Password?
+          </Text>
         </View>
       </View>
       <View className="flex-row gap-1 items-center justify-center pb-12">
-        <Text className="font-medium uppercase" variant="subTitle">you don't have an account?</Text>
+        <Text className="font-medium uppercase" variant="subTitle">
+          you don't have an account?
+        </Text>
         <TouchableOpacity onPress={handleNavigate}>
-          <Text className="uppercase text-tertiary-color font-medium" variant="subTitle">sign up</Text>
+          <Text
+            className="uppercase text-tertiary-color font-medium"
+            variant="subTitle"
+          >
+            sign up
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

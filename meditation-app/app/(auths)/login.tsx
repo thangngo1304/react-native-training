@@ -23,16 +23,16 @@ export default function LoginScreen() {
       onSuccess: async () => {
         // await notifee.requestPermission();
         Toast.show({
-          type: 'success',
-          text1: 'Login success',
+          type: "success",
+          text1: "Login success",
           text2: SUCCESS_MESSAGES.LOGIN,
         });
-        router.push(ROUTES.HOME)
+        router.push(ROUTES.WELCOME);
       },
-      onError: err => {
+      onError: (err) => {
         Toast.show({
-          type: 'error',
-          text1: 'Login failed',
+          type: "error",
+          text1: "Login failed",
           text2: err,
         });
       },
@@ -43,7 +43,11 @@ export default function LoginScreen() {
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
       <View className="justify-center items-center bg-white">
-        <LoginForm onSubmit={handleSubmit} error={error} isLoading={isPending} />
+        <LoginForm
+          onSubmit={handleSubmit}
+          error={error}
+          isLoading={isPending}
+        />
       </View>
     </TouchableWithoutFeedback>
   );
