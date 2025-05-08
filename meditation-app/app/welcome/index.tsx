@@ -8,7 +8,7 @@ export default function WelcomeScreen() {
   const UserName = userStore((state) => state.name);
 
   const handleNavigate = () => {
-    router.push(ROUTES.HOME);
+    router.push(ROUTES.REMINDER);
   };
 
   return (
