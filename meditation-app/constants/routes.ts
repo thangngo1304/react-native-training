@@ -2,5 +2,6 @@ export const ROUTES = {
   LOGIN: "/(auths)/login",
   SIGNUP: "/(auths)/signup",
   HOME: "/(tabs)",
-  WELCOME: "/welcome"
+  WELCOME: "/welcome",
+  REMINDER: "/reminder"
 } as const;
