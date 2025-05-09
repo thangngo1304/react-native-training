@@ -9,6 +9,7 @@ import {
   MusicIcon,
   ProfileIcon,
   SleepIcon,
+  Tabbar,
 } from "@/components";
 
 export default function TabLayout() {
@@ -16,18 +17,19 @@ export default function TabLayout() {
 
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: "#FFFFFF",
-        tabBarActiveBackgroundColor: "#8E97FD",
-        headerShown: false,
-        tabBarStyle: { height: 98, paddingTop: 13, paddingBottom: 33 },
-        tabBarLabelStyle: { fontWeight: "medium", fontSize: 14 },
-        tabBarItemStyle: {
-          borderRadius: 18,
-          marginHorizontal: 8,
-          paddingVertical: 8,
-        },
-      }}
+      tabBar={props => <Tabbar {...props} />}
+    screenOptions={{
+      // tabBarActiveTintColor: "#FFFFFF",
+      // tabBarActiveBackgroundColor: "#8E97FD",
+      headerShown: false,
+      // tabBarStyle: { height: 98, paddingTop: 13, paddingBottom: 33, elevation: 0 },
+      // tabBarLabelStyle: { fontWeight: "medium", fontSize: 14 },
+      // tabBarItemStyle: {
+      //   borderRadius: 18,
+      //   marginHorizontal: 8,
+      //   paddingVertical: 8,
+      // },
+    }}
     >
       <Tabs.Screen
         name="index"

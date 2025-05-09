@@ -6,7 +6,7 @@ type TProfileIconProps = {
 };
 
 const ProfileIcon = ({ color = "#A0A3B1" }: TProfileIconProps) => (
-  <Svg fill="none">
+  <Svg fill="none" width="23px" height="23px">
     <Path
       fill={color}
       stroke={color}
