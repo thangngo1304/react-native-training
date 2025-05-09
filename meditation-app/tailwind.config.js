@@ -15,6 +15,7 @@ module.exports = {
         "gray-100": "#EBEAEC",
         "gray-150": "#F2F3F7",
         "gray-200": "#F5F5F9",
+        "gray-250": "#E6E7F2",
         "blue-50": "#7583CA",
       },
       fontFamily: {

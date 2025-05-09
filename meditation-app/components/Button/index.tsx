@@ -48,7 +48,7 @@ const Button = ({
           {children}
         </Text>
       ) : (
-        <ActivityIndicator />
+        <ActivityIndicator className="text-quaternary-color" />
       )}
     </Pressable>
   );

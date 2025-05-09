@@ -1,30 +1,23 @@
-import { signout } from "@/apis";
-import { Button } from "@/components";
-import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
-import { router } from "expo-router";
-import { Text, View } from "react-native";
-import Toast from "react-native-toast-message";
+import { Image, View } from "react-native";
+
+// Components
+import { Text } from "@/components";
+
+// Store
+import { userStore } from "@/store";
 
 export default function HomeScreen() {
-  const handleSignout = () => {
-    signout();
-    Toast.show({
-      type: "success",
-      text1: "Logout success",
-      text2: SUCCESS_MESSAGES.LOGOUT,
-    });
-    router.push(ROUTES.LOGIN);
-  };
+  const UserName = userStore((state) => state.name);
+
+
+
   return (
-    <View className="w-full h-full items-center justify-center">
-      <Text>Home Screen</Text>
-      <Button
-        buttonVariant="primary"
-        textVariant="primary"
-        onPress={handleSignout}
-      >
-        Logout
-      </Button>
+    <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color">
+      <Image className="mb-10" source={require("../../assets/images/logo-light.png")} />
+      <View className="w-full h-full">
+        <Text className="mb-2" variant="heading">Good Morning, {UserName}</Text>
+        <Text className="text-xl" variant="normal">We Wish you have a good day</Text>
+      </View>
     </View>
   );
 }

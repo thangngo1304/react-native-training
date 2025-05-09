@@ -16,10 +16,10 @@ type TextProps = PropsWithChildren<TextBaseProps> & {
 };
 
 const textStyle = {
-  heading: "font-bold text-3xl text-primary-color ",
-  title: "font-bold text-2xl text-primary-color  ",
-  subTitle: "font-bold text-md text-secondary-color ",
-  normal: "font-light text-md text-secondary-color ",
+  heading: "font-bold text-3xl text-primary-color dark:text-gray-250 ",
+  title: "font-bold text-2xl text-primary-color dark:text-gray-250 ",
+  subTitle: "font-bold text-md text-secondary-color dark:text-gray-100 ",
+  normal: "font-light text-md text-secondary-color dark:text-gray-100 ",
 }
 
 const StyledText = ({

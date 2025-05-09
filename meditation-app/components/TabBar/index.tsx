@@ -21,7 +21,7 @@ const TabBar: React.FC<BottomTabBarProps> = ({
     sleep: (color: string) => <SleepIcon color={color} />,
     meditate: (color: string) => <MeditateIcon color={color} />,
     music: (color: string) => <MusicIcon color={color} />,
-    afsar: (color: string) => <ProfileIcon color={color} />,
+    profile: (color: string) => <ProfileIcon color={color} />,
   }
 
   return (
