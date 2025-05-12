@@ -32,6 +32,7 @@ module.exports = {
         "4xl": "30px",
       },
       borderRadius: {
+        xl: "10px",
         "2xl": "18px",
         "4xl": "38px",
       },
