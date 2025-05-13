@@ -6,9 +6,14 @@ import { BootCard, ButtonPlay, Text } from "@/components";
 // Store
 import { userStore } from "@/store";
 import { bootCardList } from "@/constants";
+import { useGetPlaylist } from "@/apis";
 
 export default function HomeScreen() {
   const UserName = userStore((state) => state.name);
+
+  const { getPlaylist } = useGetPlaylist();
+
+  console.log('getPlaylist', getPlaylist)
 
   return (
     <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color">
@@ -61,7 +66,7 @@ export default function HomeScreen() {
               MEDITATION &#8226; 3-10 MIN
             </Text>
           </View>
-          <ButtonPlay buttonVariant="primary" onPress={() => {}} />
+          <ButtonPlay buttonVariant="primary" onPress={() => { }} />
         </View>
       </View>
       <View className="w-full ">

@@ -6,4 +6,5 @@ export const API_PATH = {
   LOGIN: "login",
   SIGNUP: "signup",
   USER: "users",
+  PLAYLIST: "playlist",
 };
