@@ -9,3 +9,4 @@ export { default as SleepIcon } from "./Sleep";
 export { default as MeditateIcon } from "./Meditate";
 export { default as MusicIcon } from "./Music";
 export { default as ProfileIcon } from "./Profile";
+export { default as PlayIcon } from "./Play";

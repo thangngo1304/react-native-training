@@ -11,6 +11,7 @@ module.exports = {
         "secondary-color": "#A1A4B2",
         "tertiary-color": "#8E97FD",
         "quaternary-color": "#ffffff",
+        "black-50": "#333242",
         "gray-50": "#F6F1FB",
         "gray-100": "#EBEAEC",
         "gray-150": "#F2F3F7",

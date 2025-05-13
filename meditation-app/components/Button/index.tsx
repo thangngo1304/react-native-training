@@ -17,16 +17,18 @@ type ButtonProps = PropsWithChildren<PressableProps> & {
 };
 
 const ButtonStyles = {
-  primary: "bg-tertiary-color ",
-  secondary: "bg-gray-100 ",
-  tertiary: "bg-quaternary-color border border-gray-100 ",
-  quaternary: "bg-blue-50 "
-}
+  primary: "w-full bg-tertiary-color p-6 ",
+  secondary: "w-full bg-gray-100 p-6 ",
+  tertiary: "w-full bg-quaternary-color border border-gray-100 p-6 ",
+  quaternary: "w-full bg-blue-50 p-6 ",
+  quinary: "bg-gray-100 p-3 ",
+  senary: "bg-primary-color p-3 ",
+};
 
 const TextStyle = {
   primary: "text-gray-50 ",
   secondary: "text-primary-color",
-}
+};
 
 const Button = ({
   buttonVariant,
@@ -39,12 +41,16 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <Pressable
-      className={`${ButtonStyles[buttonVariant]}${className} w-full rounded-4xl justify-center items-center p-6 relative`}
+      className={`${ButtonStyles[buttonVariant]}${className} rounded-4xl justify-center items-center relative`}
       {...rest}
     >
-      {leftIcon && <View className="absolute w-8 h-8 top-5 left-8">{leftIcon}</View>}
+      {leftIcon && (
+        <View className="absolute w-8 h-8 top-5 left-8">{leftIcon}</View>
+      )}
       {!isLoading ? (
-        <Text className={`${TextStyle[textVariant]} text-sm font-medium uppercase`}>
+        <Text
+          className={`${TextStyle[textVariant]} text-sm font-medium uppercase`}
+        >
           {children}
         </Text>
       ) : (

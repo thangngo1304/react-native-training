@@ -1,22 +1,71 @@
 import { Image, View } from "react-native";
 
 // Components
-import { Text } from "@/components";
+import { BootCard, ButtonPlay, Text } from "@/components";
 
 // Store
 import { userStore } from "@/store";
+import { bootCardList } from "@/constants";
 
 export default function HomeScreen() {
   const UserName = userStore((state) => state.name);
 
-
-
   return (
     <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color">
-      <Image className="mb-10" source={require("../../assets/images/logo-light.png")} />
-      <View className="w-full h-full">
-        <Text className="mb-2" variant="heading">Good Morning, {UserName}</Text>
-        <Text className="text-xl" variant="normal">We Wish you have a good day</Text>
+      <Image
+        className="mb-10 z-0"
+        source={require("../../assets/images/logo-light.png")}
+      />
+      <View className="w-full mb-8">
+        <Text className="mb-2" variant="heading">
+          Good Morning, {UserName}
+        </Text>
+        <Text className="text-xl" variant="normal">
+          We Wish you have a good day
+        </Text>
+      </View>
+      <View className="w-full flex-row gap-2 justify-center items-center mb-5">
+        {bootCardList.map((item) => {
+          return (
+            <View className="w-1/2 px-2" key={item.id}>
+              <BootCard
+                title={item.title}
+                subTitle={item.subTitle}
+                image={item.image}
+                textCardVariant={item.textCardVariant}
+                textButtonVariant={item.textButtonVariant}
+                buttonVariant={item.buttonVariant}
+              />
+            </View>
+          );
+        })}
+      </View>
+      <View className="w-full rounded-xl bg-black-50 relative py-7 mb-10">
+        <Image
+          className="w-full rounded-xl absolute"
+          source={require("../../assets/images/background-card.png")}
+          resizeMode="cover"
+        />
+        <View className="flex-row justify-between items-center pr-8 pl-7">
+          <View>
+            <Text
+              className="text-quaternary-color text-lg mb-2"
+              variant="title"
+            >
+              Daily Thought
+            </Text>
+            <Text
+              className="font-medium text-gray-100 text-xs"
+              variant="normal"
+            >
+              MEDITATION &#8226; 3-10 MIN
+            </Text>
+          </View>
+          <ButtonPlay buttonVariant="primary" onPress={() => {}} />
+        </View>
+      </View>
+      <View className="w-full ">
+        <Text variant="heading">Recomended for you</Text>
       </View>
     </View>
   );
