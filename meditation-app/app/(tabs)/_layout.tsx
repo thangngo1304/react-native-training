@@ -1,23 +1,57 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
+import { Tabs } from "expo-router";
+import React from "react";
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+import {
+  HomeIcon,
+  MeditateIcon,
+  MusicIcon,
+  ProfileIcon,
+  SleepIcon,
+  Tabbar,
+} from "@/components";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
   return (
     <Tabs
+      tabBar={props => <Tabbar {...props} />}
       screenOptions={{
-        // tabBarActiveTintColor: AppTheme.textQuaternary,
         headerShown: false,
-        tabBarStyle: { height: 86, paddingTop: 13, paddingBottom: 33 },
-      }}>
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: "Home",
+          tabBarIcon: ({ color }) => <HomeIcon color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="sleep"
+        options={{
+          title: "Sleep",
+          tabBarIcon: ({ color }) => <SleepIcon color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="meditate"
+        options={{
+          title: "Meditate",
+          tabBarIcon: ({ color }) => <MeditateIcon color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="music"
+        options={{
+          title: "Music",
+          tabBarIcon: ({ color }) => <MusicIcon color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color }) => <ProfileIcon color={color} />,
         }}
       />
     </Tabs>

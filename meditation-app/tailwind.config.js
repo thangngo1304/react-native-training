@@ -11,10 +11,12 @@ module.exports = {
         "secondary-color": "#A1A4B2",
         "tertiary-color": "#8E97FD",
         "quaternary-color": "#ffffff",
+        "black-50": "#333242",
         "gray-50": "#F6F1FB",
         "gray-100": "#EBEAEC",
         "gray-150": "#F2F3F7",
         "gray-200": "#F5F5F9",
+        "gray-250": "#E6E7F2",
         "blue-50": "#7583CA",
       },
       fontFamily: {
@@ -31,6 +33,8 @@ module.exports = {
         "4xl": "30px",
       },
       borderRadius: {
+        xl: "10px",
+        "2xl": "18px",
         "4xl": "38px",
       },
     },
