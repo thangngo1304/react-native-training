@@ -13,3 +13,14 @@ export const useGetPlaylist = () => {
     getPlaylist: data,
   };
 };
+
+export const useGetPlaylistDetails = (id: string | string[]) => {
+  const { data } = useQuery<Playlist>({
+    queryKey: [API_PATH.PLAYLIST, id],
+    queryFn: async () => APIs.getById(API_PATH.PLAYLIST, id),
+  });
+
+  return {
+    playlistDetails: data,
+  };
+};

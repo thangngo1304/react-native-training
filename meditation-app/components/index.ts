@@ -7,3 +7,4 @@ export { default as InputController } from "./InputController";
 export { default as Tabbar } from "./TabBar";
 export { default as BootCard } from "./BootCard";
 export { default as ButtonPlay } from "./ButtonPlay";
+export { default as CardMusic } from "./CardMusic";

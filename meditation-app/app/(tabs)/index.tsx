@@ -1,19 +1,22 @@
-import { Image, View } from "react-native";
+import { Image, ScrollView, View } from "react-native";
 
 // Components
-import { BootCard, ButtonPlay, Text } from "@/components";
+import { BootCard, ButtonPlay, CardMusic, Text } from "@/components";
 
 // Store
 import { userStore } from "@/store";
-import { bootCardList } from "@/constants";
+import { bootCardList, ROUTES } from "@/constants";
 import { useGetPlaylist } from "@/apis";
+import { router } from "expo-router";
 
 export default function HomeScreen() {
   const UserName = userStore((state) => state.name);
 
   const { getPlaylist } = useGetPlaylist();
 
-  console.log('getPlaylist', getPlaylist)
+  const handleNavigate = (id: string) => {
+    router.push(ROUTES.PLAYLIST(id));
+  };
 
   return (
     <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color">
@@ -69,9 +72,19 @@ export default function HomeScreen() {
           <ButtonPlay buttonVariant="primary" onPress={() => { }} />
         </View>
       </View>
-      <View className="w-full ">
+      <View className="w-full">
         <Text variant="heading">Recomended for you</Text>
+        <ScrollView className="w-full" horizontal
+          showsHorizontalScrollIndicator={false}>
+          <View className="w-full flex-row gap-5">
+            {getPlaylist?.map(item => {
+              return (
+                <CardMusic id={item.id} title={item.title} image={item.image} onNavigation={handleNavigate} />
+              )
+            })}
+          </View>
+        </ScrollView>
       </View>
-    </View>
+    </View >
   );
 }

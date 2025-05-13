@@ -1,3 +1,5 @@
+import { ImageSourcePropType } from "react-native";
+
 export interface Playlist {
   id: string;
   title: string;
