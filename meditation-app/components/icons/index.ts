@@ -10,3 +10,8 @@ export { default as MeditateIcon } from "./Meditate";
 export { default as MusicIcon } from "./Music";
 export { default as ProfileIcon } from "./Profile";
 export { default as PlayIcon } from "./Play";
+export { default as BackLightIcon } from "./BackLight";
+export { default as HeartIcon } from "./heart";
+export { default as HeadPhoneIcon } from "./headPhone";
+export { default as BackgroundMusic } from "./BackgroundMusic";
+export { default as PlayLightIcon } from "./PlayLight";

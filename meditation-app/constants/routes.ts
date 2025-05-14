@@ -5,4 +5,5 @@ export const ROUTES = {
   WELCOME: "/welcome",
   REMINDER: "/reminder",
   PLAYLIST: (id: string) => `/playlist/${id}` as const,
+  MUSIC: (id: string) => `/music/${id}` as const,
 } as const;
