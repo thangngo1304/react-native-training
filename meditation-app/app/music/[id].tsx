@@ -3,7 +3,11 @@ import Slider from "@react-native-community/slider";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Image, Pressable, TouchableOpacity, View } from "react-native";
-import { BackgroundMusic, BackIcon, BackMusicIcon, DownloadCircleIcon, FastForwardIcon, HeartCircleIcon, PauseCircleIcon, PlayCircleIcon, Text } from "@/components";
+
+// Components
+import { BackIcon, BackMusicIcon, DownloadCircleIcon, FastForwardIcon, HeartCircleIcon, PauseCircleIcon, PlayCircleIcon, Text } from "@/components";
+
+// Interfaces
 import { MusicList } from "@/interfaces";
 
 export default function MusicScreen() {

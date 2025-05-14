@@ -20,3 +20,4 @@ export { default as PauseCircleIcon } from "./PauseCircle";
 export { default as PlayCircleIcon } from "./PlayCircle";
 export { default as HeartCircleIcon } from "./HeartCircle";
 export { default as DownloadCircleIcon } from "./DownloadCircle";
+export { default as EditCircleIcon } from "./EditCircle";

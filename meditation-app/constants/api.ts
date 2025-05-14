@@ -8,3 +8,5 @@ export const API_PATH = {
   USER: "users",
   PLAYLIST: "playlist",
 };
+
+export const IMAGE_SERVICE_KEY = process.env.EXPO_PUBLIC_IMAGES_SERVICE_API_KEY;
