@@ -74,6 +74,7 @@ export const useUpdatePlaylistImage = () => {
                 quality: 0.8,
               });
               console.log("ImagePicker result:", result);
+              console.log("!result.canceled", !result.canceled);
               if (!result.canceled) {
                 const uri = result.assets[0].uri;
                 const imageUrl = await uploadImageToImgBB(uri);
