@@ -96,6 +96,7 @@ export default function PlaylistScreen() {
           data={musicList}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
+          scrollEnabled={true}
         />
       </View>
     </View>

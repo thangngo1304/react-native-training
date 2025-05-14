@@ -1,9 +1,9 @@
 import { Audio } from "expo-av";
 import Slider from "@react-native-community/slider";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Pressable, View } from "react-native";
-import { Text } from "@/components";
+import { Image, Pressable, TouchableOpacity, View } from "react-native";
+import { BackgroundMusic, BackIcon, BackMusicIcon, DownloadCircleIcon, FastForwardIcon, HeartCircleIcon, PauseCircleIcon, PlayCircleIcon, Text } from "@/components";
 import { MusicList } from "@/interfaces";
 
 export default function MusicScreen() {
@@ -79,43 +79,59 @@ export default function MusicScreen() {
     return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
 
+  const handleNavigateBack = () => {
+    router.back()
+  }
+
   return (
-    <View className="flex-1 justify-center items-center bg-[#FAF9F6] px-6">
-      <Text className="text-xl font-semibold mb-2">
-        {musicData?.name || "Track Title"}
-      </Text>
-      <Text className="text-sm text-gray-500 mb-8">7 Days of Calm</Text>
-
-      <View className="flex-row items-center justify-center mb-8">
-        <Pressable onPress={() => seekBy(-15000)} className="mx-6">
-          <Text variant="title">Back</Text>
+    <View className="bg-gray-300 relative">
+      <Image className="absolute w-full h-full" source={require("../../assets/images/background-music.png")} resizeMode="cover" />
+      <View className="absolute w-full top-20 flex-row justify-between z-10 px-5">
+        <Pressable onPress={handleNavigateBack}>
+          <BackIcon />
         </Pressable>
-
-        <Pressable onPress={togglePlayPause} className="mx-6">
-          <Text variant="title">{isPlaying ? "Pause" : "Play"}</Text>
-        </Pressable>
-
-        <Pressable onPress={() => seekBy(15000)} className="mx-6">
-          <Text variant="title">Next</Text>
-        </Pressable>
+        <View className="flex-row gap-4">
+          <HeartCircleIcon />
+          <DownloadCircleIcon />
+        </View>
       </View>
+      <View className="w-full h-full justify-center items-center px-6 pt-5">
+        <Text className="text-5xl mb-2" variant="heading">
+          {musicData?.name || "Track Title"}
+        </Text>
+        <Text className="text-sm text-gray-500 mb-8">7 Days of Calm</Text>
 
-      <Slider
-        style={{ width: "100%", height: 40 }}
-        minimumValue={0}
-        maximumValue={duration}
-        value={position}
-        minimumTrackTintColor="#333"
-        maximumTrackTintColor="#aaa"
-        onSlidingComplete={async (val) => {
-          if (sound.current) {
-            await sound.current.setPositionAsync(val);
-          }
-        }}
-      />
-      <View className="flex-row justify-between w-full mt-2">
-        <Text className="text-xs text-gray-500">{formatTime(position)}</Text>
-        <Text className="text-xs text-gray-500">{formatTime(duration)}</Text>
+        <View className="flex-row items-center justify-center mb-8">
+          <TouchableOpacity onPress={() => seekBy(-15000)} className="mx-6">
+            <BackMusicIcon />
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={togglePlayPause} className="mx-6">
+            {isPlaying ? <PauseCircleIcon /> : <PlayCircleIcon />}
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={() => seekBy(15000)} className="mx-6">
+            <FastForwardIcon />
+          </TouchableOpacity>
+        </View>
+
+        <Slider
+          style={{ width: "100%", height: 40 }}
+          minimumValue={0}
+          maximumValue={duration}
+          value={position}
+          minimumTrackTintColor="#333"
+          maximumTrackTintColor="#aaa"
+          onSlidingComplete={async (val) => {
+            if (sound.current) {
+              await sound.current.setPositionAsync(val);
+            }
+          }}
+        />
+        <View className="flex-row justify-between w-full mt-2">
+          <Text className="font-medium text-md text-primary-color">{formatTime(position)}</Text>
+          <Text className="font-medium text-md text-primary-color">{formatTime(duration)}</Text>
+        </View>
       </View>
     </View>
   );
