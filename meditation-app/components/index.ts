@@ -9,3 +9,4 @@ export { default as BootCard } from "./BootCard";
 export { default as ButtonPlay } from "./ButtonPlay";
 export { default as CardMusic } from "./CardMusic";
 export { default as MusicItem } from "./MusicItem";
+export { default as ThemeSwitch } from "./ThemeSwitch";

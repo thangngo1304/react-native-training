@@ -8,7 +8,7 @@ export default function MusicScreen() {
     router.push(ROUTES.HOME);
   };
   return (
-    <View className="w-full h-full items-center justify-center px-5">
+    <View className="w-full h-full items-center justify-center px-5 bg-quaternary-color dark:bg-purple-50">
       <Text className="mb-10" variant="heading">
         Music Screen coming soon
       </Text>

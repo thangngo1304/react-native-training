@@ -6,7 +6,7 @@ import { Image, Pressable, TouchableOpacity, View } from "react-native";
 
 // Components
 import {
-  BackIcon,
+  BackLightIcon,
   BackMusicIcon,
   DownloadCircleIcon,
   FastForwardIcon,
@@ -18,8 +18,10 @@ import {
 
 // Interfaces
 import { MusicList } from "@/interfaces";
+import { useTheme } from "@/theme";
 
 export default function MusicScreen() {
+  const { theme } = useTheme();
   const { music } = useLocalSearchParams();
   const musicData: MusicList = music ? JSON.parse(music as string) : null;
 
@@ -97,15 +99,23 @@ export default function MusicScreen() {
   };
 
   return (
-    <View className="bg-gray-300 relative">
-      <Image
-        className="absolute w-full h-full"
-        source={require("../../assets/images/background-music.png")}
-        resizeMode="cover"
-      />
+    <View className="bg-gray-300 dark:bg-purple-50 relative">
+      {theme === "dark" ? (
+        <Image
+          className="absolute w-full h-full"
+          source={require("../../assets/images/background-music-dark.png")}
+          resizeMode="cover"
+        />
+      ) : (
+        <Image
+          className="absolute w-full h-full"
+          source={require("../../assets/images/background-music.png")}
+          resizeMode="cover"
+        />
+      )}
       <View className="absolute w-full top-20 flex-row justify-between z-10 px-5">
         <Pressable onPress={handleNavigateBack}>
-          <BackIcon />
+          <BackLightIcon />
         </Pressable>
         <View className="flex-row gap-4">
           <HeartCircleIcon />
