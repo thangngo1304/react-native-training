@@ -42,7 +42,7 @@ export default function LoginScreen() {
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View className="justify-center items-center bg-white">
+      <View className="justify-center items-center bg-quaternary-color dark:bg-purple-50">
         <LoginForm
           onSubmit={handleSubmit}
           error={error}
