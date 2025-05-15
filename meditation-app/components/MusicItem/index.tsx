@@ -17,7 +17,7 @@ const MusicItem = ({ id, title, onNavigation }: MusicItemProps) => {
     <Pressable className="flex-row gap-5 mb-5" onPress={handlePress}>
       <PlayLightIcon />
       <View>
-        <Text className="text-md font-medium text-primary-color mb-1">
+        <Text className="text-md font-medium text-primary-color dark:text-gray-250 mb-1">
           {title}
         </Text>
         <Text className="text-xs font-medium text-secondary-color">2 MIN</Text>

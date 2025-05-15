@@ -1,21 +1,31 @@
+import { useEffect } from "react";
 import { router } from "expo-router";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import Toast from "react-native-toast-message";
+import { useColorScheme } from "nativewind";
 
 // Apis
 import { signout } from "@/apis";
 
 // Components
-import { Button, Text } from "@/components";
+import { Button, Text, ThemeSwitch } from "@/components";
 
 // Constants
 import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 
 // Store
 import { userStore } from "@/store";
+import { useTheme } from "@/theme";
 
 export default function ProfileScreen() {
   const UserName = userStore((state) => state.name);
+  const { theme } = useTheme();
+  const { setColorScheme } = useColorScheme();
+
+  useEffect(() => {
+    setColorScheme(theme);
+  }, [theme]);
+
   const handleSignout = () => {
     signout();
     Toast.show({
@@ -26,7 +36,7 @@ export default function ProfileScreen() {
     router.push(ROUTES.LOGIN);
   };
   return (
-    <View className="w-full h-full px-5 pt-32">
+    <View className="w-full h-full px-5 pt-32 dark:bg-purple-50">
       <View className="w-full mb-8">
         <Text className="mb-2" variant="heading">
           Hi {UserName}
@@ -35,6 +45,13 @@ export default function ProfileScreen() {
           This is your profile
         </Text>
       </View>
+      <View className="flex-row justify-between items-center mb-10">
+        <Text className="text-black dark:text-white text-xl mb-4">
+          Switch theme: {theme}
+        </Text>
+        <ThemeSwitch />
+      </View>
+
       <Button
         buttonVariant="primary"
         textVariant="primary"

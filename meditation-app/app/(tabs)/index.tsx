@@ -8,8 +8,10 @@ import { userStore } from "@/store";
 import { bootCardList, ROUTES } from "@/constants";
 import { useGetPlaylist } from "@/apis";
 import { router } from "expo-router";
+import { useTheme } from "@/theme";
 
 export default function HomeScreen() {
+  const { theme } = useTheme();
   const UserName = userStore((state) => state.name);
 
   const { getPlaylist } = useGetPlaylist();
@@ -19,11 +21,18 @@ export default function HomeScreen() {
   };
 
   return (
-    <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color">
-      <Image
-        className="mb-10 z-0"
-        source={require("../../assets/images/logo-light.png")}
-      />
+    <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color dark:bg-purple-50">
+      {theme === "dark" ? (
+        <Image
+          className="mb-10 z-0"
+          source={require("../../assets/images/logo.png")}
+        />
+      ) : (
+        <Image
+          className="mb-10 z-0"
+          source={require("../../assets/images/logo-light.png")}
+        />
+      )}
       <View className="w-full mb-8">
         <Text className="mb-2" variant="heading">
           Good Morning, {UserName}
@@ -69,22 +78,30 @@ export default function HomeScreen() {
               MEDITATION &#8226; 3-10 MIN
             </Text>
           </View>
-          <ButtonPlay buttonVariant="primary" onPress={() => { }} />
+          <ButtonPlay buttonVariant="primary" onPress={() => {}} />
         </View>
       </View>
       <View className="w-full">
         <Text variant="heading">Recomended for you</Text>
-        <ScrollView className="w-full" horizontal
-          showsHorizontalScrollIndicator={false}>
+        <ScrollView
+          className="w-full"
+          horizontal
+          showsHorizontalScrollIndicator={false}
+        >
           <View className="w-full flex-row gap-5">
-            {getPlaylist?.map(item => {
+            {getPlaylist?.map((item) => {
               return (
-                <CardMusic id={item.id} title={item.title} image={item.image} onNavigation={handleNavigate} />
-              )
+                <CardMusic
+                  id={item.id}
+                  title={item.title}
+                  image={item.image}
+                  onNavigation={handleNavigate}
+                />
+              );
             })}
           </View>
         </ScrollView>
       </View>
-    </View >
+    </View>
   );
 }

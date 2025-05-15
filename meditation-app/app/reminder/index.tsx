@@ -29,7 +29,7 @@ export default function ReminderScreen() {
   };
 
   return (
-    <View className="flex-1 bg-quaternary-color px-6 pt-20">
+    <View className="flex-1 bg-quaternary-color dark:bg-purple-50 px-6 pt-20">
       {/* TIME SECTION */}
       <Text className="mb-4 pr-40" variant="title">
         What time would you like to meditate?
@@ -95,7 +95,7 @@ export default function ReminderScreen() {
       <View className="justify-center items-center">
         <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>save</Button>
         <TouchableOpacity onPress={handleNavigate}>
-          <Text className="uppercase !text-primary-color font-medium text-sm" variant="normal">no thanks</Text>
+          <Text className="text-primary-color dark:text-gray-250 font-medium text-sm uppercase">no thanks</Text>
         </TouchableOpacity>
       </View>
     </View >

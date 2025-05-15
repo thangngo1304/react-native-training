@@ -38,7 +38,7 @@ export default function SignupScreen() {
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-      <View className="justify-center items-center bg-white">
+      <View className="justify-center items-center bg-quaternary-color dark:bg-purple-50">
         <SignupForm onSubmit={handleSubmit} isLoading={isPending} />
       </View>
     </TouchableWithoutFeedback>

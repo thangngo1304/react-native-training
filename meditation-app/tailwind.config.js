@@ -19,6 +19,8 @@ module.exports = {
         "gray-250": "#E6E7F2",
         "gray-300": "#FBFAF8",
         "blue-50": "#7583CA",
+        "purple-50": "#03174C",
+        "purple-100": "#03174D"
       },
       fontFamily: {
         helveticaneue: ["HelveticaNeue", "sans-serif"],

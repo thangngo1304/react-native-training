@@ -60,7 +60,7 @@ export default function PlaylistScreen() {
   const keyExtractor = (item: MusicList) => item.id;
 
   return (
-    <View className="w-full h-full bg-quaternary-color">
+    <View className="w-full h-full bg-quaternary-color dark:bg-purple-50">
       <View className="w-full h-2/6 items-center justify-center relative rounded-b-xl rounded-l-xl">
         {isPending ? (
           <ActivityIndicator />
