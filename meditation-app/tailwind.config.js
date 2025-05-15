@@ -17,6 +17,7 @@ module.exports = {
         "gray-150": "#F2F3F7",
         "gray-200": "#F5F5F9",
         "gray-250": "#E6E7F2",
+        "gray-300": "#FBFAF8",
         "blue-50": "#7583CA",
       },
       fontFamily: {
@@ -31,6 +32,7 @@ module.exports = {
         "2xl": "24px",
         "3xl": "28px",
         "4xl": "30px",
+        "5xl": "34px",
       },
       borderRadius: {
         xl: "10px",

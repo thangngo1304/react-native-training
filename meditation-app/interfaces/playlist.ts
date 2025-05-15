@@ -2,7 +2,7 @@ export interface Playlist {
   id: string;
   title: string;
   description: string;
-  image: string[];
+  image: string;
   musicList: MusicList[];
 }
 

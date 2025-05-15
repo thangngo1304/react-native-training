@@ -1,7 +1,7 @@
 import * as React from "react"
 import Svg, { Rect, Path } from "react-native-svg"
 const BackIcon = () => (
-  <Svg fill="none">
+  <Svg fill="none" width="55px" height="55px">
     <Rect
       width={54}
       height={54}

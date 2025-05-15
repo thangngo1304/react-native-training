@@ -50,13 +50,11 @@ class APIHelper {
 
   get<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
     const endpoint = `${this.baseUrl}${url}`;
-    console.log("endpoint", endpoint);
     return this.request<T>("GET", endpoint, options);
   }
 
   post<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
     const endpoint = `${this.baseUrl}${url}`;
-    console.log("endpoint", endpoint);
     return this.request<T>("POST", endpoint, options);
   }
 
@@ -67,6 +65,8 @@ class APIHelper {
 
   patch<T>(url: string, options?: AxiosRequestConfig): Promise<T> {
     const endpoint = `${this.baseUrl}${url}`;
+    console.log("endpoint", endpoint);
+    console.log("options", options);
     return this.request<T>("PATCH", endpoint, options);
   }
 
