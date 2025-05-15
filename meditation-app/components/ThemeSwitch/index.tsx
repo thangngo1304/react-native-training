@@ -18,7 +18,7 @@ const ThemeSwitch = () => {
     <Pressable
       onPress={handleToggle}
       className={`w-16 h-8 rounded-full ${
-        isDark ? "bg-neutral-700" : "bg-neutral-300"
+        isDark ? "bg-primary-color" : "bg-gray-250"
       } p-1`}
     >
       <View
