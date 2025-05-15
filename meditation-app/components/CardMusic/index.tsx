@@ -4,7 +4,7 @@ import Text from "../Text";
 type CardMusicProps = {
   id: string;
   title: string;
-  image: string[];
+  image: string;
   onNavigation: (id: string, event: GestureResponderEvent) => void;
 };
 
@@ -17,7 +17,7 @@ const CardMusic = ({ id, title, image, onNavigation }: CardMusicProps) => {
   return (
     <TouchableOpacity onPress={handlePress}>
       <View className="w-40 h-28 mb-2 rounded-xl">
-        <Image className="w-full h-full rounded-xl" source={{ uri: image[0] }} resizeMode="cover" />
+        <Image className="w-full h-full rounded-xl" source={{ uri: image }} resizeMode="cover" />
       </View>
       <Text className="text-lg mb-2" variant="title">
         {title}

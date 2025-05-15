@@ -1,11 +1,21 @@
-import { signout } from "@/apis";
-import { Button } from "@/components";
-import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Toast from "react-native-toast-message";
 
-export default function AfsarScreen() {
+// Apis
+import { signout } from "@/apis";
+
+// Components
+import { Button, Text } from "@/components";
+
+// Constants
+import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
+
+// Store
+import { userStore } from "@/store";
+
+export default function ProfileScreen() {
+  const UserName = userStore((state) => state.name);
   const handleSignout = () => {
     signout();
     Toast.show({
@@ -16,8 +26,15 @@ export default function AfsarScreen() {
     router.push(ROUTES.LOGIN);
   };
   return (
-    <View className="w-full h-full items-center justify-center">
-      <Text>AfsarScreen</Text>
+    <View className="w-full h-full px-5 pt-32">
+      <View className="w-full mb-8">
+        <Text className="mb-2" variant="heading">
+          Hi {UserName}
+        </Text>
+        <Text className="text-xl" variant="normal">
+          This is your profile
+        </Text>
+      </View>
       <Button
         buttonVariant="primary"
         textVariant="primary"

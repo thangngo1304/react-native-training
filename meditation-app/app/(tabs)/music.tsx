@@ -1,29 +1,23 @@
-import { signout } from "@/apis";
-import { Button } from "@/components";
+import { Button, Text } from "@/components";
 import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 import { router } from "expo-router";
-import { Text, View } from "react-native";
-import Toast from "react-native-toast-message";
+import { View } from "react-native";
 
 export default function MusicScreen() {
-  const handleSignout = () => {
-    signout();
-    Toast.show({
-      type: "success",
-      text1: "Logout success",
-      text2: SUCCESS_MESSAGES.LOGOUT,
-    });
-    router.push(ROUTES.LOGIN);
+  const handleNavigate = () => {
+    router.push(ROUTES.HOME);
   };
   return (
-    <View className="w-full h-full items-center justify-center">
-      <Text>Music Screen</Text>
+    <View className="w-full h-full items-center justify-center px-5">
+      <Text className="mb-10" variant="heading">
+        Music Screen coming soon
+      </Text>
       <Button
         buttonVariant="primary"
         textVariant="primary"
-        onPress={handleSignout}
+        onPress={handleNavigate}
       >
-        Logout
+        Back home
       </Button>
     </View>
   );

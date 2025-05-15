@@ -5,6 +5,7 @@ import { Playlist } from "@/interfaces";
 import { APIs } from "@/services";
 import { Alert } from "react-native";
 import { uploadImageToImgBB } from "@/utils";
+import { authStore, decryptToken } from "@/store";
 
 export const useGetPlaylist = () => {
   const { data } = useQuery<Playlist[]>({
@@ -29,6 +30,7 @@ export const useGetPlaylistDetails = (id: string | string[]) => {
 };
 
 export const useUpdatePlaylistImage = () => {
+  const token = authStore((state) => decryptToken(state.accessToken));
   const queryClient = useQueryClient();
 
   const { mutateAsync: updateImage, isPending } = useMutation({
@@ -39,11 +41,20 @@ export const useUpdatePlaylistImage = () => {
       id: string | string[];
       imageUrl: string;
     }): Promise<Playlist> => {
-      const payload = { image: [imageUrl] };
-      return await APIs.put(`${API_PATH.PLAYLIST}/${id}`, { data: payload });
+      const playlist = await APIs.get<Playlist>(`${API_PATH.PLAYLIST}/${id}`);
+      const payload = { ...playlist, image: imageUrl };
+      console.log("payload", payload);
+      const response = await APIs.put<Playlist>(`${API_PATH.PLAYLIST}/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        data: payload,
+      });
+
+      console.log("response", response);
+
+      return response;
     },
-    onSuccess: (_data, { id }) => {
-      queryClient.invalidateQueries({ queryKey: [API_PATH.PLAYLIST, id] });
+    onSuccess: async (_data) => {
+      await queryClient.invalidateQueries({ queryKey: [API_PATH.PLAYLIST] });
     },
   });
 
@@ -73,13 +84,9 @@ export const useUpdatePlaylistImage = () => {
                 allowsEditing: true,
                 quality: 0.8,
               });
-              console.log("ImagePicker result:", result);
-              console.log("!result.canceled", !result.canceled);
               if (!result.canceled) {
                 const uri = result.assets[0].uri;
                 const imageUrl = await uploadImageToImgBB(uri);
-                console.log("uri", uri);
-                console.log("imageUrl", imageUrl);
                 await updateImage({ id: playlistId, imageUrl });
               }
               resolve();
@@ -95,8 +102,6 @@ export const useUpdatePlaylistImage = () => {
               if (!result.canceled) {
                 const uri = result.assets[0].uri;
                 const imageUrl = await uploadImageToImgBB(uri);
-                console.log("uri", uri);
-                console.log("imageUrl", imageUrl);
                 await updateImage({ id: playlistId, imageUrl });
               }
               resolve();

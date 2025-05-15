@@ -1,5 +1,11 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, FlatList, Image, Pressable, View } from "react-native";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Pressable,
+  View,
+} from "react-native";
 import {
   BackLightIcon,
   EditCircleIcon,
@@ -22,8 +28,8 @@ export default function PlaylistScreen() {
   const { title, description, image, musicList } = playlistDetails || {};
 
   const handleUpdateImage = (id: string | string[]) => {
-    updatePlaylistImageFromPicker(id)
-  }
+    updatePlaylistImageFromPicker(id);
+  };
 
   const handleNavigateBack = () => {
     router.back();
@@ -55,16 +61,18 @@ export default function PlaylistScreen() {
 
   return (
     <View className="w-full h-full bg-quaternary-color">
-      <View className="w-full h-2/6 relative rounded-b-xl rounded-l-xl">
-        {isPending ? <ActivityIndicator /> : <Image
-          className="w-full h-full rounded-b-xl rounded-l-xl"
-          source={{ uri: image?.[0] }}
-          resizeMode="cover"
-        />}
+      <View className="w-full h-2/6 items-center justify-center relative rounded-b-xl rounded-l-xl">
+        {isPending ? (
+          <ActivityIndicator />
+        ) : (
+          <Image
+            className="w-full h-full rounded-b-xl rounded-l-xl"
+            source={{ uri: image }}
+            resizeMode="cover"
+          />
+        )}
         <View className="w-full top-12 flex-row justify-between absolute px-5">
-          <Pressable
-            onPress={handleNavigateBack}
-          >
+          <Pressable onPress={handleNavigateBack}>
             <BackLightIcon />
           </Pressable>
           <Pressable onPress={() => handleUpdateImage(id)}>

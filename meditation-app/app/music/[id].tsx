@@ -5,7 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import { Image, Pressable, TouchableOpacity, View } from "react-native";
 
 // Components
-import { BackIcon, BackMusicIcon, DownloadCircleIcon, FastForwardIcon, HeartCircleIcon, PauseCircleIcon, PlayCircleIcon, Text } from "@/components";
+import {
+  BackIcon,
+  BackMusicIcon,
+  DownloadCircleIcon,
+  FastForwardIcon,
+  HeartCircleIcon,
+  PauseCircleIcon,
+  PlayCircleIcon,
+  Text,
+} from "@/components";
 
 // Interfaces
 import { MusicList } from "@/interfaces";
@@ -84,12 +93,16 @@ export default function MusicScreen() {
   };
 
   const handleNavigateBack = () => {
-    router.back()
-  }
+    router.back();
+  };
 
   return (
     <View className="bg-gray-300 relative">
-      <Image className="absolute w-full h-full" source={require("../../assets/images/background-music.png")} resizeMode="cover" />
+      <Image
+        className="absolute w-full h-full"
+        source={require("../../assets/images/background-music.png")}
+        resizeMode="cover"
+      />
       <View className="absolute w-full top-20 flex-row justify-between z-10 px-5">
         <Pressable onPress={handleNavigateBack}>
           <BackIcon />
@@ -133,8 +146,12 @@ export default function MusicScreen() {
           }}
         />
         <View className="flex-row justify-between w-full mt-2">
-          <Text className="font-medium text-md text-primary-color">{formatTime(position)}</Text>
-          <Text className="font-medium text-md text-primary-color">{formatTime(duration)}</Text>
+          <Text className="font-medium text-md text-primary-color">
+            {formatTime(position)}
+          </Text>
+          <Text className="font-medium text-md text-primary-color">
+            {formatTime(duration)}
+          </Text>
         </View>
       </View>
     </View>
