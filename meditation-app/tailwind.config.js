@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+
 module.exports = {
   // NOTE: Update this to include the paths to all of your component files.
   darkMode: "class",
@@ -20,10 +21,15 @@ module.exports = {
         "gray-300": "#FBFAF8",
         "blue-50": "#7583CA",
         "purple-50": "#03174C",
-        "purple-100": "#03174D"
+        "purple-100": "#03174D",
       },
       fontFamily: {
-        helveticaneue: ["HelveticaNeue", "sans-serif"],
+        helveticaneue: [
+          "HelveticaNeue",
+          "sans-serif",
+        ],
+        "helveticaneue-light": ["HelveticaNeue-Light", "sans-serif"],
+        "helveticaneue-bold": ["HelveticaNeue-Bold", "sans-serif"],
       },
       fontSize: {
         xs: "11px",

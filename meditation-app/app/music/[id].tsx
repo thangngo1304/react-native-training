@@ -31,7 +31,6 @@ export default function MusicScreen() {
   const [duration, setDuration] = useState(1);
 
   useEffect(() => {
-    let isMounted = true;
 
     const loadSound = async () => {
       const { sound: loadedSound } = await Audio.Sound.createAsync(
@@ -42,7 +41,6 @@ export default function MusicScreen() {
       sound.current = loadedSound;
 
       loadedSound.setOnPlaybackStatusUpdate((status) => {
-        if (!isMounted) return;
 
         if (status.isLoaded) {
           setPosition(status.positionMillis);
@@ -55,7 +53,6 @@ export default function MusicScreen() {
     loadSound();
 
     return () => {
-      isMounted = false;
       sound.current?.unloadAsync();
     };
   }, []);

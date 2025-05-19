@@ -16,10 +16,10 @@ type TextProps = PropsWithChildren<TextBaseProps> & {
 };
 
 const textStyle = {
-  heading: "font-bold text-3xl text-primary-color dark:text-gray-250 ",
-  title: "font-bold text-2xl text-primary-color dark:text-gray-250 ",
-  subTitle: "font-bold text-md text-secondary-color dark:text-gray-100 ",
-  normal: "font-light text-md text-secondary-color dark:text-gray-100 ",
+  heading: "font-helveticaneue-bold text-3xl text-primary-color dark:text-gray-250 ",
+  title: "font-helveticaneue-bold text-2xl text-primary-color dark:text-gray-250 ",
+  subTitle: "font-helveticaneue-bold text-md text-secondary-color dark:text-gray-100 ",
+  normal: "font-helveticaneue-light text-md text-secondary-color dark:text-gray-100 ",
 }
 
 const StyledText = ({
@@ -30,7 +30,7 @@ const StyledText = ({
   ...props
 }: TextProps) => {
   return (
-    <Text className={`${textStyle[variant!]}${className}`} {...props}>
+    <Text className={`${textStyle[variant!]}${className} font-helveticaneue`} {...props}>
       {children}
     </Text>
   );

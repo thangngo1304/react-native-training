@@ -38,6 +38,29 @@
         {
           "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": ["./assets/fonts/HelveticaNeue-Medium.otf"],
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "HelveticaNeue",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/HelveticaNeue-Light.otf",
+                    "weight": 300
+                  },
+                  {
+                    "path": "./assets/fonts/HelveticaNeue-Bold.otf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          }
+        }
       ]
     ],
     "experiments": {
