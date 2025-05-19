@@ -38,7 +38,7 @@ export default function ProfileScreen() {
   return (
     <View className="w-full h-full px-5 pt-32 dark:bg-purple-50">
       <View className="w-full mb-8">
-        <Text className="mb-2" variant="heading">
+        <Text className="mb-2 text-5xl" variant="heading">
           Hi {UserName}
         </Text>
         <Text className="text-xl" variant="normal">

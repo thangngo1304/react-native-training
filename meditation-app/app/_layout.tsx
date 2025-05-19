@@ -20,9 +20,9 @@ export const queryClient = new QueryClient({
 
 export default function RootLayout() {
   const [loaded] = useFonts({
-    HelveticaNeue: require("../assets/fonts/HelveticaNeueMedium.otf"),
-    "HelveticaNeue-Light": require("../assets/fonts/HelveticaNeueLight.otf"),
-    "HelveticaNeue-Bold": require("../assets/fonts/HelveticaNeueBold.otf"),
+    HelveticaNeue: require("../assets/fonts/HelveticaNeue-Medium.otf"),
+    "HelveticaNeue-Light": require("../assets/fonts/HelveticaNeue-Light.otf"),
+    "HelveticaNeue-Bold": require("../assets/fonts/HelveticaNeue-Bold.otf"),
   });
 
   const { theme } = useTheme();

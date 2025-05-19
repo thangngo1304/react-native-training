@@ -8,8 +8,8 @@ import WheelPickerExpo from "react-native-wheel-picker-expo";
 
 
 const days = ["SU", "M", "T", "W", "TH", "F", "S"];
-const hours = Array.from({ length: 12 }, (_, i) => (i + 1).toString()); // 1–12
-const minutes = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, "0")); // 00–59
+const hours = Array.from({ length: 12 }, (_, i) => (i + 1).toString());
+const minutes = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, "0"));
 const meridiem = ["AM", "PM"];
 
 export default function ReminderScreen() {
