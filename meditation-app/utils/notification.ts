@@ -2,6 +2,7 @@ import { isDevice } from "expo-device";
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
+  getAllScheduledNotificationsAsync,
   getPermissionsAsync,
   requestPermissionsAsync,
   SchedulableTriggerInputTypes,
