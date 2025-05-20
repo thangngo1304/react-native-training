@@ -33,7 +33,7 @@ export default function ProfileScreen() {
       text1: "Logout success",
       text2: SUCCESS_MESSAGES.LOGOUT,
     });
-    router.push(ROUTES.LOGIN);
+    router.replace(ROUTES.LOGIN);
   };
   return (
     <View className="w-full h-full px-5 pt-32 dark:bg-purple-50">

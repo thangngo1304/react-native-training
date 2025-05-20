@@ -25,7 +25,7 @@ export default function ReminderScreen() {
   };
 
   const handleNavigate = () => {
-    router.push(ROUTES.HOME)
+    router.replace(ROUTES.HOME)
   };
 
   return (

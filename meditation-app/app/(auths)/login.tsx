@@ -27,7 +27,7 @@ export default function LoginScreen() {
           text1: "Login success",
           text2: SUCCESS_MESSAGES.LOGIN,
         });
-        router.push(ROUTES.WELCOME);
+        router.replace(ROUTES.WELCOME);
       },
       onError: (err) => {
         Toast.show({

@@ -113,7 +113,7 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
           />
         </View>
         {error && (
-          <Text variant="normal" className="text-red-600 text-xs">
+          <Text className="text-sm mb-3 text-red-500">
             {ERROR_MESSAGES.AUTH_INCORRECT}
           </Text>
         )}

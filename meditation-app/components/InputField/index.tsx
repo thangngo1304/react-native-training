@@ -39,20 +39,19 @@ const InputField = ({
   };
 
   return (
-    <View className="flex flex-col w-full gap-0.5 bg-gray-150 rounded-2xl">
-      <View className="relative">
+    <View className="flex flex-col ">
+      <View className="w-full gap-0.5 bg-gray-150 rounded-2xl relative">
         <TextInput
-          className="rounded-2xl px-5 py-6 focus:bg-gray-50 font-light text-md"
+          className="rounded-2xl px-5 py-6 focus:bg-gray-50 font-light text-md font-helveticaneue-light text-primary-color placeholder:text-secondary-color"
           ref={ref}
           onChangeText={onChangeText}
           onSubmitEditing={onSubmitEditing}
           value={value}
           placeholder={placeHolder}
-          placeholderTextColor="#3F414E"
           autoCorrect={autoCorrect}
           secureTextEntry={!isShowPassword}
-          // onFocus={handleFocus}
-          // onBlur={handleBlur}
+        // onFocus={handleFocus}
+        // onBlur={handleBlur}
         />
         {secureTextEntry ? (
           <TouchableOpacity
@@ -71,7 +70,7 @@ const InputField = ({
         )}
       </View>
       {isError && (
-        <Text className="text-red-600 text-xs" variant="normal">
+        <Text className="text-xs text-red-500" variant="normal">
           {errorMessages}
         </Text>
       )}

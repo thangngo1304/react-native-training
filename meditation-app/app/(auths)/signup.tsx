@@ -25,7 +25,7 @@ export default function SignupScreen() {
         text1: "Register success",
         text2: SUCCESS_MESSAGES.REGISTER,
       });
-      router.push(ROUTES.WELCOME);
+      router.replace(ROUTES.WELCOME);
     } catch (error) {
       Toast.show({
         type: "error",
