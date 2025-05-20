@@ -6,3 +6,4 @@ export * from "./message";
 export * from "./regex";
 export * from "./form";
 export * from "./card";
+export * from "./notification";

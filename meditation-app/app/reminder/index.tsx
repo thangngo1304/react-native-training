@@ -1,11 +1,10 @@
 import { Button, Text } from "@/components";
-import { ROUTES } from "@/constants";
+import { NOTIFICATION_ACTION_KEYS, ROUTES, SUCCESS_MESSAGES } from "@/constants";
+import { checkAndRequestNotificationPermission, scheduleNotification } from "@/utils";
 import { router } from "expo-router";
 import { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import WheelPickerExpo from "react-native-wheel-picker-expo";
-
-
 
 const days = ["SU", "M", "T", "W", "TH", "F", "S"];
 const hours = Array.from({ length: 12 }, (_, i) => (i + 1).toString());
@@ -18,7 +17,7 @@ export default function ReminderScreen() {
   const [selectedMeridiem, setSelectedMeridiem] = useState("AM");
   const [selectedDays, setSelectedDays] = useState(["SU", "M", "T", "W", "S"]);
 
-  const toggleDay = (day) => {
+  const toggleDay = (day: string) => {
     setSelectedDays((prev) =>
       prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
     );
@@ -26,6 +25,37 @@ export default function ReminderScreen() {
 
   const handleNavigate = () => {
     router.replace(ROUTES.HOME)
+  };
+
+  const HandleSaveReminder = async () => {
+    await checkAndRequestNotificationPermission()
+
+    const now = new Date();
+    let hour = parseInt(selectedHour);
+    const minute = parseInt(selectedMinute);
+
+    if (selectedMeridiem === "PM" && hour !== 12) hour += 12;
+    if (selectedMeridiem === "AM" && hour === 12) hour = 0;
+
+    const scheduledDate = new Date(now);
+    scheduledDate.setHours(hour, minute, 0, 0);
+
+    if (scheduledDate <= now) {
+      scheduledDate.setDate(scheduledDate.getDate() + 1);
+    }
+
+    const diffSeconds = Math.floor((scheduledDate.getTime() - now.getTime()) / 1000);
+    console.log('diffSeconds', diffSeconds)
+
+    scheduleNotification(
+      `⏰ Meditation Reminder`,
+      `It's time to meditate!`,
+      NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
+      { url: ROUTES.HOME },
+      diffSeconds,
+    )
+
+    router.push(ROUTES.HOME);
   };
 
   return (
@@ -93,7 +123,7 @@ export default function ReminderScreen() {
         })}
       </View>
       <View className="justify-center items-center">
-        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={() => { }}>save</Button>
+        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={HandleSaveReminder}>save</Button>
         <TouchableOpacity onPress={handleNavigate}>
           <Text className="text-primary-color dark:text-gray-250 font-medium text-sm uppercase">no thanks</Text>
         </TouchableOpacity>

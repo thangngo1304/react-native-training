@@ -13,13 +13,16 @@ import { ISignupParam } from "@/interfaces";
 // apis
 import { useAuthSignup } from "@/apis";
 
+// Utils
+import { checkAndRequestNotificationPermission } from "@/utils";
+
 export default function SignupScreen() {
   const { mutateAsync: createUser, isPending } = useAuthSignup();
 
   const handleSubmit = async (value: ISignupParam) => {
     try {
       await createUser(value);
-      // await notifee.requestPermission();
+      await checkAndRequestNotificationPermission()
       Toast.show({
         type: "success",
         text1: "Register success",
