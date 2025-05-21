@@ -45,7 +45,6 @@ export default function ReminderScreen() {
     }
 
     const diffSeconds = Math.floor((scheduledDate.getTime() - now.getTime()) / 1000);
-    console.log('diffSeconds', diffSeconds)
 
     scheduleNotification(
       `⏰ Meditation Reminder`,

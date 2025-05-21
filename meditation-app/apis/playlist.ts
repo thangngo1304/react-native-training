@@ -43,13 +43,10 @@ export const useUpdatePlaylistImage = () => {
     }): Promise<Playlist> => {
       const playlist = await APIs.get<Playlist>(`${API_PATH.PLAYLIST}/${id}`);
       const payload = { ...playlist, image: imageUrl };
-      console.log("payload", payload);
       const response = await APIs.put<Playlist>(`${API_PATH.PLAYLIST}/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
         data: payload,
       });
-
-      console.log("response", response);
 
       return response;
     },

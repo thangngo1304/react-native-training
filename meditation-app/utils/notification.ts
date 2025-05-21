@@ -2,7 +2,6 @@ import { isDevice } from "expo-device";
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
-  getAllScheduledNotificationsAsync,
   getPermissionsAsync,
   requestPermissionsAsync,
   SchedulableTriggerInputTypes,
@@ -50,6 +49,10 @@ export async function scheduleNotification(
   delaySeconds?: number
 ) {
   await cancelAllScheduledNotificationsAsync();
+
+  const triggerDate = new Date(Date.now() + (delaySeconds || 2) * 1000);
+  console.log("triggerDate", triggerDate);
+
   await scheduleNotificationAsync({
     content: {
       title,
@@ -60,9 +63,8 @@ export async function scheduleNotification(
       },
     },
     trigger: {
-      type: SchedulableTriggerInputTypes.TIME_INTERVAL,
-      seconds: delaySeconds || 2,
-      repeats: false,
+      type: SchedulableTriggerInputTypes.DATE,
+      date: triggerDate,
     },
   });
 }

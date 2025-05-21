@@ -23,7 +23,6 @@ export const useAuthSignup = () => {
         name,
         password,
       };
-      console.log("newUser", newUser);
 
       return APIs.post(API_PATH.USER, { data: newUser });
     },
