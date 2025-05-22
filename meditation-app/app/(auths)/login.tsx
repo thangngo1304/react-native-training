@@ -15,13 +15,16 @@ import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 // Interfaces
 import { IAuthParam } from "@/interfaces";
 
+// Utils
+import { checkAndRequestNotificationPermission } from "@/utils";
+
 export default function LoginScreen() {
   const { mutate, isPending, error } = useAuthLogin();
 
   const handleSubmit = (param: IAuthParam) => {
     mutate(param, {
       onSuccess: async () => {
-        // await notifee.requestPermission();
+        await checkAndRequestNotificationPermission()
         Toast.show({
           type: "success",
           text1: "Login success",

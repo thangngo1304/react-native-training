@@ -11,11 +11,22 @@
     "ios": {
       "supportsTablet": true
     },
+    "notification": {
+      "icon": "./assets/images/icon.png",
+      "color": "#8C96FF"
+    },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
+        "backgroundColor": "#8C96FF"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "package": "com.thangngo1304.meditationapp"
     },
     "web": {
       "bundler": "metro",
@@ -30,7 +41,7 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#8C96FF"
         }
       ],
       [
@@ -38,33 +49,25 @@
         {
           "microphonePermission": "Allow $(PRODUCT_NAME) to access your microphone."
         }
-      ],
-      [
-        "expo-font",
-        {
-          "fonts": ["./assets/fonts/HelveticaNeue-Medium.otf"],
-          "android": {
-            "fonts": [
-              {
-                "fontFamily": "HelveticaNeue",
-                "fontDefinitions": [
-                  {
-                    "path": "./assets/fonts/HelveticaNeue-Light.otf",
-                    "weight": 300
-                  },
-                  {
-                    "path": "./assets/fonts/HelveticaNeue-Bold.otf",
-                    "weight": 700
-                  }
-                ]
-              }
-            ]
-          }
-        }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "0ef35006-4bcb-41af-810d-c3fb5b6affbe"
+      }
+    },
+    "owner": "thangngo1304",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/0ef35006-4bcb-41af-810d-c3fb5b6affbe"
     }
   }
 }

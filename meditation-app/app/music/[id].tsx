@@ -1,4 +1,4 @@
-import { Audio } from "expo-av";
+import { Audio, InterruptionModeAndroid } from "expo-av";
 import Slider from "@react-native-community/slider";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -20,6 +20,7 @@ import {
 import { MusicList } from "@/interfaces";
 import { useTheme } from "@/theme";
 
+
 export default function MusicScreen() {
   const { theme } = useTheme();
   const { music } = useLocalSearchParams();
@@ -33,6 +34,14 @@ export default function MusicScreen() {
   useEffect(() => {
 
     const loadSound = async () => {
+      await Audio.setAudioModeAsync({
+        allowsRecordingIOS: false,
+        staysActiveInBackground: true,
+        interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
+        shouldDuckAndroid: true,
+        playThroughEarpieceAndroid: false
+      })
+
       const { sound: loadedSound } = await Audio.Sound.createAsync(
         { uri: musicData.music },
         { shouldPlay: true }

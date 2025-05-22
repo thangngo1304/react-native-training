@@ -1,5 +1,6 @@
-import { Tabs } from "expo-router";
-import React from "react";
+import { router, Tabs } from "expo-router";
+import React, { useEffect } from "react";
+import * as Notifications from 'expo-notifications';
 
 import {
   HomeIcon,
@@ -9,8 +10,28 @@ import {
   SleepIcon,
   Tabbar,
 } from "@/components";
+import { registerForPushNotificationsAsync, setupNotificationHandler } from "@/utils";
+import { NOTIFICATION_ACTION_KEYS } from "@/constants";
 
 export default function TabLayout() {
+  useEffect(() => {
+    registerForPushNotificationsAsync();
+    setupNotificationHandler();
+
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const { actionType, actionData } =
+          response.notification.request.content.data;
+        if (actionType === NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING) {
+          const url = actionData.url;
+          router.push(url);
+        }
+      },
+    );
+
+    return () => subscription.remove();
+  }, []);
+
 
   return (
     <Tabs
