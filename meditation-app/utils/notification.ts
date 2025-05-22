@@ -50,8 +50,7 @@ export async function scheduleNotification(
 ) {
   await cancelAllScheduledNotificationsAsync();
 
-  const triggerDate = new Date(Date.now() + (delaySeconds || 2) * 1000);
-  console.log("triggerDate", triggerDate);
+  console.log("delaySeconds", delaySeconds);
 
   await scheduleNotificationAsync({
     content: {
@@ -63,8 +62,9 @@ export async function scheduleNotification(
       },
     },
     trigger: {
-      type: SchedulableTriggerInputTypes.DATE,
-      date: triggerDate,
+      type: SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: delaySeconds || 2,
+      repeats: false,
     },
   });
 }
