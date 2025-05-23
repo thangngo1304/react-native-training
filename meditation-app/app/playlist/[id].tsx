@@ -17,6 +17,8 @@ import {
 import { ROUTES } from "@/constants";
 import { MusicList } from "@/interfaces";
 import { useGetPlaylistDetails, useUpdatePlaylistImage } from "@/apis";
+import { Audio } from "expo-av";
+import { useEffect, useState } from "react";
 
 export default function PlaylistScreen() {
   const { id } = useLocalSearchParams();
@@ -24,6 +26,8 @@ export default function PlaylistScreen() {
   const { playlistDetails } = useGetPlaylistDetails(id);
 
   const { updatePlaylistImageFromPicker, isPending } = useUpdatePlaylistImage();
+
+  const [musicListWithDuration, setMusicListWithDuration] = useState<MusicList[]>([]);
 
   const { title, description, image, musicList } = playlistDetails || {};
 
@@ -42,16 +46,56 @@ export default function PlaylistScreen() {
         pathname: ROUTES.MUSIC(id),
         params: {
           music: JSON.stringify(selectedMusic),
+          musicList: JSON.stringify(musicList),
         },
       });
     }
   };
+
+  const getMusicDuration = async (musicUrl: string): Promise<number> => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        { uri: musicUrl },
+        { shouldPlay: false }
+      );
+
+      const status = await sound.getStatusAsync();
+      const duration = status.isLoaded ? status.durationMillis ?? 0 : 0;
+
+      await sound.unloadAsync();
+
+      return duration;
+    } catch (error) {
+      console.error("Failed to load sound", error);
+      return 0;
+    }
+  };
+
+  useEffect(() => {
+    const fetchDurations = async () => {
+      if (musicList?.length) {
+        const updatedList = await Promise.all(
+          musicList.map(async (item) => {
+            const duration = await getMusicDuration(item.music);
+            return {
+              ...item,
+              duration: duration,
+            };
+          })
+        );
+        setMusicListWithDuration(updatedList);
+      }
+    };
+
+    fetchDurations();
+  }, [musicList]);
 
   const renderItem = ({ item }: { item: MusicList }) => {
     return (
       <MusicItem
         id={item.id}
         title={item.name}
+        music={item.music}
         onNavigation={handleNavigateMusic}
       />
     );
@@ -106,7 +150,7 @@ export default function PlaylistScreen() {
         </View>
       </View>
       <View className="px-5">
-        <Text className="mb-10" variant="title">
+        <Text className="mb-5" variant="title">
           Pick a Music
         </Text>
         <FlatList
@@ -114,6 +158,7 @@ export default function PlaylistScreen() {
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           scrollEnabled={true}
+          className="h-96 overflow-hidden"
         />
       </View>
     </View>

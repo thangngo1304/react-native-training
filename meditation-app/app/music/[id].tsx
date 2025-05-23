@@ -11,6 +11,7 @@ import {
   DownloadCircleIcon,
   FastForwardIcon,
   HeartCircleIcon,
+  NextSongIcon,
   PauseCircleIcon,
   PlayCircleIcon,
   Text,
@@ -23,48 +24,82 @@ import { useTheme } from "@/theme";
 
 export default function MusicScreen() {
   const { theme } = useTheme();
-  const { music } = useLocalSearchParams();
-  const musicData: MusicList = music ? JSON.parse(music as string) : null;
+  const { music, musicList } = useLocalSearchParams();
+
+  const initialMusic: MusicList = music ? JSON.parse(music as string) : null;
+  const [currentMusic, setCurrentMusic] = useState<MusicList>(initialMusic);
+
+  const musicListData: MusicList[] = musicList ? JSON.parse(musicList as string) : [];
 
   const sound = useRef<Audio.Sound | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(1);
 
-  useEffect(() => {
+  const playNextSong = async () => {
+    const currentIndex = musicListData.findIndex((item) => item.id === currentMusic.id);
+    const nextIndex = currentIndex + 1;
 
-    const loadSound = async () => {
-      await Audio.setAudioModeAsync({
-        allowsRecordingIOS: false,
-        staysActiveInBackground: true,
-        interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
-        shouldDuckAndroid: true,
-        playThroughEarpieceAndroid: false
-      })
+    const targetMusic =
+      nextIndex >= musicListData.length ? musicListData[0] : musicListData[nextIndex];
 
-      const { sound: loadedSound } = await Audio.Sound.createAsync(
-        { uri: musicData.music },
-        { shouldPlay: true }
-      );
+    if (!targetMusic) return;
 
-      sound.current = loadedSound;
+    setCurrentMusic(targetMusic);
 
-      loadedSound.setOnPlaybackStatusUpdate((status) => {
+    await sound.current?.unloadAsync();
+  };
 
-        if (status.isLoaded) {
-          setPosition(status.positionMillis);
-          setDuration(status.durationMillis ?? 1);
-          setIsPlaying(status.isPlaying);
+  const playBackSong = async () => {
+    const currentIndex = musicListData.findIndex((item) => item.id === currentMusic.id);
+    const prevIndex = currentIndex - 1;
+
+    const targetMusic =
+      prevIndex < 0 ? musicListData[musicListData.length - 1] : musicListData[prevIndex];
+
+    if (!targetMusic) return;
+
+    setCurrentMusic(targetMusic);
+
+    await sound.current?.unloadAsync();
+  };
+
+  const loadSound = async (musicUrl: string) => {
+    await Audio.setAudioModeAsync({
+      allowsRecordingIOS: false,
+      staysActiveInBackground: true,
+      interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
+      shouldDuckAndroid: true,
+      playThroughEarpieceAndroid: false,
+    });
+
+    const { sound: loadedSound } = await Audio.Sound.createAsync(
+      { uri: musicUrl },
+      { shouldPlay: true }
+    );
+
+    sound.current = loadedSound;
+
+    loadedSound.setOnPlaybackStatusUpdate(async (status) => {
+      if (status.isLoaded) {
+        setPosition(status.positionMillis);
+        setDuration(status.durationMillis ?? 1);
+        setIsPlaying(status.isPlaying);
+
+        if (status.didJustFinish && !status.isLooping) {
+          await playNextSong();
         }
-      });
-    };
+      }
+    });
+  };
 
-    loadSound();
+  useEffect(() => {
+    loadSound(currentMusic.music);
 
     return () => {
       sound.current?.unloadAsync();
     };
-  }, []);
+  }, [currentMusic]);
 
   const togglePlayPause = async () => {
     if (!sound.current) return;
@@ -130,21 +165,29 @@ export default function MusicScreen() {
       </View>
       <View className="w-full h-full justify-center items-center px-6 pt-5">
         <Text className="text-5xl mb-2" variant="heading">
-          {musicData?.name || "Track Title"}
+          {currentMusic?.name || "Track Title"}
         </Text>
         <Text className="text-sm text-gray-500 mb-8">7 Days of Calm</Text>
 
-        <View className="flex-row items-center justify-center mb-8">
-          <TouchableOpacity onPress={() => seekBy(-15000)} className="mx-6">
+        <View className="flex-row items-center justify-center mb-8 gap-5">
+          <TouchableOpacity className="rotate-180" onPress={playBackSong}>
+            <NextSongIcon />
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={() => seekBy(-15000)} className="">
             <BackMusicIcon />
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={togglePlayPause} className="mx-6">
+          <TouchableOpacity onPress={togglePlayPause} className="">
             {isPlaying ? <PauseCircleIcon /> : <PlayCircleIcon />}
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={() => seekBy(15000)} className="mx-6">
+          <TouchableOpacity onPress={() => seekBy(15000)} className="">
             <FastForwardIcon />
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={playNextSong}>
+            <NextSongIcon />
           </TouchableOpacity>
         </View>
 

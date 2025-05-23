@@ -19,6 +19,7 @@ module.exports = {
         "gray-200": "#F5F5F9",
         "gray-250": "#E6E7F2",
         "gray-300": "#FBFAF8",
+        "gray-350": "rgba(173, 184, 217, .15)",
         "blue-50": "#7583CA",
         "purple-50": "#03174C",
         "purple-100": "#03174D",
