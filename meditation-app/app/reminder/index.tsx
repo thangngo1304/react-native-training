@@ -30,29 +30,35 @@ export default function ReminderScreen() {
   const HandleSaveReminder = async () => {
     await checkAndRequestNotificationPermission()
 
-    const now = new Date();
     let hour = parseInt(selectedHour);
     const minute = parseInt(selectedMinute);
-
     if (selectedMeridiem === "PM" && hour !== 12) hour += 12;
     if (selectedMeridiem === "AM" && hour === 12) hour = 0;
 
-    const scheduledDate = new Date(now);
-    scheduledDate.setHours(hour, minute, 0, 0);
+    const dayMap: { [key: string]: number } = {
+      SU: 1,
+      M: 2,
+      T: 3,
+      W: 4,
+      TH: 5,
+      F: 6,
+      S: 7,
+    };
 
-    if (scheduledDate <= now) {
-      scheduledDate.setDate(scheduledDate.getDate() + 1);
+    for (const day of selectedDays) {
+      const weekday = dayMap[day];
+      if (!weekday) continue;
+
+      await scheduleNotification(
+        `⏰ Meditation Reminder`,
+        `It's time to meditate!`,
+        NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
+        weekday,
+        hour,
+        minute,
+        { url: ROUTES.HOME }
+      );
     }
-
-    const diffSeconds = Math.floor((scheduledDate.getTime() - now.getTime()) / 1000);
-
-    scheduleNotification(
-      `⏰ Meditation Reminder`,
-      `It's time to meditate!`,
-      NOTIFICATION_ACTION_KEYS.HANDLE_DEEPLINKING,
-      { url: ROUTES.HOME },
-      diffSeconds,
-    )
 
     router.push(ROUTES.HOME);
   };
