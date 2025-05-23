@@ -45,12 +45,12 @@ export async function scheduleNotification(
   title: string,
   body: string,
   actionType: string,
+  weekday: number,
+  hour: number,
+  minute: number,
   actionData?: any,
-  delaySeconds?: number
 ) {
   await cancelAllScheduledNotificationsAsync();
-
-  console.log("delaySeconds", delaySeconds);
 
   await scheduleNotificationAsync({
     content: {
@@ -62,9 +62,10 @@ export async function scheduleNotification(
       },
     },
     trigger: {
-      type: SchedulableTriggerInputTypes.TIME_INTERVAL,
-      seconds: delaySeconds || 2,
-      repeats: false,
+      type: SchedulableTriggerInputTypes.WEEKLY,
+      weekday: weekday,
+      hour: hour,
+      minute: minute,
     },
   });
 }
