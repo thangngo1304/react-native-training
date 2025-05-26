@@ -119,7 +119,7 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
         )}
         <View className="w-full justify-center items-center mb-24">
           <Button
-            className="mb-5 mb-5"
+            className="mb-5"
             buttonVariant="primary"
             textVariant="primary"
             onPress={handleSubmit(onSubmit)}
