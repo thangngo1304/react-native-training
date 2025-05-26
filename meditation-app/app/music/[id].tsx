@@ -20,6 +20,7 @@ import {
 // Interfaces
 import { MusicList } from "@/interfaces";
 import { useTheme } from "@/theme";
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 
 
 export default function MusicScreen() {
@@ -35,6 +36,8 @@ export default function MusicScreen() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(1);
+
+
 
   const playNextSong = async () => {
     const currentIndex = musicListData.findIndex((item) => item.id === currentMusic.id);
@@ -93,24 +96,19 @@ export default function MusicScreen() {
     });
   };
 
-  useEffect(() => {
-    loadSound(currentMusic.music);
-
-    return () => {
-      sound.current?.unloadAsync();
-    };
-  }, [currentMusic]);
-
   const togglePlayPause = async () => {
     if (!sound.current) return;
     const status = await sound.current.getStatusAsync();
+
     if (status.isLoaded) {
       if (status.isPlaying) {
         await sound.current.pauseAsync();
         setIsPlaying(false);
+        await deactivateKeepAwake();
       } else {
         await sound.current.playAsync();
         setIsPlaying(true);
+        await activateKeepAwakeAsync();
       }
     }
   };
@@ -138,6 +136,30 @@ export default function MusicScreen() {
   const handleNavigateBack = () => {
     router.back();
   };
+
+  useEffect(() => {
+    loadSound(currentMusic.music);
+
+    return () => {
+      sound.current?.unloadAsync();
+    };
+  }, [currentMusic]);
+
+  useEffect(() => {
+    const handleKeepAwake = async () => {
+      if (isPlaying) {
+        await activateKeepAwakeAsync();
+      } else {
+        await deactivateKeepAwake();
+      }
+    };
+
+    handleKeepAwake();
+
+    return () => {
+      deactivateKeepAwake();
+    };
+  }, [isPlaying]);
 
   return (
     <View className="bg-gray-300 dark:bg-purple-50 relative">
