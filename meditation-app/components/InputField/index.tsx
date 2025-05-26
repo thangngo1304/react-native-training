@@ -70,7 +70,7 @@ const InputField = ({
         )}
       </View>
       {isError && (
-        <Text className="text-xs text-red-500" variant="normal">
+        <Text className="text-xs !text-red-500" variant="normal">
           {errorMessages}
         </Text>
       )}

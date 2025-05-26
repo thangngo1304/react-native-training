@@ -167,7 +167,7 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
         </View>
         <View className="w-full">
           <Button
-            className="mb-5"
+            className={`mb-5 ${isDisableSubmit ? "opacity-50" : "opacity-100"}`}
             buttonVariant="primary"
             textVariant="primary"
             onPress={handleSubmit(handleSignUp)}
