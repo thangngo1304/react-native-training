@@ -27,9 +27,10 @@ export interface AuthFormProps {
   error: string | null;
   isLoading?: boolean;
   onSubmit: (param: IAuthParam) => void;
+  handleLoginFacebook?: () => void;
 }
 
-const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
+const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthFormProps) => {
   const {
     control,
     formState: { errors },
@@ -71,7 +72,7 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
             buttonVariant="quaternary"
             textVariant="primary"
             leftIcon={<FacebookIcon />}
-            disabled
+            onPress={handleLoginFacebook}
           >
             continue with facebook
           </Button>
