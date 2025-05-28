@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 import Toast from "react-native-toast-message";
 import { router } from "expo-router";
-import * as Facebook from "expo-facebook";
+import { useAuthRequest, makeRedirectUri, ResponseType } from 'expo-auth-session';
 
 // Components
 import { LoginForm } from "@/components";
@@ -11,7 +11,7 @@ import { LoginForm } from "@/components";
 import { useAuthLogin } from "@/apis";
 
 // Constants
-import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
+import { FB_APP_ID, ROUTES, SUCCESS_MESSAGES } from "@/constants";
 
 // Interfaces
 import { IAuthParam } from "@/interfaces";
@@ -19,8 +19,13 @@ import { IAuthParam } from "@/interfaces";
 // Utils
 import { checkAndRequestNotificationPermission } from "@/utils";
 
+
 export default function LoginScreen() {
   const { mutate, isPending, error } = useAuthLogin();
+
+  const redirectUri = makeRedirectUri({
+    native: "myapp://redirect",
+  });
 
   const handleSubmit = (param: IAuthParam) => {
     mutate(param, {
@@ -43,25 +48,27 @@ export default function LoginScreen() {
     });
     Keyboard.dismiss();
   };
+  const [request, response, promptAsync] = useAuthRequest(
+    {
+      clientId: FB_APP_ID,
+      redirectUri: redirectUri,
+      scopes: ['public_profile', 'email'],
+      responseType: ResponseType.Token,
+    },
+    {
+      authorizationEndpoint: 'https://www.facebook.com/v18.0/dialog/oauth',
+    }
+  );
 
-  const handleLoginFacebook = async () => {
-    try {
-      await Facebook.initializeAsync({
-        appId: "694893573149023",
-        appName: "meditate"
-      });
+  useEffect(() => {
+    const handleResponse = async () => {
+      if (response?.type === 'success' && response.params.access_token) {
+        const token = response.params.access_token;
 
-      const result = await Facebook.logInWithReadPermissionsAsync({
-        permissions: ["public_profile", "email"],
-      });
-
-      if (result.type === "success") {
-        const { token } = result;
-        console.log("Facebook token:", token);
-        const response = await fetch(
+        const res = await fetch(
           `https://graph.facebook.com/me?fields=id,name,email&access_token=${token}`
         );
-        const userData = await response.json();
+        const userData = await res.json();
 
         console.log("Facebook user data:", userData);
 
@@ -72,22 +79,21 @@ export default function LoginScreen() {
         });
 
         router.replace(ROUTES.WELCOME);
-
-      } else {
+      } else if (response?.type === 'dismiss' || response?.type === 'cancel') {
         Toast.show({
           type: "info",
           text1: "Login cancelled",
         });
       }
-    } catch (error) {
-      console.error("Facebook login error:", error);
-      Toast.show({
-        type: "error",
-        text1: "Facebook Login Error",
-        text2: error?.message || "Something went wrong",
-      });
-    }
+    };
+
+    handleResponse();
+  }, [response]);
+
+  const handleLoginFacebook = () => {
+    promptAsync();
   };
+
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
@@ -101,4 +107,4 @@ export default function LoginScreen() {
       </View>
     </TouchableWithoutFeedback>
   );
-}
+};

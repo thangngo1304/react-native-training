@@ -8,3 +8,4 @@ export * from "./form";
 export * from "./card";
 export * from "./notification";
 export * from "./reminder";
+export * from "./facebook";
