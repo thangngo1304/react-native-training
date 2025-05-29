@@ -1,13 +1,12 @@
 import { Redirect, Stack } from "expo-router";
 import React from "react";
-import { useAuth } from '@clerk/clerk-expo'
-import { ROUTES } from "@/constants";
+import { useAuth } from "@clerk/clerk-expo";
 
 export default function AuthLayout() {
-  const { isSignedIn } = useAuth()
+  const { isSignedIn } = useAuth();
 
   if (isSignedIn) {
-    return <Redirect href={ROUTES.WELCOME} />
+    return <Redirect href="/welcome" />;
   }
   return (
     <Stack>

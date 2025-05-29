@@ -22,15 +22,11 @@ export default function ProfileScreen() {
   const UserName = userStore((state) => state.name);
   const { theme } = useTheme();
   const { setColorScheme } = useColorScheme();
-  const { signOut: signPutClerk } = useClerk()
+  const { signOut: signPutClerk, user } = useClerk();
 
-  useEffect(() => {
-    setColorScheme(theme);
-  }, [theme]);
-
-  const handleSignout = () => {
+  const handleSignout = async () => {
+    await signPutClerk();
     signout();
-    signPutClerk();
     Toast.show({
       type: "success",
       text1: "Logout success",
@@ -38,11 +34,16 @@ export default function ProfileScreen() {
     });
     router.replace(ROUTES.LOGIN);
   };
+
+  useEffect(() => {
+    setColorScheme(theme);
+  }, [theme]);
+
   return (
     <View className="w-full h-full px-5 pt-32 dark:bg-purple-50">
       <View className="w-full mb-8">
         <Text className="mb-2 text-5xl" variant="heading">
-          Hi {UserName}
+          Hi {UserName || user?.fullName},
         </Text>
         <Text className="text-xl" variant="normal">
           This is your profile

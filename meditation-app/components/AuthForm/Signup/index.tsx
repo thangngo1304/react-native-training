@@ -14,6 +14,7 @@ import InputController from "@/components/InputController";
 import Button from "@/components/Button";
 import {
   BackIcon,
+  ErrorIcon,
   FacebookIcon,
   GoogleIcon,
   SuccessIcon,
@@ -23,11 +24,7 @@ import {
 import { ISignupParam } from "@/interfaces";
 
 // Constants
-import {
-  AUTH_SCHEMA,
-  REQUIRED_FIELDS_REGISTER,
-  ROUTES,
-} from "@/constants";
+import { AUTH_SCHEMA, REQUIRED_FIELDS_REGISTER, ROUTES } from "@/constants";
 
 // Style
 import { router } from "expo-router";
@@ -47,8 +44,8 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
     handleSubmit,
     clearErrors,
   } = useForm<ISignupParam>({
-    mode: "onBlur",
-    reValidateMode: "onBlur",
+    mode: "onChange",
+    reValidateMode: "onChange",
     defaultValues: {
       email: "",
       password: "",
@@ -61,6 +58,9 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
   const handleSignUp = (data: ISignupParam) => onSubmit(data);
 
   const dirtyItems = Object.keys(dirtyFields);
+
+  const isDirtyName = !!dirtyFields.name;
+  const isDirtyEmail = !!dirtyFields.email;
 
   const enableSubmit: boolean = useMemo(
     () => isEnableSubmitButton(REQUIRED_FIELDS_REGISTER, dirtyItems, errors),
@@ -121,6 +121,15 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
             rules={AUTH_SCHEMA.NAME}
             isError={!!errors?.name}
             errorMessages={errors?.name?.message}
+            rightIcon={
+              isDirtyName ? (
+                errors?.name ? (
+                  <ErrorIcon />
+                ) : (
+                  <SuccessIcon />
+                )
+              ) : null
+            }
             onSubmitEditing={() => passwordRef.current?.focus()}
           />
           <InputController
@@ -131,6 +140,15 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
             rules={AUTH_SCHEMA.EMAIL}
             isError={!!errors?.email}
             errorMessages={errors?.email?.message}
+            rightIcon={
+              isDirtyEmail ? (
+                errors?.email ? (
+                  <ErrorIcon />
+                ) : (
+                  <SuccessIcon />
+                )
+              ) : null
+            }
             onSubmitEditing={() => passwordRef.current?.focus()}
           />
           <InputController

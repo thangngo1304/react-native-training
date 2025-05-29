@@ -41,7 +41,11 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <Pressable
-      className={`${ButtonStyles[buttonVariant]}${className} rounded-4xl justify-center items-center relative`}
+      className={`${
+        ButtonStyles[buttonVariant]
+      }${className} rounded-4xl justify-center items-center relative ${
+        isLoading ? "opacity-50" : ""
+      }`}
       {...rest}
     >
       {leftIcon && (
@@ -54,7 +58,7 @@ const Button = ({
           {children}
         </Text>
       ) : (
-        <ActivityIndicator className="text-quaternary-color" />
+        <ActivityIndicator className="text-primary-color" />
       )}
     </Pressable>
   );

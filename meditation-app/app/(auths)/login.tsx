@@ -1,7 +1,7 @@
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 import Toast from "react-native-toast-message";
 import { router } from "expo-router";
-import * as WebBrowser from 'expo-web-browser';
+import * as WebBrowser from "expo-web-browser";
 import { useEffect } from "react";
 
 // Components
@@ -19,30 +19,25 @@ import { IAuthParam } from "@/interfaces";
 // Utils
 import { checkAndRequestNotificationPermission } from "@/utils";
 
-
 export const useWarmUpBrowser = () => {
   useEffect(() => {
-    // Preloads the browser for Android devices to reduce authentication load time
-    // See: https://docs.expo.dev/guides/authentication/#improving-user-experience
-    void WebBrowser.warmUpAsync()
+    void WebBrowser.warmUpAsync();
     return () => {
-      // Cleanup: closes browser when component unmounts
-      void WebBrowser.coolDownAsync()
-    }
-  }, [])
-}
+      void WebBrowser.coolDownAsync();
+    };
+  }, []);
+};
 
-WebBrowser.maybeCompleteAuthSession()
+WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
-  useWarmUpBrowser()
+  useWarmUpBrowser();
   const { mutate, isPending, error } = useAuthLogin();
-
 
   const handleSubmit = (param: IAuthParam) => {
     mutate(param, {
       onSuccess: async () => {
-        await checkAndRequestNotificationPermission()
+        await checkAndRequestNotificationPermission();
         Toast.show({
           type: "success",
           text1: "Login success",
@@ -68,9 +63,8 @@ export default function LoginScreen() {
           onSubmit={handleSubmit}
           error={error}
           isLoading={isPending}
-          handleLoginFacebook={() => { }}
         />
       </View>
     </TouchableWithoutFeedback>
   );
-};
+}
