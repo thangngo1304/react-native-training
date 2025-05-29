@@ -16,11 +16,13 @@ import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 // Store
 import { userStore } from "@/store";
 import { useTheme } from "@/theme";
+import { useClerk } from "@clerk/clerk-expo";
 
 export default function ProfileScreen() {
   const UserName = userStore((state) => state.name);
   const { theme } = useTheme();
   const { setColorScheme } = useColorScheme();
+  const { signOut: signPutClerk } = useClerk()
 
   useEffect(() => {
     setColorScheme(theme);
@@ -28,6 +30,7 @@ export default function ProfileScreen() {
 
   const handleSignout = () => {
     signout();
+    signPutClerk();
     Toast.show({
       type: "success",
       text1: "Logout success",

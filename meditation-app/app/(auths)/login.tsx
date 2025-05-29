@@ -1,8 +1,8 @@
-import React, { useEffect } from "react";
 import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
 import Toast from "react-native-toast-message";
 import { router } from "expo-router";
-import { useAuthRequest, makeRedirectUri, ResponseType } from 'expo-auth-session';
+import * as WebBrowser from 'expo-web-browser';
+import { useEffect } from "react";
 
 // Components
 import { LoginForm } from "@/components";
@@ -11,7 +11,7 @@ import { LoginForm } from "@/components";
 import { useAuthLogin } from "@/apis";
 
 // Constants
-import { FB_APP_ID, ROUTES, SUCCESS_MESSAGES } from "@/constants";
+import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 
 // Interfaces
 import { IAuthParam } from "@/interfaces";
@@ -20,12 +20,24 @@ import { IAuthParam } from "@/interfaces";
 import { checkAndRequestNotificationPermission } from "@/utils";
 
 
+export const useWarmUpBrowser = () => {
+  useEffect(() => {
+    // Preloads the browser for Android devices to reduce authentication load time
+    // See: https://docs.expo.dev/guides/authentication/#improving-user-experience
+    void WebBrowser.warmUpAsync()
+    return () => {
+      // Cleanup: closes browser when component unmounts
+      void WebBrowser.coolDownAsync()
+    }
+  }, [])
+}
+
+WebBrowser.maybeCompleteAuthSession()
+
 export default function LoginScreen() {
+  useWarmUpBrowser()
   const { mutate, isPending, error } = useAuthLogin();
 
-  const redirectUri = makeRedirectUri({
-    native: "myapp://redirect",
-  });
 
   const handleSubmit = (param: IAuthParam) => {
     mutate(param, {
@@ -48,52 +60,6 @@ export default function LoginScreen() {
     });
     Keyboard.dismiss();
   };
-  const [request, response, promptAsync] = useAuthRequest(
-    {
-      clientId: FB_APP_ID,
-      redirectUri: redirectUri,
-      scopes: ['public_profile', 'email'],
-      responseType: ResponseType.Token,
-    },
-    {
-      authorizationEndpoint: 'https://www.facebook.com/v18.0/dialog/oauth',
-    }
-  );
-
-  useEffect(() => {
-    const handleResponse = async () => {
-      if (response?.type === 'success' && response.params.access_token) {
-        const token = response.params.access_token;
-
-        const res = await fetch(
-          `https://graph.facebook.com/me?fields=id,name,email&access_token=${token}`
-        );
-        const userData = await res.json();
-
-        console.log("Facebook user data:", userData);
-
-        Toast.show({
-          type: "success",
-          text1: "Login with Facebook success",
-          text2: `Welcome ${userData.name}`,
-        });
-
-        router.replace(ROUTES.WELCOME);
-      } else if (response?.type === 'dismiss' || response?.type === 'cancel') {
-        Toast.show({
-          type: "info",
-          text1: "Login cancelled",
-        });
-      }
-    };
-
-    handleResponse();
-  }, [response]);
-
-  const handleLoginFacebook = () => {
-    promptAsync();
-  };
-
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
@@ -102,7 +68,7 @@ export default function LoginScreen() {
           onSubmit={handleSubmit}
           error={error}
           isLoading={isPending}
-          handleLoginFacebook={handleLoginFacebook}
+          handleLoginFacebook={() => { }}
         />
       </View>
     </TouchableWithoutFeedback>

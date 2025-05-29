@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useCallback, useRef } from "react";
 import {
   Image,
   Pressable,
@@ -7,6 +7,8 @@ import {
   View,
 } from "react-native";
 import { useForm } from "react-hook-form";
+import { useSSO } from "@clerk/clerk-expo";
+import * as AuthSession from 'expo-auth-session';
 
 // Component
 import Text from "@/components/Text";
@@ -31,6 +33,8 @@ export interface AuthFormProps {
 }
 
 const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthFormProps) => {
+  const { startSSOFlow } = useSSO()
+
   const {
     control,
     formState: { errors },
@@ -42,12 +46,48 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
 
   const passwordRef = useRef<TextInput>(null);
 
+  // const getStrategy = () => {
+  //   if (strategy === "facebook") {
+  //     return "oauth_facebook";
+  //   }
+  //   if (strategy === "google") {
+  //     return "oauth_google";
+  //   }
+  //   return "oauth_facebook"
+  // }
   const handleNavigate = () => {
     router.push(ROUTES.SIGNUP);
   };
   const handleNavigateBack = () => {
     router.back();
   };
+
+  const onSocialLoginPress = useCallback(async () => {
+    try {
+      // Start the authentication process by calling `startSSOFlow()`
+      const { createdSessionId, setActive, signIn, signUp } = await startSSOFlow({
+        strategy: 'oauth_facebook',
+        // For web, defaults to current path
+        // For native, you must pass a scheme, like AuthSession.makeRedirectUri({ scheme, path })
+        // For more info, see https://docs.expo.dev/versions/latest/sdk/auth-session/#authsessionmakeredirecturioptions
+        redirectUrl: AuthSession.makeRedirectUri(),
+      })
+
+      // If sign in was successful, set the active session
+      if (createdSessionId) {
+        setActive!({ session: createdSessionId })
+      } else {
+        // If there is no `createdSessionId`,
+        // there are missing requirements, such as MFA
+        // Use the `signIn` or `signUp` returned from `startSSOFlow`
+        // to handle next steps
+      }
+    } catch (err) {
+      // See https://clerk.com/docs/custom-flows/error-handling
+      // for more info on error handling
+      console.error(JSON.stringify(err, null, 2))
+    }
+  }, [])
 
   return (
     <View className="w-full h-full relative">
@@ -72,7 +112,7 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
             buttonVariant="quaternary"
             textVariant="primary"
             leftIcon={<FacebookIcon />}
-            onPress={handleLoginFacebook}
+            onPress={onSocialLoginPress}
           >
             continue with facebook
           </Button>
@@ -81,7 +121,7 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
             buttonVariant="tertiary"
             textVariant="secondary"
             leftIcon={<GoogleIcon />}
-            disabled
+            onPress={onSocialLoginPress}
           >
             continue with google
           </Button>
