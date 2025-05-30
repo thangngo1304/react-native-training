@@ -20,8 +20,8 @@ import {
 // Interfaces
 import { MusicList } from "@/interfaces";
 import { useTheme } from "@/theme";
-import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-
+import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
+import { formatTime } from "@/utils";
 
 export default function MusicScreen() {
   const { theme } = useTheme();
@@ -30,21 +30,25 @@ export default function MusicScreen() {
   const initialMusic: MusicList = music ? JSON.parse(music as string) : null;
   const [currentMusic, setCurrentMusic] = useState<MusicList>(initialMusic);
 
-  const musicListData: MusicList[] = musicList ? JSON.parse(musicList as string) : [];
+  const musicListData: MusicList[] = musicList
+    ? JSON.parse(musicList as string)
+    : [];
 
   const sound = useRef<Audio.Sound | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(1);
 
-
-
   const playNextSong = async () => {
-    const currentIndex = musicListData.findIndex((item) => item.id === currentMusic.id);
+    const currentIndex = musicListData.findIndex(
+      (item) => item.id === currentMusic.id
+    );
     const nextIndex = currentIndex + 1;
 
     const targetMusic =
-      nextIndex >= musicListData.length ? musicListData[0] : musicListData[nextIndex];
+      nextIndex >= musicListData.length
+        ? musicListData[0]
+        : musicListData[nextIndex];
 
     if (!targetMusic) return;
 
@@ -54,11 +58,15 @@ export default function MusicScreen() {
   };
 
   const playBackSong = async () => {
-    const currentIndex = musicListData.findIndex((item) => item.id === currentMusic.id);
+    const currentIndex = musicListData.findIndex(
+      (item) => item.id === currentMusic.id
+    );
     const prevIndex = currentIndex - 1;
 
     const targetMusic =
-      prevIndex < 0 ? musicListData[musicListData.length - 1] : musicListData[prevIndex];
+      prevIndex < 0
+        ? musicListData[musicListData.length - 1]
+        : musicListData[prevIndex];
 
     if (!targetMusic) return;
 
@@ -124,13 +132,6 @@ export default function MusicScreen() {
       );
       await sound.current.setPositionAsync(newPosition);
     }
-  };
-
-  const formatTime = (millis: number) => {
-    const totalSeconds = Math.floor(millis / 1000);
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
 
   const handleNavigateBack = () => {

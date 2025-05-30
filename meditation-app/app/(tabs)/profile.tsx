@@ -51,7 +51,7 @@ export default function ProfileScreen() {
       </View>
       <View className="flex-row justify-between items-center mb-10">
         <Text className="text-black dark:text-white text-xl mb-4">
-          Switch theme: {theme}
+          Switch mode: {theme}
         </Text>
         <ThemeSwitch />
       </View>
