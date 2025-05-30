@@ -6,6 +6,9 @@ import {
   Pressable,
   View,
 } from "react-native";
+import { Audio } from "expo-av";
+
+// Components
 import {
   BackLightIcon,
   EditCircleIcon,
@@ -14,11 +17,15 @@ import {
   MusicItem,
   Text,
 } from "@/components";
+
+// Constants
 import { ROUTES } from "@/constants";
+
+// Interfaces
 import { MusicList } from "@/interfaces";
+
+// Apis
 import { useGetPlaylistDetails, useUpdatePlaylistImage } from "@/apis";
-import { Audio } from "expo-av";
-import { useEffect, useState } from "react";
 
 export default function PlaylistScreen() {
   const { id } = useLocalSearchParams();
@@ -26,8 +33,6 @@ export default function PlaylistScreen() {
   const { playlistDetails } = useGetPlaylistDetails(id);
 
   const { updatePlaylistImageFromPicker, isPending } = useUpdatePlaylistImage();
-
-  const [musicListWithDuration, setMusicListWithDuration] = useState<MusicList[]>([]);
 
   const { title, description, image, musicList } = playlistDetails || {};
 
@@ -70,25 +75,6 @@ export default function PlaylistScreen() {
       return 0;
     }
   };
-
-  useEffect(() => {
-    const fetchDurations = async () => {
-      if (musicList?.length) {
-        const updatedList = await Promise.all(
-          musicList.map(async (item) => {
-            const duration = await getMusicDuration(item.music);
-            return {
-              ...item,
-              duration: duration,
-            };
-          })
-        );
-        setMusicListWithDuration(updatedList);
-      }
-    };
-
-    fetchDurations();
-  }, [musicList]);
 
   const renderItem = ({ item }: { item: MusicList }) => {
     return (

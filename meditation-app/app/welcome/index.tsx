@@ -1,11 +1,13 @@
 import { Button } from "@/components";
 import { ROUTES } from "@/constants";
 import { userStore } from "@/store";
+import { useClerk } from "@clerk/clerk-expo";
 import { router } from "expo-router";
 import { Image, Text, View } from "react-native";
 
 export default function WelcomeScreen() {
   const UserName = userStore((state) => state.name);
+  const { user } = useClerk();
 
   const handleNavigate = () => {
     router.replace(ROUTES.REMINDER);
@@ -24,7 +26,7 @@ export default function WelcomeScreen() {
           source={require("../../assets/images/logo.png")}
         />
         <Text className="font-bold text-quaternary-color text-4xl">
-          Hi {UserName}, Welcome
+          Hi {UserName || user?.fullName}, Welcome
         </Text>
         <Text className="font-light text-quaternary-color text-4xl mb-4">
           to Silent Moon

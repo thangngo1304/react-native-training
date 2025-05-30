@@ -22,3 +22,4 @@ export { default as HeartCircleIcon } from "./HeartCircle";
 export { default as DownloadCircleIcon } from "./DownloadCircle";
 export { default as EditCircleIcon } from "./EditCircle";
 export { default as NextSongIcon } from "./NextSong";
+export { default as ErrorIcon } from "./Error";

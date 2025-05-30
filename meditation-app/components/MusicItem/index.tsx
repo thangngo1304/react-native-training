@@ -3,6 +3,7 @@ import { Audio } from "expo-av";
 import { GestureResponderEvent, Pressable, View } from "react-native";
 import Text from "../Text";
 import { PlayLightIcon } from "../icons";
+import { formatTime } from "@/utils";
 
 type MusicItemProps = {
   id: string;
@@ -33,16 +34,9 @@ const MusicItem = ({ id, title, music, onNavigation }: MusicItemProps) => {
 
     loadDuration();
   }, [music]);
-
+  console.log("duration", duration);
   const handlePress = (event: GestureResponderEvent) => {
     onNavigation(id, event);
-  };
-
-  const formatTime = (millis: number) => {
-    const totalSeconds = Math.floor(millis / 1000);
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
   };
 
   return (

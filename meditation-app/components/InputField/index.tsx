@@ -39,7 +39,7 @@ const InputField = ({
   };
 
   return (
-    <View className="flex flex-col ">
+    <View className="flex flex-col relative">
       <View className="w-full gap-0.5 bg-gray-150 rounded-2xl relative">
         <TextInput
           className="rounded-2xl px-5 py-6 focus:bg-gray-50 font-light text-md font-helveticaneue-light text-primary-color placeholder:text-secondary-color"
@@ -50,8 +50,8 @@ const InputField = ({
           placeholder={placeHolder}
           autoCorrect={autoCorrect}
           secureTextEntry={!isShowPassword}
-        // onFocus={handleFocus}
-        // onBlur={handleBlur}
+          // onFocus={handleFocus}
+          // onBlur={handleBlur}
         />
         {secureTextEntry ? (
           <TouchableOpacity
@@ -63,14 +63,15 @@ const InputField = ({
           </TouchableOpacity>
         ) : (
           rightIcon && (
-            <View className="absolute w-6 h-6 top-6 right-6">
-              {rightIcon}
-            </View>
+            <View className="absolute w-6 h-6 top-8 right-6">{rightIcon}</View>
           )
         )}
       </View>
       {isError && (
-        <Text className="text-xs !text-red-500" variant="normal">
+        <Text
+          className="text-xs !text-red-500 absolute left-1 -bottom-4"
+          variant="normal"
+        >
           {errorMessages}
         </Text>
       )}

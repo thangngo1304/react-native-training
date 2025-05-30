@@ -1,6 +1,6 @@
-import { router, Tabs } from "expo-router";
+import { Redirect, router, Tabs } from "expo-router";
 import React, { useEffect } from "react";
-import * as Notifications from 'expo-notifications';
+import * as Notifications from "expo-notifications";
 
 import {
   HomeIcon,
@@ -10,7 +10,10 @@ import {
   SleepIcon,
   Tabbar,
 } from "@/components";
-import { registerForPushNotificationsAsync, setupNotificationHandler } from "@/utils";
+import {
+  registerForPushNotificationsAsync,
+  setupNotificationHandler,
+} from "@/utils";
 import { NOTIFICATION_ACTION_KEYS } from "@/constants";
 
 export default function TabLayout() {
@@ -26,16 +29,15 @@ export default function TabLayout() {
           const url = actionData.url;
           router.push(url);
         }
-      },
+      }
     );
 
     return () => subscription.remove();
   }, []);
 
-
   return (
     <Tabs
-      tabBar={props => <Tabbar {...props} />}
+      tabBar={(props) => <Tabbar {...props} />}
       screenOptions={{
         headerShown: false,
       }}

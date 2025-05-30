@@ -16,17 +16,16 @@ import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
 // Store
 import { userStore } from "@/store";
 import { useTheme } from "@/theme";
+import { useClerk } from "@clerk/clerk-expo";
 
 export default function ProfileScreen() {
   const UserName = userStore((state) => state.name);
   const { theme } = useTheme();
   const { setColorScheme } = useColorScheme();
+  const { signOut: signPutClerk, user } = useClerk();
 
-  useEffect(() => {
-    setColorScheme(theme);
-  }, [theme]);
-
-  const handleSignout = () => {
+  const handleSignout = async () => {
+    await signPutClerk();
     signout();
     Toast.show({
       type: "success",
@@ -35,11 +34,16 @@ export default function ProfileScreen() {
     });
     router.replace(ROUTES.LOGIN);
   };
+
+  useEffect(() => {
+    setColorScheme(theme);
+  }, [theme]);
+
   return (
     <View className="w-full h-full px-5 pt-32 dark:bg-purple-50">
       <View className="w-full mb-8">
         <Text className="mb-2 text-5xl" variant="heading">
-          Hi {UserName}
+          Hi {UserName || user?.fullName},
         </Text>
         <Text className="text-xl" variant="normal">
           This is your profile
@@ -47,7 +51,7 @@ export default function ProfileScreen() {
       </View>
       <View className="flex-row justify-between items-center mb-10">
         <Text className="text-black dark:text-white text-xl mb-4">
-          Switch theme: {theme}
+          Switch mode: {theme}
         </Text>
         <ThemeSwitch />
       </View>

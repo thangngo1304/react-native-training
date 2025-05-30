@@ -2,7 +2,7 @@ import * as React from "react"
 import Svg, { Path } from "react-native-svg"
 
 const SuccessIcon = () => (
-  <Svg fill="none">
+  <Svg fill="none" width={18} height={13}>
     <Path
       stroke="#6CB28E"
       strokeLinecap="round"

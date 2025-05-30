@@ -1,5 +1,6 @@
-import React, { useRef } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import {
+  GestureResponderEvent,
   Image,
   Pressable,
   TextInput,
@@ -7,6 +8,8 @@ import {
   View,
 } from "react-native";
 import { useForm } from "react-hook-form";
+import { useSSO } from "@clerk/clerk-expo";
+import * as AuthSession from "expo-auth-session";
 
 // Component
 import Text from "@/components/Text";
@@ -27,10 +30,15 @@ export interface AuthFormProps {
   error: string | null;
   isLoading?: boolean;
   onSubmit: (param: IAuthParam) => void;
-  handleLoginFacebook?: () => void;
 }
 
-const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthFormProps) => {
+const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
+  const { startSSOFlow } = useSSO();
+  const passwordRef = useRef<TextInput>(null);
+  const [loadingProvider, setLoadingProvider] = useState<
+    "facebook" | "google" | null
+  >(null);
+
   const {
     control,
     formState: { errors },
@@ -40,8 +48,6 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
     defaultValues: { email: "", password: "" },
   });
 
-  const passwordRef = useRef<TextInput>(null);
-
   const handleNavigate = () => {
     router.push(ROUTES.SIGNUP);
   };
@@ -49,6 +55,34 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
     router.back();
   };
 
+  const handleSocialLogin = async (
+    strategy: "oauth_facebook" | "oauth_google"
+  ) => {
+    const provider = strategy === "oauth_facebook" ? "facebook" : "google";
+    try {
+      setLoadingProvider(provider);
+      const { createdSessionId, setActive } = await startSSOFlow({
+        strategy,
+        redirectUrl: AuthSession.makeRedirectUri(),
+      });
+
+      if (createdSessionId) {
+        setActive!({ session: createdSessionId });
+      }
+    } catch (err) {
+      console.error("Social login error:", JSON.stringify(err, null, 2));
+    } finally {
+      setLoadingProvider(null);
+    }
+  };
+
+  const onSocialLoginPress = useCallback(
+    (strategy: "oauth_facebook" | "oauth_google") =>
+      (event: GestureResponderEvent) => {
+        void handleSocialLogin(strategy);
+      },
+    []
+  );
   return (
     <View className="w-full h-full relative">
       <Pressable
@@ -69,19 +103,23 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
           </Text>
           <Button
             className="mb-5"
+            disabled={loadingProvider !== null}
             buttonVariant="quaternary"
             textVariant="primary"
             leftIcon={<FacebookIcon />}
-            onPress={handleLoginFacebook}
+            onPress={onSocialLoginPress("oauth_facebook")}
+            isLoading={loadingProvider === "facebook"}
           >
             continue with facebook
           </Button>
           <Button
             className="mb-10"
+            disabled={loadingProvider !== null}
             buttonVariant="tertiary"
             textVariant="secondary"
             leftIcon={<GoogleIcon />}
-            disabled
+            onPress={onSocialLoginPress("oauth_google")}
+            isLoading={loadingProvider === "google"}
           >
             continue with google
           </Button>
@@ -113,14 +151,15 @@ const LoginForm = ({ error, isLoading, onSubmit, handleLoginFacebook }: AuthForm
             ref={passwordRef}
           />
         </View>
-        {error && (
-          <Text className="text-sm mb-3 text-red-500">
-            {ERROR_MESSAGES.AUTH_INCORRECT}
-          </Text>
-        )}
-        <View className="w-full justify-center items-center mb-24">
+        <View className="w-full justify-center items-center mb-24 relative">
+          {error && (
+            <Text className="text-sm text-red-500 absolute -top-6">
+              {ERROR_MESSAGES.AUTH_INCORRECT}
+            </Text>
+          )}
           <Button
             className="mb-5"
+            disabled={isLoading}
             buttonVariant="primary"
             textVariant="primary"
             onPress={handleSubmit(onSubmit)}
