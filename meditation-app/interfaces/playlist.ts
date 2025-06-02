@@ -10,4 +10,5 @@ export interface MusicList {
   id: string;
   name: string;
   music: string;
+  duration: number;
 }

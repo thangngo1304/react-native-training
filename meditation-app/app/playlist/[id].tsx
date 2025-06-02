@@ -6,7 +6,6 @@ import {
   Pressable,
   View,
 } from "react-native";
-import { Audio } from "expo-av";
 
 // Components
 import {
@@ -57,31 +56,12 @@ export default function PlaylistScreen() {
     }
   };
 
-  const getMusicDuration = async (musicUrl: string): Promise<number> => {
-    try {
-      const { sound } = await Audio.Sound.createAsync(
-        { uri: musicUrl },
-        { shouldPlay: false }
-      );
-
-      const status = await sound.getStatusAsync();
-      const duration = status.isLoaded ? status.durationMillis ?? 0 : 0;
-
-      await sound.unloadAsync();
-
-      return duration;
-    } catch (error) {
-      console.error("Failed to load sound", error);
-      return 0;
-    }
-  };
-
   const renderItem = ({ item }: { item: MusicList }) => {
     return (
       <MusicItem
         id={item.id}
         title={item.name}
-        music={item.music}
+        duration={item.duration}
         onNavigation={handleNavigateMusic}
       />
     );
