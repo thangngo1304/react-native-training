@@ -30,7 +30,7 @@ const StyledText = ({
   ...props
 }: TextProps) => {
   return (
-    <Text className={`${textStyle[variant!]}${className} font-helveticaneue`} {...props}>
+    <Text className={`${textStyle[variant!]} ${className} font-helveticaneue`} {...props}>
       {children}
     </Text>
   );
