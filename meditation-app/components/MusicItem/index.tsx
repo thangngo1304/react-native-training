@@ -8,33 +8,12 @@ import { formatTime } from "@/utils";
 type MusicItemProps = {
   id: string;
   title: string;
-  music: string;
+  duration: number;
   onNavigation: (id: string, event: GestureResponderEvent) => void;
 };
 
-const MusicItem = ({ id, title, music, onNavigation }: MusicItemProps) => {
-  const [duration, setDuration] = useState<number>(0);
+const MusicItem = ({ id, title, duration, onNavigation }: MusicItemProps) => {
 
-  useEffect(() => {
-    const loadDuration = async () => {
-      try {
-        const { sound } = await Audio.Sound.createAsync(
-          { uri: music },
-          { shouldPlay: false }
-        );
-        const status = await sound.getStatusAsync();
-        if (status.isLoaded) {
-          setDuration(status.durationMillis ?? 0);
-        }
-        await sound.unloadAsync();
-      } catch (error) {
-        console.error("Failed to load music duration:", error);
-      }
-    };
-
-    loadDuration();
-  }, [music]);
-  console.log("duration", duration);
   const handlePress = (event: GestureResponderEvent) => {
     onNavigation(id, event);
   };
