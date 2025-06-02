@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@clerk/clerk-expo": "^2.11.9",
-    "@expo/vector-icons": "^14.0.2",
     "@react-native-async-storage/async-storage": "1.23.1",
     "@react-native-community/slider": "4.5.5",
     "@react-navigation/bottom-tabs": "^7.2.0",
@@ -59,9 +58,6 @@
     "react-native-screens": "~4.4.0",
     "react-native-svg": "15.8.0",
     "react-native-toast-message": "^2.3.0",
-    "react-native-uuid": "^2.0.3",
-    "react-native-web": "~0.19.13",
-    "react-native-webview": "13.12.5",
     "react-native-wheel-picker-expo": "^0.5.4",
     "tailwindcss": "^3.4.17",
     "zustand": "^5.0.3"

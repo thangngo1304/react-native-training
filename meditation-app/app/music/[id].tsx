@@ -1,7 +1,7 @@
 import Slider from "@react-native-community/slider";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Image, Pressable, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, Pressable, TouchableOpacity, View } from "react-native";
 import { useColorScheme } from "react-native";
 
 // Components
@@ -11,6 +11,7 @@ import {
   DownloadCircleIcon,
   FastForwardIcon,
   HeartCircleIcon,
+  MusicItem,
   NextSongIcon,
   PauseCircleIcon,
   PlayCircleIcon,
@@ -28,8 +29,8 @@ export default function MusicScreen() {
   const { music, musicList } = useLocalSearchParams();
   const colorScheme = useColorScheme();
 
-  const minimumTrackColor = colorScheme === "dark" ? "#d1d5db" : "#1f2937";
-  const maximumTrackColor = "#6b7280";
+  const minimumTrackColor = colorScheme === "dark" ? "#d1d5db" : "#3F414E";
+  const maximumTrackColor = "#A0A3B1";
 
   const initialMusic: MusicList = music ? JSON.parse(music as string) : null;
 
@@ -63,8 +64,23 @@ export default function MusicScreen() {
   const handleNavigateBack = () => {
     router.back();
   };
+
+  const renderItem = ({ item, index }: { item: MusicList; index: number }) => {
+    return (
+      <MusicItem
+        id={item.id}
+        title={item.name}
+        duration={item.duration}
+        isActive={currentIndex === index}
+        onNavigation={() => setCurrentIndex(index)}
+      />
+    );
+  };
+
+  const keyExtractor = (item: MusicList) => item.id;
+
   return (
-    <View className="bg-gray-300 dark:bg-purple-50 relative">
+    <View className="h-full bg-gray-300 dark:bg-purple-50 relative">
       {theme === "dark" ? (
         <Image
           className="absolute w-full h-full"
@@ -87,8 +103,8 @@ export default function MusicScreen() {
           <DownloadCircleIcon />
         </View>
       </View>
-      <View className="w-full h-full justify-center items-center px-6 pt-5">
-        <Text className="text-5xl mb-2" variant="heading">
+      <View className="justify-end items-center px-6 pt-60 mb-6">
+        <Text className="text-5xl mb-2 text-center" variant="heading">
           {currentMusic?.name || "Track Title"}
         </Text>
         <Text className="text-sm text-gray-500 mb-8">7 Days of Calm</Text>
@@ -124,15 +140,22 @@ export default function MusicScreen() {
           maximumTrackTintColor={maximumTrackColor}
           onSlidingComplete={(val) => seekTo(val)}
         />
-        <View className="flex-row justify-between w-full mt-2">
-          <Text className="font-medium text-md text-primary-color">
+        <View className="flex-row justify-between w-full mt-2 mb-6">
+          <Text className="font-medium text-md text-primary-color dark:text-quaternary-color">
             {formatTime(position)}
           </Text>
-          <Text className="font-medium text-md text-primary-color">
+          <Text className="font-medium text-md text-primary-color dark:text-quaternary-color">
             {formatTime(duration)}
           </Text>
         </View>
       </View>
+      <FlatList
+        data={musicListData}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
+        scrollEnabled={true}
+        className="h-40 overflow-hidden px-6"
+      />
     </View>
   );
 }
