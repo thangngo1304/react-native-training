@@ -19,11 +19,11 @@ const BoardingScreen = () => {
         source={require("../../assets/images/background-boarding.png")}
         resizeMode="stretch"
       />
-      <View className="items-center  px-5">
+      <View className="items-center px-5">
         <Text className="text-4xl mb-4" variant="heading">
           We are what we do
         </Text>
-        <Text className="text-center px-14 mb-14" variant="subTitle">
+        <Text className="font-helveticaneue-light leading-6 text-secondary-color text-center px-20 mb-14">
           Thousand of people are usign silent moon for smalls meditation
         </Text>
         <Button
