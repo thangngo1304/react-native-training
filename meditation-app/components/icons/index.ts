@@ -14,6 +14,7 @@ export { default as BackLightIcon } from "./BackLight";
 export { default as HeartIcon } from "./heart";
 export { default as HeadPhoneIcon } from "./headPhone";
 export { default as PlayLightIcon } from "./PlayLight";
+export { default as PlayActiveIcon } from "./PlayActive";
 export { default as BackMusicIcon } from "./BackMusic";
 export { default as FastForwardIcon } from "./FastForward";
 export { default as PauseCircleIcon } from "./PauseCircle";
