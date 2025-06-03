@@ -21,18 +21,20 @@ export default function HomeScreen() {
   };
 
   return (
-    <View className="w-full h-full items-center pt-14 px-5 bg-quaternary-color dark:bg-purple-50">
-      {theme === "dark" ? (
-        <Image
-          className="mb-10 z-0"
-          source={require("../../assets/images/logo.png")}
-        />
-      ) : (
-        <Image
-          className="mb-10 z-0"
-          source={require("../../assets/images/logo-light.png")}
-        />
-      )}
+    <ScrollView className="w-full h-full pt-14 px-5 bg-quaternary-color dark:bg-purple-50">
+      <View className="w-full items-center">
+        {theme === "dark" ? (
+          <Image
+            className="mb-10 z-0"
+            source={require("../../assets/images/logo.png")}
+          />
+        ) : (
+          <Image
+            className="mb-10 z-0"
+            source={require("../../assets/images/logo-light.png")}
+          />
+        )}
+      </View>
       <View className="w-full mb-8">
         <Text className="mb-2" variant="heading">
           Good Morning, {UserName}
@@ -78,11 +80,11 @@ export default function HomeScreen() {
               MEDITATION &#8226; 3-10 MIN
             </Text>
           </View>
-          <ButtonPlay buttonVariant="primary" onPress={() => {}} />
+          <ButtonPlay buttonVariant="primary" onPress={() => { }} />
         </View>
       </View>
-      <View className="w-full">
-        <Text variant="heading">Recomended for you</Text>
+      <View className="w-full pb-24">
+        <Text className="mb-5" variant="heading">Recomended for you</Text>
         <ScrollView
           className="w-full"
           horizontal
@@ -102,6 +104,6 @@ export default function HomeScreen() {
           </View>
         </ScrollView>
       </View>
-    </View>
+    </ScrollView>
   );
 }

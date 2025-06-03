@@ -84,7 +84,7 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
     []
   );
   return (
-    <View className="w-full h-full relative">
+    <View className="w-full h-full justify-between relative">
       <Pressable
         className="w-16 h-16 absolute top-14 left-5 z-10"
         onPress={handleNavigateBack}
@@ -96,7 +96,7 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
         source={require("../../../assets/images/background-authentication.png")}
         resizeMode="cover"
       />
-      <View className="flex-1 w-full h-full p-5 items-center justify-center">
+      <View className="w-full pt-32 p-5 items-center justify-center">
         <View className="w-full items-center justify-center mb-10">
           <Text className="mb-8" variant="heading">
             Welcome Back!
@@ -151,7 +151,7 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
             ref={passwordRef}
           />
         </View>
-        <View className="w-full justify-center items-center mb-24 relative">
+        <View className="w-full justify-center items-center relative">
           {error && (
             <Text className="text-sm text-red-500 absolute -top-6">
               {ERROR_MESSAGES.AUTH_INCORRECT}

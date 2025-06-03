@@ -17,6 +17,8 @@ export default function ReminderScreen() {
   const [selectedMeridiem, setSelectedMeridiem] = useState("AM");
   const [selectedDays, setSelectedDays] = useState(["SU", "M", "T", "W", "S"]);
 
+  const backgroundColor = "#F5F5F9";
+
   const toggleDay = (day: string) => {
     setSelectedDays((prev) =>
       prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
@@ -66,7 +68,7 @@ export default function ReminderScreen() {
   return (
     <View className="flex-1 bg-quaternary-color dark:bg-purple-50 px-6 pt-20">
       {/* TIME SECTION */}
-      <Text className="mb-4 pr-40" variant="title">
+      <Text className="mb-4 pr-40 sm" variant="title">
         What time would you like to meditate?
       </Text>
       <Text className="mb-7 pr-20" variant="normal">
@@ -77,7 +79,7 @@ export default function ReminderScreen() {
         <WheelPickerExpo
           height={150}
           width={120}
-          backgroundColor="#F5F5F9"
+          backgroundColor={backgroundColor}
           initialSelectedIndex={hours.indexOf(selectedHour)}
           items={hours.map((label) => ({ label, value: label }))}
           onChange={({ item }) => setSelectedHour(item.value)}
@@ -85,7 +87,7 @@ export default function ReminderScreen() {
         <WheelPickerExpo
           height={150}
           width={120}
-          backgroundColor="#F5F5F9"
+          backgroundColor={backgroundColor}
           initialSelectedIndex={minutes.indexOf(selectedMinute)}
           items={minutes.map((label) => ({ label, value: label }))}
           onChange={({ item }) => setSelectedMinute(item.value)}
@@ -93,7 +95,7 @@ export default function ReminderScreen() {
         <WheelPickerExpo
           height={150}
           width={120}
-          backgroundColor="#F5F5F9"
+          backgroundColor={backgroundColor}
           initialSelectedIndex={meridiem.indexOf(selectedMeridiem)}
           items={meridiem.map((label) => ({ label, value: label }))}
           onChange={({ item }) => setSelectedMeridiem(item.value)}
