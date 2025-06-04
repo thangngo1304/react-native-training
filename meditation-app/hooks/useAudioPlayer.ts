@@ -10,7 +10,15 @@ export const useAudioPlayer = (musicUrl: string, onFinish?: () => void) => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
+    let isCancelled = false;
+
     const setup = async () => {
+      if (sound.current) {
+        await sound.current.unloadAsync();
+        sound.current.setOnPlaybackStatusUpdate(null);
+        sound.current = null;
+      }
+
       await Audio.setAudioModeAsync({
         allowsRecordingIOS: false,
         staysActiveInBackground: true,
@@ -23,6 +31,11 @@ export const useAudioPlayer = (musicUrl: string, onFinish?: () => void) => {
         { uri: musicUrl },
         { shouldPlay: true }
       );
+
+      if (isCancelled) {
+        await newSound.unloadAsync();
+        return;
+      }
 
       sound.current = newSound;
 
@@ -41,7 +54,10 @@ export const useAudioPlayer = (musicUrl: string, onFinish?: () => void) => {
     setup();
 
     return () => {
+      isCancelled = true;
       sound.current?.unloadAsync();
+      sound.current?.setOnPlaybackStatusUpdate(null);
+      sound.current = null;
     };
   }, [musicUrl]);
 

@@ -22,7 +22,7 @@ import {
 import { MusicList } from "@/interfaces";
 import { useTheme } from "@/theme";
 import { formatTime } from "@/utils";
-import { useAudioPlayer } from "../hooks";
+import { useAudioPlayer } from "@/hooks";
 
 export default function MusicScreen() {
   const { theme } = useTheme();
