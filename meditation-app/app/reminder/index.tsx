@@ -3,7 +3,7 @@ import { NOTIFICATION_ACTION_KEYS, ROUTES, SUCCESS_MESSAGES } from "@/constants"
 import { checkAndRequestNotificationPermission, scheduleNotification } from "@/utils";
 import { router } from "expo-router";
 import { useState } from "react";
-import { View, TouchableOpacity } from "react-native";
+import { View, TouchableOpacity, GestureResponderEvent } from "react-native";
 import WheelPickerExpo from "react-native-wheel-picker-expo";
 
 const days = ["SU", "M", "T", "W", "TH", "F", "S"];

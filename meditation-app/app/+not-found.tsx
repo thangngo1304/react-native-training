@@ -1,3 +1,4 @@
+import { ROUTES } from "@/constants";
 import { Link, Stack } from "expo-router";
 import { StyleSheet } from "react-native";
 
@@ -5,7 +6,7 @@ export default function NotFoundScreen() {
   return (
     <>
       <Stack.Screen options={{ title: "Oops!" }} />
-      <Link href="/" style={styles.link}>
+      <Link href={ROUTES.HOME} style={styles.link}>
         Go to home screen!
       </Link>
     </>

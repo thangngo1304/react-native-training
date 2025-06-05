@@ -80,7 +80,7 @@ export default function HomeScreen() {
               MEDITATION &#8226; 3-10 MIN
             </Text>
           </View>
-          <ButtonPlay buttonVariant="primary" onPress={() => { }} />
+          <ButtonPlay buttonVariant="primary" />
         </View>
       </View>
       <View className="w-full pb-24">

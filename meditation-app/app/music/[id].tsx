@@ -1,7 +1,7 @@
 import Slider from "@react-native-community/slider";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { FlatList, Image, Pressable, TouchableOpacity, View } from "react-native";
+import { FlatList, GestureResponderEvent, Image, Pressable, TouchableOpacity, View } from "react-native";
 import { useColorScheme } from "react-native";
 
 // Components
@@ -44,13 +44,16 @@ export default function MusicScreen() {
 
   const currentMusic = musicListData[currentIndex];
 
-
   const playNextSong = () =>
     setCurrentIndex((prev) => (prev + 1) % musicListData.length);
   const playBackSong = () =>
     setCurrentIndex((prev) =>
       prev === 0 ? musicListData.length - 1 : prev - 1
     );
+
+  const handleNavigation = (id: string) => {
+    setCurrentIndex(Number(id));
+  };
 
   const {
     position,
@@ -72,7 +75,7 @@ export default function MusicScreen() {
         title={item.name}
         duration={item.duration}
         isActive={currentIndex === index}
-        onNavigation={() => setCurrentIndex(index)}
+        onNavigation={handleNavigation}
       />
     );
   };

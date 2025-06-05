@@ -8,13 +8,13 @@ type MusicItemProps = {
   title: string;
   duration: number;
   isActive?: boolean;
-  onNavigation: (id: string, event: GestureResponderEvent) => void;
+  onNavigation: (id: string) => void;
 };
 
 const MusicItem = ({ id, title, duration, isActive, onNavigation }: MusicItemProps) => {
 
   const handlePress = (event: GestureResponderEvent) => {
-    onNavigation(id, event);
+    onNavigation(id);
   };
 
   return (

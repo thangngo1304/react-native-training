@@ -5,7 +5,7 @@ import { ButtonPlayVariant } from "@/constants";
 type ButtonPlayProps = {
   color?: string;
   buttonVariant: ButtonPlayVariant;
-  onPress: () => void;
+  onPress?: () => void;
 };
 
 const ButtonPlayVariable = {
