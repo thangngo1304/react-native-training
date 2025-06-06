@@ -1,14 +1,20 @@
-import { Image, ScrollView, View } from "react-native";
+import { router } from 'expo-router';
+import { Image, ScrollView, View } from 'react-native';
+
+// Apis
+import { useGetPlaylist } from '@/apis';
 
 // Components
-import { BootCard, ButtonPlay, CardMusic, Text } from "@/components";
+import { BootCard, ButtonPlay, CardMusic, Text } from '@/components';
 
 // Store
-import { userStore } from "@/store";
-import { bootCardList, ROUTES } from "@/constants";
-import { useGetPlaylist } from "@/apis";
-import { router } from "expo-router";
-import { useTheme } from "@/theme";
+import { userStore } from '@/store';
+
+// Constants
+import { bootCardList, IMAGES, ROUTES } from '@/constants';
+
+// Themes
+import { useTheme } from '@/theme';
 
 export default function HomeScreen() {
   const { theme } = useTheme();
@@ -23,16 +29,10 @@ export default function HomeScreen() {
   return (
     <ScrollView className="w-full h-full pt-14 px-5 bg-quaternary-color dark:bg-purple-50">
       <View className="w-full items-center">
-        {theme === "dark" ? (
-          <Image
-            className="mb-10 z-0"
-            source={require("../../assets/images/logo.png")}
-          />
+        {theme === 'dark' ? (
+          <Image className="mb-10 z-0" source={IMAGES.logo} />
         ) : (
-          <Image
-            className="mb-10 z-0"
-            source={require("../../assets/images/logo-light.png")}
-          />
+          <Image className="mb-10 z-0" source={IMAGES.logoLight} />
         )}
       </View>
       <View className="w-full mb-8">
@@ -62,7 +62,7 @@ export default function HomeScreen() {
       <View className="w-full rounded-xl bg-black-50 relative py-7 mb-10">
         <Image
           className="w-full rounded-xl absolute"
-          source={require("../../assets/images/background-card.png")}
+          source={IMAGES.backgroundCard}
           resizeMode="cover"
         />
         <View className="flex-row justify-between items-center pr-8 pl-7">
@@ -84,7 +84,9 @@ export default function HomeScreen() {
         </View>
       </View>
       <View className="w-full pb-24">
-        <Text className="mb-5" variant="heading">Recomended for you</Text>
+        <Text className="mb-5" variant="heading">
+          Recomended for you
+        </Text>
         <ScrollView
           className="w-full"
           horizontal

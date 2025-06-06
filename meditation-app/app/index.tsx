@@ -1,6 +1,5 @@
-import React from "react";
-import { Redirect } from "expo-router";
-import { authStore } from "@/store";
+import { Redirect } from 'expo-router';
+import { authStore } from '@/store';
 
 const Screen = () => {
   const isToken = authStore((state) => state.accessToken);

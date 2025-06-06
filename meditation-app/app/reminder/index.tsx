@@ -1,41 +1,52 @@
-import { Button, Text } from "@/components";
-import { NOTIFICATION_ACTION_KEYS, ROUTES, SUCCESS_MESSAGES } from "@/constants";
-import { checkAndRequestNotificationPermission, scheduleNotification } from "@/utils";
-import { router } from "expo-router";
-import { useState } from "react";
-import { View, TouchableOpacity, GestureResponderEvent } from "react-native";
-import WheelPickerExpo from "react-native-wheel-picker-expo";
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { View, TouchableOpacity } from 'react-native';
+import WheelPickerExpo from 'react-native-wheel-picker-expo';
 
-const days = ["SU", "M", "T", "W", "TH", "F", "S"];
+// Components
+import { Button, Text } from '@/components';
+
+// Constants
+import { NOTIFICATION_ACTION_KEYS, ROUTES } from '@/constants';
+
+// Utils
+import {
+  checkAndRequestNotificationPermission,
+  scheduleNotification,
+} from '@/utils';
+
+const days = ['SU', 'M', 'T', 'W', 'TH', 'F', 'S'];
 const hours = Array.from({ length: 12 }, (_, i) => (i + 1).toString());
-const minutes = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, "0"));
-const meridiem = ["AM", "PM"];
+const minutes = Array.from({ length: 60 }, (_, i) =>
+  i.toString().padStart(2, '0'),
+);
+const meridiem = ['AM', 'PM'];
 
 export default function ReminderScreen() {
-  const [selectedHour, setSelectedHour] = useState("11");
-  const [selectedMinute, setSelectedMinute] = useState("30");
-  const [selectedMeridiem, setSelectedMeridiem] = useState("AM");
-  const [selectedDays, setSelectedDays] = useState(["SU", "M", "T", "W", "S"]);
+  const [selectedHour, setSelectedHour] = useState('11');
+  const [selectedMinute, setSelectedMinute] = useState('30');
+  const [selectedMeridiem, setSelectedMeridiem] = useState('AM');
+  const [selectedDays, setSelectedDays] = useState(['SU', 'M', 'T', 'W', 'S']);
 
-  const backgroundColor = "#F5F5F9";
+  const backgroundColor = '#F5F5F9';
 
   const toggleDay = (day: string) => {
     setSelectedDays((prev) =>
-      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
+      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day],
     );
   };
 
   const handleNavigate = () => {
-    router.replace(ROUTES.HOME)
+    router.replace(ROUTES.HOME);
   };
 
   const HandleSaveReminder = async () => {
-    await checkAndRequestNotificationPermission()
+    await checkAndRequestNotificationPermission();
 
     let hour = parseInt(selectedHour);
     const minute = parseInt(selectedMinute);
-    if (selectedMeridiem === "PM" && hour !== 12) hour += 12;
-    if (selectedMeridiem === "AM" && hour === 12) hour = 0;
+    if (selectedMeridiem === 'PM' && hour !== 12) hour += 12;
+    if (selectedMeridiem === 'AM' && hour === 12) hour = 0;
 
     const dayMap: { [key: string]: number } = {
       SU: 1,
@@ -58,7 +69,7 @@ export default function ReminderScreen() {
         weekday,
         hour,
         minute,
-        { url: ROUTES.HOME }
+        { url: ROUTES.HOME },
       );
     }
 
@@ -116,13 +127,17 @@ export default function ReminderScreen() {
           return (
             <TouchableOpacity
               key={day}
-              className={`w-10 h-10 rounded-full items-center justify-center ${selected
-                ? "bg-primary-color"
-                : "border border-secondary-color bg-transparent"
-                }`}
+              className={`w-10 h-10 rounded-full items-center justify-center ${
+                selected
+                  ? 'bg-primary-color'
+                  : 'border border-secondary-color bg-transparent'
+              }`}
               onPress={() => toggleDay(day)}
             >
-              <Text className={`${selected ? "text-white" : "text-gray-500"} !font-medium`} variant="normal">
+              <Text
+                className={`${selected ? 'text-white' : 'text-gray-500'} !font-medium`}
+                variant="normal"
+              >
                 {day}
               </Text>
             </TouchableOpacity>
@@ -130,11 +145,20 @@ export default function ReminderScreen() {
         })}
       </View>
       <View className="justify-center items-center">
-        <Button className="mb-5" buttonVariant="primary" textVariant="primary" onPress={HandleSaveReminder}>save</Button>
+        <Button
+          className="mb-5"
+          buttonVariant="primary"
+          textVariant="primary"
+          onPress={HandleSaveReminder}
+        >
+          save
+        </Button>
         <TouchableOpacity onPress={handleNavigate}>
-          <Text className="text-primary-color dark:text-gray-250 font-medium text-sm uppercase">no thanks</Text>
+          <Text className="text-primary-color dark:text-gray-250 font-medium text-sm uppercase">
+            no thanks
+          </Text>
         </TouchableOpacity>
       </View>
-    </View >
+    </View>
   );
-};
+}

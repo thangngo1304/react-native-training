@@ -1,23 +1,23 @@
-import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
-import Toast from "react-native-toast-message";
-import { router } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
-import { useEffect } from "react";
+import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
+import Toast from 'react-native-toast-message';
+import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
+import { useEffect } from 'react';
 
 // Components
-import { LoginForm } from "@/components";
+import { LoginForm } from '@/components';
 
 // Apis
-import { useAuthLogin } from "@/apis";
+import { useAuthLogin } from '@/apis';
 
 // Constants
-import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
+import { ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Interfaces
-import { IAuthParam } from "@/interfaces";
+import { IAuthParam } from '@/interfaces';
 
 // Utils
-import { checkAndRequestNotificationPermission } from "@/utils";
+import { checkAndRequestNotificationPermission } from '@/utils';
 
 export const useWarmUpBrowser = () => {
   useEffect(() => {
@@ -39,16 +39,16 @@ export default function LoginScreen() {
       onSuccess: async () => {
         await checkAndRequestNotificationPermission();
         Toast.show({
-          type: "success",
-          text1: "Login success",
+          type: 'success',
+          text1: 'Login success',
           text2: SUCCESS_MESSAGES.LOGIN,
         });
         router.replace(ROUTES.WELCOME);
       },
       onError: (err) => {
         Toast.show({
-          type: "error",
-          text1: "Login failed",
+          type: 'error',
+          text1: 'Login failed',
           text2: err,
         });
       },

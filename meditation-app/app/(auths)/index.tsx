@@ -1,7 +1,7 @@
-import { router } from "expo-router";
-import { Image, TouchableOpacity, View } from "react-native";
-import { Button, Text } from "@/components";
-import { ROUTES } from "@/constants";
+import { router } from 'expo-router';
+import { Image, TouchableOpacity, View } from 'react-native';
+import { Button, Text } from '@/components';
+import { IMAGES, ROUTES } from '@/constants';
 
 const BoardingScreen = () => {
   const handleNavigateSignup = () => {
@@ -16,7 +16,7 @@ const BoardingScreen = () => {
     <View className="flex-1 bg-white">
       <Image
         className="w-full h-3/5"
-        source={require("../../assets/images/background-boarding.png")}
+        source={IMAGES.backgroundBoarding}
         resizeMode="stretch"
       />
       <View className="items-center px-5">
