@@ -1,7 +1,11 @@
-import { Button, Text } from "@/components";
-import { ROUTES } from "@/constants";
-import { router } from "expo-router";
-import { View } from "react-native";
+import { router } from 'expo-router';
+import { View } from 'react-native';
+
+// Components
+import { Button, Text } from '@/components';
+
+// Constants
+import { ROUTES } from '@/constants';
 
 export default function MeditateScreen() {
   const handleNavigate = () => {

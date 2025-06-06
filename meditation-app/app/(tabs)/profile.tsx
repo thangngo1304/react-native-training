@@ -1,22 +1,24 @@
-import { useEffect } from "react";
-import { router } from "expo-router";
-import { View } from "react-native";
-import Toast from "react-native-toast-message";
-import { useColorScheme } from "nativewind";
+import { useClerk } from '@clerk/clerk-expo';
+import { useEffect } from 'react';
+import { router } from 'expo-router';
+import { View } from 'react-native';
+import Toast from 'react-native-toast-message';
+import { useColorScheme } from 'nativewind';
 
 // Apis
-import { signout } from "@/apis";
+import { signout } from '@/apis';
 
 // Components
-import { Button, Text, ThemeSwitch } from "@/components";
+import { Button, Text, ThemeSwitch } from '@/components';
 
 // Constants
-import { ROUTES, SUCCESS_MESSAGES } from "@/constants";
+import { ROUTES, SUCCESS_MESSAGES } from '@/constants';
 
 // Store
-import { userStore } from "@/store";
-import { useTheme } from "@/theme";
-import { useClerk } from "@clerk/clerk-expo";
+import { userStore } from '@/store';
+
+// Themes
+import { useTheme } from '@/theme';
 
 export default function ProfileScreen() {
   const UserName = userStore((state) => state.name);
@@ -28,8 +30,8 @@ export default function ProfileScreen() {
     await signPutClerk();
     signout();
     Toast.show({
-      type: "success",
-      text1: "Logout success",
+      type: 'success',
+      text1: 'Logout success',
       text2: SUCCESS_MESSAGES.LOGOUT,
     });
     router.replace(ROUTES.LOGIN);

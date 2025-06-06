@@ -1,9 +1,15 @@
-import { Button } from "@/components";
-import { ROUTES } from "@/constants";
-import { userStore } from "@/store";
-import { useClerk } from "@clerk/clerk-expo";
-import { router } from "expo-router";
-import { Image, Text, View } from "react-native";
+import { useClerk } from '@clerk/clerk-expo';
+import { router } from 'expo-router';
+import { Image, Text, View } from 'react-native';
+
+// Components
+import { Button } from '@/components';
+
+// Constants
+import { IMAGES, ROUTES } from '@/constants';
+
+// Store
+import { userStore } from '@/store';
 
 export default function WelcomeScreen() {
   const UserName = userStore((state) => state.name);
@@ -17,14 +23,11 @@ export default function WelcomeScreen() {
     <View className="flex-1 w-full h-full items-center justify-between relative bg-tertiary-color">
       <Image
         className="w-full bottom-20 absolute"
-        source={require("../../assets/images/background-welcome.png")}
+        source={IMAGES.backgroundWelcome}
         resizeMode="cover"
       />
       <View className="w-full items-center justify-center px-12 pt-16 ">
-        <Image
-          className="mb-20"
-          source={require("../../assets/images/logo.png")}
-        />
+        <Image className="mb-20" source={IMAGES.logo} />
         <Text className="font-bold text-quaternary-color text-4xl">
           Hi {UserName || user?.fullName}, Welcome
         </Text>

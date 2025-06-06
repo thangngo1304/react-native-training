@@ -1,11 +1,11 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from 'expo-router';
 import {
   ActivityIndicator,
   FlatList,
   Image,
   Pressable,
   View,
-} from "react-native";
+} from 'react-native';
 
 // Components
 import {
@@ -15,16 +15,16 @@ import {
   HeartIcon,
   MusicItem,
   Text,
-} from "@/components";
+} from '@/components';
 
 // Constants
-import { ROUTES } from "@/constants";
+import { ROUTES } from '@/constants';
 
 // Interfaces
-import { MusicList } from "@/interfaces";
+import { MusicList } from '@/interfaces';
 
 // Apis
-import { useGetPlaylistDetails, useUpdatePlaylistImage } from "@/apis";
+import { useGetPlaylistDetails, useUpdatePlaylistImage } from '@/apis';
 
 export default function PlaylistScreen() {
   const { id } = useLocalSearchParams();
@@ -125,6 +125,10 @@ export default function PlaylistScreen() {
           renderItem={renderItem}
           scrollEnabled={true}
           className="h-96 overflow-hidden"
+          initialNumToRender={5}
+          maxToRenderPerBatch={7}
+          windowSize={10}
+          removeClippedSubviews={true}
         />
       </View>
     </View>

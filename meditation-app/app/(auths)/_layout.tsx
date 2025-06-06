@@ -1,6 +1,5 @@
-import { Redirect, Stack } from "expo-router";
-import React from "react";
-import { useAuth } from "@clerk/clerk-expo";
+import { Redirect, Stack } from 'expo-router';
+import { useAuth } from '@clerk/clerk-expo';
 
 export default function AuthLayout() {
   const { isSignedIn } = useAuth();
