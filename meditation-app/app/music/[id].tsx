@@ -118,7 +118,7 @@ export default function MusicScreen() {
         <Text className="text-sm text-gray-500 mb-8">7 Days of Calm</Text>
 
         <View className="flex-row items-center justify-center mb-8 gap-5">
-          <TouchableOpacity className="rotate-180" onPress={playBackSong}>
+          <TouchableOpacity className={`rotate-180 ${currentIndex === 0 ? 'opacity-50' : ''}`} onPress={playBackSong}>
             <NextSongIcon />
           </TouchableOpacity>
 
@@ -134,7 +134,7 @@ export default function MusicScreen() {
             <FastForwardIcon />
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={playNextSong}>
+          <TouchableOpacity className={` ${currentIndex === musicListData.length - 1 ? 'opacity-50' : ''}`} onPress={playNextSong}>
             <NextSongIcon />
           </TouchableOpacity>
         </View>
