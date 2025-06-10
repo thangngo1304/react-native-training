@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import {
   GestureResponderEvent,
-  Image,
   Pressable,
   TextInput,
   TouchableOpacity,
@@ -20,11 +19,12 @@ import Button from '@/components/Button';
 import { IAuthParam } from '@/interfaces';
 
 // Constants
-import { AUTH_SCHEMA, ERROR_MESSAGES, ROUTES } from '@/constants';
+import { AUTH_SCHEMA, ERROR_MESSAGES, IMAGES, ROUTES } from '@/constants';
 
 // Style
 import { router } from 'expo-router';
 import { BackIcon, FacebookIcon, GoogleIcon } from '@/components/icons';
+import ImageItem from '@/components/ImageItem';
 
 export interface AuthFormProps {
   error: string | null;
@@ -91,9 +91,9 @@ const LoginForm = ({ error, isLoading, onSubmit }: AuthFormProps) => {
       >
         <BackIcon />
       </Pressable>
-      <Image
+      <ImageItem
         className="w-full absolute top-0"
-        source={require('../../../assets/images/background-authentication.png')}
+        source={IMAGES.backgroundAuthentication}
         resizeMode="cover"
       />
       <View className="w-full pt-32 p-5 items-center justify-center">

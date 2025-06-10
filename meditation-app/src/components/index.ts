@@ -10,3 +10,4 @@ export { default as ButtonPlay } from './ButtonPlay';
 export { default as CardMusic } from './CardMusic';
 export { default as MusicItem } from './MusicItem';
 export { default as ThemeSwitch } from './ThemeSwitch';
+export { default as ImageItem } from './ImageItem';

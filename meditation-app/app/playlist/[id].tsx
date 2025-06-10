@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   Pressable,
   View,
 } from 'react-native';
@@ -13,6 +12,7 @@ import {
   EditCircleIcon,
   HeadPhoneIcon,
   HeartIcon,
+  ImageItem,
   MusicItem,
   Text,
 } from '@/components';
@@ -75,11 +75,9 @@ export default function PlaylistScreen() {
         {isPending ? (
           <ActivityIndicator />
         ) : (
-          <Image
-            className="w-full h-full rounded-b-xl rounded-l-xl"
+          <ImageItem className="w-full h-full rounded-b-xl rounded-l-xl"
             source={{ uri: image }}
-            resizeMode="cover"
-          />
+            resizeMode="cover" />
         )}
         <View className="w-full top-12 flex-row justify-between absolute px-5">
           <Pressable onPress={handleNavigateBack}>
