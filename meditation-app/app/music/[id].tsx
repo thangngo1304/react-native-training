@@ -3,12 +3,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
   FlatList,
-  Image,
   Pressable,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useColorScheme } from 'react-native';
 
 // Components
 import {
@@ -17,6 +15,7 @@ import {
   DownloadCircleIcon,
   FastForwardIcon,
   HeartCircleIcon,
+  ImageItem,
   MusicItem,
   NextSongIcon,
   PauseCircleIcon,
@@ -37,30 +36,26 @@ import { useTheme } from '@/theme';
 import { formatTime } from '@/utils';
 
 // Constants
-import { IMAGES } from '@/constants';
+import { COLOR, IMAGES, ThemeMode } from '@/constants';
 
 export default function MusicScreen() {
   const { theme } = useTheme();
-  const { music, musicList } = useLocalSearchParams();
-  const colorScheme = useColorScheme();
-
-  const minimumTrackColor = colorScheme === 'dark' ? '#d1d5db' : '#3F414E';
-  const maximumTrackColor = '#A0A3B1';
-
-  const initialMusic: MusicList = music ? JSON.parse(music as string) : null;
+  const { id, musicList } = useLocalSearchParams();
 
   const musicListData: MusicList[] = musicList
     ? JSON.parse(musicList as string)
     : [];
 
   const [currentIndex, setCurrentIndex] = useState(
-    musicListData.findIndex((item) => item.id === initialMusic.id),
+    musicListData.findIndex((item) => item.id === id),
   );
 
   const currentMusic = musicListData[currentIndex];
 
+  // Update playNext functions
   const playNextSong = () =>
-    setCurrentIndex((prev) => (prev + 1) % musicListData.length);
+    setCurrentIndex((prev) => prev === musicListData.length - 1 ? 0 : prev + 1);
+
   const playBackSong = () =>
     setCurrentIndex((prev) =>
       prev === 0 ? musicListData.length - 1 : prev - 1,
@@ -74,13 +69,16 @@ export default function MusicScreen() {
   };
 
   const renderItem = ({ item, index }: { item: MusicList; index: number }) => {
+    const handleNavigation = () => {
+      setCurrentIndex(index);
+    }
     return (
       <MusicItem
         id={item.id}
         title={item.name}
         duration={item.duration}
         isActive={currentIndex === index}
-        onNavigation={() => setCurrentIndex(index)}
+        onNavigation={handleNavigation}
       />
     );
   };
@@ -89,19 +87,9 @@ export default function MusicScreen() {
 
   return (
     <View className="h-full bg-gray-300 dark:bg-purple-50 relative">
-      {theme === 'dark' ? (
-        <Image
-          className="absolute w-full h-full"
-          source={IMAGES.backgroundMusicDark}
-          resizeMode="cover"
-        />
-      ) : (
-        <Image
-          className="absolute w-full h-full"
-          source={IMAGES.backgroundMusic}
-          resizeMode="cover"
-        />
-      )}
+      <ImageItem className="absolute w-full h-full"
+        source={theme === ThemeMode.DARK ? IMAGES.backgroundMusicDark : IMAGES.backgroundMusic}
+        resizeMode="cover" />
       <View className="absolute w-full top-20 flex-row justify-between z-10 px-5">
         <Pressable onPress={handleNavigateBack}>
           <BackLightIcon />
@@ -144,9 +132,9 @@ export default function MusicScreen() {
           minimumValue={0}
           maximumValue={duration}
           value={position}
-          minimumTrackTintColor={minimumTrackColor}
-          maximumTrackTintColor={maximumTrackColor}
-          onSlidingComplete={(val) => seekTo(val)}
+          minimumTrackTintColor={COLOR.minimumTrackColor}
+          maximumTrackTintColor={COLOR.maximumTrackColor}
+          onSlidingComplete={seekTo}
         />
         <View className="flex-row justify-between w-full mt-2 mb-6">
           <Text className="font-medium text-md text-primary-color dark:text-quaternary-color">

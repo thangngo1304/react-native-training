@@ -1,9 +1,9 @@
 import { useClerk } from '@clerk/clerk-expo';
 import { router } from 'expo-router';
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 // Components
-import { Button } from '@/components';
+import { Button, ImageItem } from '@/components';
 
 // Constants
 import { IMAGES, ROUTES } from '@/constants';
@@ -21,13 +21,11 @@ export default function WelcomeScreen() {
 
   return (
     <View className="flex-1 w-full h-full items-center justify-between relative bg-tertiary-color">
-      <Image
-        className="w-full bottom-20 absolute"
+      <ImageItem className="w-full bottom-20 absolute"
         source={IMAGES.backgroundWelcome}
-        resizeMode="cover"
-      />
+        resizeMode="cover" />
       <View className="w-full items-center justify-center px-12 pt-16 ">
-        <Image className="mb-20" source={IMAGES.logo} />
+        <ImageItem className="mb-20" source={IMAGES.logo} />
         <Text className="font-bold text-quaternary-color text-4xl">
           Hi {UserName || user?.fullName}, Welcome
         </Text>

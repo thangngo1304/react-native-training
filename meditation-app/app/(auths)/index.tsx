@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { Image, TouchableOpacity, View } from 'react-native';
-import { Button, Text } from '@/components';
+import { TouchableOpacity, View } from 'react-native';
+import { Button, ImageItem, Text } from '@/components';
 import { IMAGES, ROUTES } from '@/constants';
 
 const BoardingScreen = () => {
@@ -14,11 +14,9 @@ const BoardingScreen = () => {
 
   return (
     <View className="flex-1 bg-white">
-      <Image
-        className="w-full h-3/5"
+      <ImageItem className="w-full h-3/5"
         source={IMAGES.backgroundBoarding}
-        resizeMode="stretch"
-      />
+        resizeMode="stretch" />
       <View className="items-center px-5">
         <Text className="text-4xl mb-4" variant="heading">
           We are what we do

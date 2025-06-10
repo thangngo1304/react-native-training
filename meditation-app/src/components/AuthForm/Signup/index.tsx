@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
 import {
-  Image,
   Pressable,
   TextInput,
   View,
@@ -23,11 +22,12 @@ import {
 import { ISignupParam } from '@/interfaces';
 
 // Constants
-import { AUTH_SCHEMA, REQUIRED_FIELDS_REGISTER, ROUTES } from '@/constants';
+import { AUTH_SCHEMA, IMAGES, REQUIRED_FIELDS_REGISTER, ROUTES } from '@/constants';
 
 // Style
 import { router } from 'expo-router';
 import { isEnableSubmitButton } from '@/utils';
+import ImageItem from '@/components/ImageItem';
 
 export interface AuthFormProps {
   isLoading?: boolean;
@@ -79,9 +79,9 @@ const SignupForm = ({ isLoading, onSubmit }: AuthFormProps) => {
       >
         <BackIcon />
       </Pressable>
-      <Image
+      <ImageItem
         className="w-full absolute top-0"
-        source={require('../../../assets/images/background-authentication.png')}
+        source={IMAGES.backgroundAuthentication}
         resizeMode="cover"
       />
       <View className="flex-1 w-full h-full p-5 items-center justify-center">

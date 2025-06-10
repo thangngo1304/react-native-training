@@ -8,4 +8,5 @@ export const IMAGES = {
   backgroundWelcome: require('@/assets/images/background-welcome.png'),
   backgroundCardItemBasics: require('@/assets/images/background-carditem-basics.png'),
   backgroundCardItemRelaxation: require('@/assets/images/background-carditem-relaxation.png'),
+  backgroundAuthentication: require('@/assets/images/background-authentication.png'),
 };
