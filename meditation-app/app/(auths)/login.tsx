@@ -30,7 +30,7 @@ export const useWarmUpBrowser = () => {
 
 WebBrowser.maybeCompleteAuthSession();
 
-export default function LoginScreen() {
+const LoginScreen = () => {
   useWarmUpBrowser();
   const { mutate, isPending, error } = useAuthLogin();
 
@@ -68,3 +68,5 @@ export default function LoginScreen() {
     </TouchableWithoutFeedback>
   );
 }
+
+export default LoginScreen;

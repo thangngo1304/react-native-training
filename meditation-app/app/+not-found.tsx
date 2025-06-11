@@ -2,7 +2,7 @@ import { ROUTES } from '@/constants';
 import { Link, Stack } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
-export default function NotFoundScreen() {
+const NotFoundScreen = () => {
   return (
     <>
       <Stack.Screen options={{ title: 'Oops!' }} />
@@ -25,3 +25,5 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
   },
 });
+
+export default NotFoundScreen;

@@ -37,28 +37,26 @@ import { formatTime } from '@/utils';
 
 // Constants
 import { COLOR, IMAGES, ThemeMode } from '@/constants';
+import { playlistStore } from '@/store';
 
-export default function MusicScreen() {
+const MusicScreen = () => {
   const { theme } = useTheme();
-  const { id, musicList } = useLocalSearchParams();
+  const { id } = useLocalSearchParams();
 
-  const musicListData: MusicList[] = musicList
-    ? JSON.parse(musicList as string)
-    : [];
+  const musicList = playlistStore((state) => state.musicList);
 
   const [currentIndex, setCurrentIndex] = useState(
-    musicListData.findIndex((item) => item.id === id),
+    musicList.findIndex((item) => item.id === id),
   );
 
-  const currentMusic = musicListData[currentIndex];
+  const currentMusic = musicList[currentIndex];
 
-  // Update playNext functions
   const playNextSong = () =>
-    setCurrentIndex((prev) => prev === musicListData.length - 1 ? 0 : prev + 1);
+    setCurrentIndex((prev) => prev === musicList.length - 1 ? 0 : prev + 1);
 
   const playBackSong = () =>
     setCurrentIndex((prev) =>
-      prev === 0 ? musicListData.length - 1 : prev - 1,
+      prev === 0 ? musicList.length - 1 : prev - 1,
     );
 
   const { position, duration, isPlaying, toggle, seekBy, seekTo } =
@@ -122,7 +120,7 @@ export default function MusicScreen() {
             <FastForwardIcon />
           </TouchableOpacity>
 
-          <TouchableOpacity className={` ${currentIndex === musicListData.length - 1 ? 'opacity-50' : ''}`} onPress={playNextSong}>
+          <TouchableOpacity className={` ${currentIndex === musicList.length - 1 ? 'opacity-50' : ''}`} onPress={playNextSong}>
             <NextSongIcon />
           </TouchableOpacity>
         </View>
@@ -146,7 +144,7 @@ export default function MusicScreen() {
         </View>
       </View>
       <FlatList
-        data={musicListData}
+        data={musicList}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         scrollEnabled={true}
@@ -159,3 +157,5 @@ export default function MusicScreen() {
     </View>
   );
 }
+
+export default MusicScreen;

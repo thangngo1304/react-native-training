@@ -16,7 +16,7 @@ import { bootCardList, IMAGES, ROUTES, ThemeMode } from '@/constants';
 // Themes
 import { useTheme } from '@/theme';
 
-export default function HomeScreen() {
+const HomeScreen = () => {
   const { theme } = useTheme();
   const UserName = userStore((state) => state.name);
 
@@ -103,3 +103,5 @@ export default function HomeScreen() {
     </ScrollView>
   );
 }
+
+export default HomeScreen;

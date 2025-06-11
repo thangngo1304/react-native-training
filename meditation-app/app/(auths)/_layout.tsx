@@ -1,7 +1,7 @@
 import { Redirect, Stack } from 'expo-router';
 import { useAuth } from '@clerk/clerk-expo';
 
-export default function AuthLayout() {
+const AuthLayout = () => {
   const { isSignedIn } = useAuth();
 
   if (isSignedIn) {
@@ -15,3 +15,5 @@ export default function AuthLayout() {
     </Stack>
   );
 }
+
+export default AuthLayout;

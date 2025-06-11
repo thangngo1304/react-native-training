@@ -22,7 +22,7 @@ const minutes = Array.from({ length: 60 }, (_, i) =>
 );
 const meridiem = ['AM', 'PM'];
 
-export default function ReminderScreen() {
+const ReminderScreen = () => {
   const [selectedHour, setSelectedHour] = useState('11');
   const [selectedMinute, setSelectedMinute] = useState('30');
   const [selectedMeridiem, setSelectedMeridiem] = useState('AM');
@@ -127,11 +127,10 @@ export default function ReminderScreen() {
           return (
             <TouchableOpacity
               key={day}
-              className={`w-10 h-10 rounded-full items-center justify-center ${
-                selected
+              className={`w-10 h-10 rounded-full items-center justify-center ${selected
                   ? 'bg-primary-color'
                   : 'border border-secondary-color bg-transparent'
-              }`}
+                }`}
               onPress={() => toggleDay(day)}
             >
               <Text
@@ -162,3 +161,5 @@ export default function ReminderScreen() {
     </View>
   );
 }
+
+export default ReminderScreen;

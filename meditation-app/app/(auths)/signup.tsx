@@ -15,7 +15,7 @@ import { useAuthSignup } from '@/apis';
 // Utils
 import { checkAndRequestNotificationPermission } from '@/utils';
 
-export default function SignupScreen() {
+const SignupScreen = () => {
   const { mutateAsync: createUser, isPending } = useAuthSignup();
 
   const handleSubmit = async (value: ISignupParam) => {
@@ -46,3 +46,5 @@ export default function SignupScreen() {
     </TouchableWithoutFeedback>
   );
 }
+
+export default SignupScreen;
