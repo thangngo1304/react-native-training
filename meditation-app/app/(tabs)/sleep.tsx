@@ -7,7 +7,7 @@ import { Button, Text } from '@/components';
 // Constants
 import { ROUTES } from '@/constants';
 
-export default function SleepScreen() {
+const SleepScreen = () => {
   const handleNavigate = () => {
     router.push(ROUTES.HOME);
   };
@@ -26,3 +26,5 @@ export default function SleepScreen() {
     </View>
   );
 }
+
+export default SleepScreen;

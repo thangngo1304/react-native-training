@@ -21,7 +21,7 @@ export const queryClient = new QueryClient({
   defaultOptions: {},
 });
 
-export default function RootLayout() {
+const RootLayout = () => {
   const [loaded] = useFonts({
     HelveticaNeue: require('@/assets/fonts/HelveticaNeue-Medium.otf'),
     'HelveticaNeue-Light': require('@/assets/fonts/HelveticaNeue-Light.otf'),
@@ -63,3 +63,5 @@ export default function RootLayout() {
     </QueryClientProvider>
   );
 }
+
+export default RootLayout;

@@ -26,7 +26,7 @@ import { MusicList } from '@/interfaces';
 // Apis
 import { useGetPlaylistDetails, useUpdatePlaylistImage } from '@/apis';
 
-export default function PlaylistScreen() {
+const PlaylistScreen = () => {
   const { id } = useLocalSearchParams();
 
   const { playlistDetails } = useGetPlaylistDetails(id);
@@ -44,16 +44,7 @@ export default function PlaylistScreen() {
   };
 
   const handleNavigateMusic = (id: string) => {
-    const selectedMusic = musicList?.find((music) => music.id === id);
-    if (selectedMusic) {
-      router.push({
-        pathname: ROUTES.MUSIC(id),
-        params: {
-          music: JSON.stringify(selectedMusic),
-          musicList: JSON.stringify(musicList),
-        },
-      });
-    }
+      router.push(ROUTES.MUSIC(id));
   };
 
   const renderItem = ({ item }: { item: MusicList }) => {
@@ -132,3 +123,5 @@ export default function PlaylistScreen() {
     </View>
   );
 }
+
+export default PlaylistScreen;

@@ -11,7 +11,7 @@ import { IMAGES, ROUTES } from '@/constants';
 // Store
 import { userStore } from '@/store';
 
-export default function WelcomeScreen() {
+const WelcomeScreen = () => {
   const UserName = userStore((state) => state.name);
   const { user } = useClerk();
 
@@ -48,3 +48,5 @@ export default function WelcomeScreen() {
     </View>
   );
 }
+
+export default WelcomeScreen;

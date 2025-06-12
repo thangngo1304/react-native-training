@@ -11,8 +11,7 @@ export type UserStore = User & {
 
 export const INITIAL_USER_STATE: User = {
   id: '',
-  firstName: '',
-  lastName: '',
+  name: '',
   email: '',
   password: '',
 };

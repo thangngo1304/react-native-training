@@ -7,7 +7,7 @@ import { Button, Text } from '@/components';
 // Constants
 import { ROUTES } from '@/constants';
 
-export default function MeditateScreen() {
+const MeditateScreen = () => {
   const handleNavigate = () => {
     router.push(ROUTES.HOME);
   };
@@ -26,3 +26,5 @@ export default function MeditateScreen() {
     </View>
   );
 }
+
+export default MeditateScreen;

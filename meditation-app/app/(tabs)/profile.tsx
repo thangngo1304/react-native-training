@@ -20,7 +20,7 @@ import { userStore } from '@/store';
 // Themes
 import { useTheme } from '@/theme';
 
-export default function ProfileScreen() {
+const ProfileScreen = () => {
   const UserName = userStore((state) => state.name);
   const { theme } = useTheme();
   const { setColorScheme } = useColorScheme();
@@ -68,3 +68,5 @@ export default function ProfileScreen() {
     </View>
   );
 }
+
+export default ProfileScreen;

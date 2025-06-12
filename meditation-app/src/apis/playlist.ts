@@ -5,7 +5,8 @@ import { Playlist } from '@/interfaces';
 import { APIs } from '@/services';
 import { Alert } from 'react-native';
 import { uploadImageToImgBB } from '@/utils';
-import { authStore, decryptToken } from '@/store';
+import { authStore, decryptToken, playlistStore } from '@/store';
+import { useEffect } from 'react';
 
 export const useGetPlaylist = () => {
   const { data } = useQuery<Playlist[]>({
@@ -19,10 +20,18 @@ export const useGetPlaylist = () => {
 };
 
 export const useGetPlaylistDetails = (id: string | string[]) => {
+  const setPlaylistInfo = playlistStore((state) => state.setPlaylistInfo);
+
   const { data } = useQuery<Playlist>({
     queryKey: [API_PATH.PLAYLIST, id],
     queryFn: async () => APIs.getById(API_PATH.PLAYLIST, id),
   });
+
+  useEffect(() => {
+    if (data) {
+      setPlaylistInfo(data);
+    }
+  }, [data, setPlaylistInfo]);
 
   return {
     playlistDetails: data,

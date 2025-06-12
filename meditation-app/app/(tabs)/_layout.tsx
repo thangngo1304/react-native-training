@@ -16,7 +16,7 @@ import {
 } from '@/utils';
 import { NOTIFICATION_ACTION_KEYS } from '@/constants';
 
-export default function TabLayout() {
+const TabLayout = () => {
   useEffect(() => {
     registerForPushNotificationsAsync();
     setupNotificationHandler();
@@ -80,3 +80,5 @@ export default function TabLayout() {
     </Tabs>
   );
 }
+
+export default TabLayout;
