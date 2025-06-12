@@ -44,10 +44,7 @@ const PlaylistScreen = () => {
   };
 
   const handleNavigateMusic = (id: string) => {
-    const selectedMusic = musicList?.find((music) => music.id === id);
-    if (selectedMusic) {
       router.push(ROUTES.MUSIC(id));
-    }
   };
 
   const renderItem = ({ item }: { item: MusicList }) => {
